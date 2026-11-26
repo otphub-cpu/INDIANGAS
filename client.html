@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=cb25b6a6-6b89-43a9-a935-d3c0753d5f39
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live SMS Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --surface: rgba(30, 41, 59, 0.6);
+            --border: rgba(255, 255, 255, 0.08);
+            --primary: #8b5cf6;
+            --success: #10b981;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(139, 92, 246, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.1), transparent 25%);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 1rem 2rem;
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .status-badge.connecting {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+            border-color: rgba(245, 158, 11, 0.2);
+        }
+        
+        .status-badge.offline {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: currentColor;
+            border-radius: 50%;
+            box-shadow: 0 0 10px currentColor;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .stats-grid {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .stat-card.highlight .value {
+            color: var(--primary);
+        }
+
+        .messages-container {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message-card {
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .message-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255,255,255,0.15);
+        }
+
+        .message-card.dac-highlight {
+            border-color: var(--primary);
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .msg-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .msg-sender {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .msg-sender svg {
+            width: 18px;
+            height: 18px;
+            color: var(--primary);
+        }
+
+        .msg-meta {
+            text-align: right;
+        }
+
+        .msg-device {
+            font-size: 0.75rem;
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.25rem;
+        }
+
+        .msg-db {
+            font-size: 0.7rem;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 99px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.25rem;
+            margin-right: 0.35rem;
+        }
+
+        .db-pills {
+            width: 100%;
+            max-width: 800px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: -1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .db-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.75rem;
+            color: #cbd5e1;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.35rem 0.75rem;
+            border-radius: 99px;
+        }
+
+        .db-pill-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .db-pill-dot.online {
+            background: var(--success);
+        }
+
+        .db-pill-dot.offline {
+            background: var(--danger);
+        }
+
+        .msg-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .msg-body {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-muted);
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: 16px;
+        }
+        
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        #offlineOverlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--danger);
+        }
+        #offlineOverlay.hidden {
+            display: none !important;
+        }
+        #offlineOverlay h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+        #offlineOverlay p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="offlineOverlay" class="hidden">
+        <h1>ADMIN IS OFFLINE</h1>
+        <p>The system has been paused by the administrator.</p>
+    </div>
+
+    <div class="header">
+        <h1>Live SMS Stream</h1>
+        <div id="statusBadge" class="status-badge connecting">
+            <div class="status-dot"></div>
+            <span id="statusText">Connecting...</span>
+        </div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Active Devices</h3>
+            <div class="value" id="statDevices">0</div>
+        </div>
+        <div class="stat-card">
+            <h3>Total Live SMS</h3>
+            <div class="value" id="statTotal">0</div>
+        </div>
+        <div class="stat-card highlight">
+            <h3>Total DAC Codes</h3>
+            <div class="value" id="statDac">0</div>
+        </div>
+    </div>
+
+    <div id="dbPills" class="db-pills hidden"></div>
+
+    <div class="messages-container" id="messagesList">
+        <div id="emptyState" class="empty-state">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+            <h2>Waiting for new messages...</h2>
+            <p style="margin-top: 0.5rem; font-size: 0.875rem;">Old messages are ignored. Only fresh SMS will appear here instantly.</p>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script>
+        let dbStates = [];
+        let viewerId = "Viewer_" + Math.floor(Math.random() * 90000 + 10000);
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        function updateStatus(status, text) {
+            const badge = document.getElementById('statusBadge');
+            const textEl = document.getElementById('statusText');
+
+            badge.className = `status-badge ${status}`;
+            textEl.innerText = text;
+        }
+
+        function updateConnectionSummary() {
+            const total = dbStates.length;
+            const connectedCount = dbStates.filter(d => d.connected).length;
+
+            if (total === 0) {
+                updateStatus('offline', 'Disconnected');
+            } else if (connectedCount === total) {
+                updateStatus('success', total > 1 ? `Live & Listening (${total} Servers)` : 'Live & Listening');
+            } else if (connectedCount > 0) {
+                updateStatus('connecting', `Partial (${connectedCount}/${total} Servers)`);
+            } else {
+                updateStatus('offline', 'Disconnected');
+            }
+
+            renderDbPills();
+        }
+
+        function renderDbPills() {
+            const pillsEl = document.getElementById('dbPills');
+            if (dbStates.length <= 1) {
+                pillsEl.classList.add('hidden');
+                pillsEl.innerHTML = '';
+                return;
+            }
+            pillsEl.classList.remove('hidden');
+            pillsEl.innerHTML = dbStates.map((d, idx) => {
+                const dotClass = d.connected ? 'online' : 'offline';
+                return `<div class="db-pill">
+                    <span class="db-pill-dot ${dotClass}"></span>
+                    <span>Server ${idx + 1} (${d.devices.size})</span>
+                </div>`;
+            }).join('');
+        }
+
+        const PUSH_CHARS = "-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz";
+
+        function decodePushIdTimestamp(id) {
+            if (typeof id !== 'string' || id.length < 8 || id[0] !== '-') return NaN;
+            let timestamp = 0;
+            for (let i = 0; i < 8; i++) {
+                const idx = PUSH_CHARS.indexOf(id.charAt(i));
+                if (idx === -1) return NaN;
+                timestamp = timestamp * 64 + idx;
+            }
+            return timestamp;
+        }
+
+        function normalizeEpochMs(val) {
+            if (val === undefined || val === null || val === '') return NaN;
+            const num = Number(val);
+            if (!isFinite(num) || num <= 0) return NaN;
+            if (num >= 1e12) return num;
+            if (num >= 946684800 && num < 1e11) return num * 1000;
+            return NaN;
+        }
+
+        function parseDateStringMs(val) {
+            if (typeof val !== 'string' || !val.trim()) return NaN;
+            const s = val.trim();
+            let parsed = Date.parse(s);
+            if (!isNaN(parsed)) return parsed;
+            parsed = Date.parse(s.replace(' ', 'T'));
+            return isNaN(parsed) ? NaN : parsed;
+        }
+
+        function extractTimestamp(msgData, msgKey) {
+            const numCandidates = [
+                msgData.timestamp,
+                msgData.timeStamp,
+                msgData.ts,
+                msgData.createdAt,
+                msgData.dateMs,
+                msgData.id,
+                msgKey
+            ];
+            for (const c of numCandidates) {
+                const ms = normalizeEpochMs(c);
+                if (!isNaN(ms)) return ms;
+            }
+
+            const strCandidates = [
+                msgData.timestamp,
+                msgData.dateTime,
+                msgData.datetime,
+                msgData.date,
+                msgData.time
+            ];
+            for (const s of strCandidates) {
+                const ms = parseDateStringMs(s);
+                if (!isNaN(ms)) return ms;
+            }
+
+            const pushTs = decodePushIdTimestamp(msgKey);
+            if (!isNaN(pushTs) && pushTs > 0) return pushTs;
+
+            return Date.now();
+        }
+
+        function updateGlobalStats() {
+            let totalDevices = 0;
+            let totalSms = 0;
+            let totalDac = 0;
+
+            dbStates.forEach(d => {
+                totalDevices += d.devices.size;
+                totalSms += d.totalCount;
+                totalDac += d.dacCount;
+            });
+
+            document.getElementById('statDevices').innerText = totalDevices;
+            document.getElementById('statTotal').innerText = totalSms;
+            document.getElementById('statDac').innerText = totalDac;
+            renderDbPills();
+        }
+
+        function createMessageCard(dbState, deviceId, msgKey, msgData, isNewMsg) {
+            document.getElementById('emptyState').style.display = 'none';
+
+            dbState.devices.add(deviceId);
+
+            const sender = msgData.sender || msgData.address || 'Unknown Sender';
+            const body = msgData.body || msgData.message || msgData.msg || 'No Content';
+            const ts = extractTimestamp(msgData, msgKey);
+            const timeStr = msgData.date || msgData.dateTime || msgData.time || new Date(ts).toLocaleString();
+
+            const isDac = body.toLowerCase().includes("dac");
+
+            if (isNewMsg) {
+                dbState.totalCount++;
+                if (isDac) dbState.dacCount++;
+            }
+            updateGlobalStats();
+
+            const card = document.createElement('div');
+            card.className = 'message-card' + (isDac ? ' dac-highlight' : '');
+            card.dataset.timestamp = ts;
+
+            const dbBadgeHtml = dbStates.length > 1
+                ? `<span class="msg-db">Server ${dbState.index + 1}</span>`
+                : '';
+
+            card.innerHTML = `
+                <div class="msg-header">
+                    <div class="msg-sender">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                        </svg>
+                        ${escapeHtml(sender)}
+                    </div>
+                    <div class="msg-meta">
+                        ${dbBadgeHtml}<span class="msg-device">${escapeHtml(deviceId)}</span>
+                        <span class="msg-time">${escapeHtml(timeStr)}</span>
+                    </div>
+                </div>
+                <div class="msg-body">${escapeHtml(body)}</div>
+            `;
+
+            const container = document.getElementById('messagesList');
+
+            let inserted = false;
+            for (let i = 0; i < container.children.length; i++) {
+                const child = container.children[i];
+                if (child.id === "emptyState") continue;
+                if (Number(child.dataset.timestamp) <= ts) {
+                    container.insertBefore(card, child);
+                    inserted = true;
+                    break;
+                }
+            }
+            if (!inserted) {
+                container.appendChild(card);
+            }
+
+            if (container.children.length > 101) {
+                container.lastChild.remove();
+            }
+        }
+
+        function startHeartbeatForAll() {
+            function pulse() {
+                const payload = JSON.stringify({ last_seen: Date.now() });
+                dbStates.forEach(dbState => {
+                    fetch(dbState.url + 'active_viewers/' + viewerId + '.json', {
+                        method: 'PUT',
+                        body: payload
+                    }).catch(() => {});
+                });
+                window.setTimeout(pulse, 5000);
+            }
+            pulse();
+        }
+
+        function evaluateOfflineOverlay() {
+            const overlay = document.getElementById('offlineOverlay');
+            const allOffline = dbStates.length > 0 && dbStates.every(d => d.isAdminOnline === false);
+            if (allOffline) {
+                overlay.innerHTML = '<h2>Access Denied</h2><p>Come with right URL</p>';
+                overlay.classList.remove('hidden');
+            } else {
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function listenToAdminStatus(dbState) {
+            const url = dbState.url + "web_status.json";
+            dbState.statusEventSource = new EventSource(url);
+
+            function processStatusPayload(payload) {
+                if (payload && payload.data !== null && payload.data.is_online !== undefined) {
+                    dbState.isAdminOnline = payload.data.is_online !== false;
+                    evaluateOfflineOverlay();
+                }
+            }
+
+            dbState.statusEventSource.addEventListener('put', (e) => processStatusPayload(JSON.parse(e.data)));
+            dbState.statusEventSource.addEventListener('patch', (e) => processStatusPayload(JSON.parse(e.data)));
+        }
+
+        function connectToFirebase(dbState) {
+            const appName = 'clientApp_' + dbState.index + '_' + Date.now();
+            dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
+            const db = dbState.app.database();
+            dbState.db = db;
+
+            db.ref(".info/connected").on("value", function(snap) {
+                dbState.connected = snap.val() === true;
+                updateConnectionSummary();
+            });
+
+            function processMessage(deviceId, msgKey, msgData) {
+                const uniqueKey = deviceId + "_" + msgKey;
+                if (dbState.seenMessageKeys.has(uniqueKey)) return;
+                dbState.seenMessageKeys.add(uniqueKey);
+
+                if (typeof msgData !== 'object' || msgData === null) return;
+                createMessageCard(dbState, deviceId, msgKey, msgData, true);
+            }
+
+            function startListeningToDevices(startKey) {
+                dbState.devices.forEach(deviceId => {
+                    db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
+                        processMessage(deviceId, snap.key, snap.val());
+                    });
+                });
+
+                let initialDevicesFired = false;
+                db.ref("user_list").limitToLast(1).on('child_added', (snap) => {
+                    if (!initialDevicesFired) return;
+                    const newDeviceId = snap.key;
+                    if (!dbState.devices.has(newDeviceId)) {
+                        dbState.devices.add(newDeviceId);
+                        updateGlobalStats();
+
+                        const currentKey = dbState.sessionStartKey || startKey;
+                        db.ref(`user_sms/${newDeviceId}`).orderByKey().startAt(currentKey).on('child_added', (msgSnap) => {
+                            processMessage(newDeviceId, msgSnap.key, msgSnap.val());
+                        });
+                    }
+                });
+                setTimeout(() => { initialDevicesFired = true; }, 3000);
+            }
+
+            fetch(dbState.url + "user_list.json?shallow=true")
+                .then(r => r.json())
+                .then(data => {
+                    if (data && typeof data === 'object') {
+                        Object.keys(data).forEach(d => dbState.devices.add(d));
+                        updateGlobalStats();
+                    }
+                })
+                .catch(e => console.error(e))
+                .finally(() => {
+                    fetch(dbState.url + 'web_status.json')
+                        .then(r => r.json())
+                        .then(statusData => {
+                            if (statusData && statusData.session_start_key) {
+                                dbState.sessionStartKey = statusData.session_start_key;
+                            } else {
+                                dbState.sessionStartKey = db.ref().push().key;
+                            }
+
+                            startListeningToDevices(dbState.sessionStartKey);
+
+                            db.ref('web_status/session_start_key').on('value', (snap) => {
+                                const newKey = snap.val();
+                                if (newKey && newKey !== dbState.sessionStartKey) {
+                                    dbState.sessionStartKey = newKey;
+                                    dbState.seenMessageKeys.clear();
+                                    dbState.totalCount = 0;
+                                    dbState.dacCount = 0;
+                                    updateGlobalStats();
+
+                                    dbState.devices.forEach(deviceId => {
+                                        db.ref(`user_sms/${deviceId}`).off('child_added');
+                                        db.ref(`user_sms/${deviceId}`).orderByKey().startAt(dbState.sessionStartKey).on('child_added', (msnap) => {
+                                            processMessage(deviceId, msnap.key, msnap.val());
+                                        });
+                                    });
+                                }
+                            });
+                        }).catch(() => {
+                            dbState.sessionStartKey = db.ref().push().key;
+                            startListeningToDevices(dbState.sessionStartKey);
+                        });
+                });
+        }
+
+        function decodeToken(b64) {
+            try {
+                let str = atob(b64);
+                let out = "";
+                for (let i = 0; i < str.length; i++) {
+                    out += String.fromCharCode(str.charCodeAt(i) ^ 42);
+                }
+                return out;
+            } catch (e) { return null; }
+        }
+
+        function normalizeDbUrl(raw) {
+            let url = String(raw || '').trim();
+            if (!url) return null;
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+            if (!url.endsWith('/')) url += '/';
+            try {
+                const parsed = new URL(url);
+                if (!parsed.hostname) return null;
+                return parsed.origin + '/';
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function parseDbUrlsFromParams(params) {
+            const rawCandidates = [];
+            const token = params.get('token');
+            if (token) {
+                const decoded = decodeToken(token);
+                if (decoded) {
+                    const trimmed = decoded.trim();
+                    if (trimmed.startsWith('[')) {
+                        try {
+                            const arr = JSON.parse(trimmed);
+                            if (Array.isArray(arr)) rawCandidates.push(...arr);
+                        } catch (e) {}
+                    } else {
+                        rawCandidates.push(...trimmed.split(/[\s,;|]+/));
+                    }
+                }
+            }
+
+            const dbParams = params.getAll('db');
+            dbParams.forEach(val => {
+                rawCandidates.push(...val.split(/[\s,;|]+/));
+            });
+
+            const unique = [];
+            const seen = new Set();
+            rawCandidates.forEach(item => {
+                const normalized = normalizeDbUrl(item);
+                if (normalized && !seen.has(normalized)) {
+                    seen.add(normalized);
+                    unique.push(normalized);
+                }
+            });
+            return unique;
+        }
+
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const dbUrls = parseDbUrlsFromParams(params);
+
+            if (dbUrls.length === 0) {
+                const overlay = document.getElementById('offlineOverlay');
+                overlay.innerHTML = '<h2>Invalid URL</h2><p>Come with right URL</p>';
+                overlay.classList.remove('hidden');
+                return;
+            }
+
+            dbStates = dbUrls.map((url, idx) => {
+                return {
+                    index: idx,
+                    url: url,
+                    app: null,
+                    db: null,
+                    connected: false,
+                    isAdminOnline: true,
+                    statusEventSource: null,
+                    devices: new Set(),
+                    totalCount: 0,
+                    dacCount: 0,
+                    sessionStartKey: null,
+                    seenMessageKeys: new Set()
+                };
+            });
+
+            updateConnectionSummary();
+            dbStates.forEach(dbState => {
+                listenToAdminStatus(dbState);
+                connectToFirebase(dbState);
+            });
+            startHeartbeatForAll();
+        };
+    </script>
+</body>
+</html>

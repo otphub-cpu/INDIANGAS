@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Netlify SMS Forwarder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --primary: #8b5cf6;
+            --primary-hover: #7c3aed;
+            --surface: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            flex-direction: column;
+        }
+
+        .glass-card {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, #c4b5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #cbd5e1;
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+        
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px dashed #34d399;
+            border-radius: 12px;
+            word-break: break-all;
+        }
+        
+        .result-box a {
+            color: #34d399;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .stat-card.highlight .value {
+            color: var(--primary);
+        }
+
+        .controls {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--danger);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--success);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .status-label {
+            font-weight: 600;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-text {
+            color: var(--success);
+        }
+        .status-text.offline {
+            color: var(--danger);
+        }
+
+        .fb-url-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .fb-url-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .fb-url-row input {
+            flex: 1;
+        }
+
+        .remove-db-btn {
+            width: 44px;
+            min-width: 44px;
+            height: 52px;
+            margin-top: 0;
+            padding: 0;
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .remove-db-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        .add-db-btn {
+            background: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border: 1px dashed rgba(139, 92, 246, 0.5);
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .add-db-btn:hover {
+            background: rgba(139, 92, 246, 0.25);
+        }
+
+        .helper-hint {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .copy-link-btn {
+            width: auto;
+            margin-top: 0.75rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+
+        .copy-link-btn:hover {
+            background: rgba(16, 185, 129, 0.35);
+        }
+
+        .db-status-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+            max-height: 140px;
+            overflow-y: auto;
+        }
+
+        .db-status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.45rem 0.75rem;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.82rem;
+        }
+
+        .db-status-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #e2e8f0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .db-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border-radius: 50%;
+            background: #f59e0b;
+        }
+
+        .db-dot.connected {
+            background: var(--success);
+        }
+
+        .db-dot.disconnected {
+            background: var(--danger);
+        }
+
+        .db-status-meta {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            white-space: nowrap;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-card" id="loginSection">
+        <h1>Admin Login</h1>
+        <p class="subtitle">Secure access required to configure the system.</p>
+        <div class="form-group">
+            <label>Access Key</label>
+            <input type="password" id="accessKey" placeholder="Enter password" onkeydown="if(event.key==='Enter') login()">
+            <div id="loginError" class="error-msg">Incorrect access key.</div>
+        </div>
+        <button onclick="login()">Login</button>
+    </div>
+
+    <div class="glass-card hidden" id="adminSection">
+        <h1>Master Control</h1>
+        <p class="subtitle">Configure database, monitor live stats, and control system status.</p>
+        
+        <div id="configArea">
+            <div class="form-group">
+                <label>Firebase Realtime Database URLs</label>
+                <div id="fbUrlList" class="fb-url-list">
+                    <div class="fb-url-row">
+                        <input type="url" class="fb-url-input" placeholder="https://v059-af671-default-rtdb.firebaseio.com">
+                        <button type="button" class="remove-db-btn hidden" onclick="removeDbInput(this)" title="Remove">&times;</button>
+                    </div>
+                </div>
+                <button type="button" class="add-db-btn" onclick="addDbInput()">+ Add Another Firebase</button>
+                <p class="helper-hint">Add one or more Firebase URLs (or paste comma/newline-separated URLs). All databases will be scanned together.</p>
+            </div>
+            <button onclick="startSystem()">Connect & Start System</button>
+        </div>
+
+        <div id="liveDashboard" class="hidden">
+            <div class="result-box">
+                <label style="color: #34d399; margin-bottom: 0.5rem;">Copy & Share this link with the client:</label>
+                <a id="generatedUrl" href="#" target="_blank"></a>
+                <div>
+                    <button type="button" id="copyLinkBtn" class="copy-link-btn" onclick="copyGeneratedLink()">Copy Link</button>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Connected DBs</h3>
+                    <div class="value" id="statDbs">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Devices</h3>
+                    <div class="value" id="statDevices">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Live SMS</h3>
+                    <div class="value" id="statTotal">0</div>
+                </div>
+                <div class="stat-card highlight">
+                    <h3>Total DAC Codes</h3>
+                    <div class="value" id="statDac">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
+                <h3 style="margin-bottom: 10px;">Connected Firebase Databases</h3>
+                <div id="connectedDbsList" class="db-status-list"></div>
+            </div>
+
+            <div class="stat-card" style="margin-bottom: 2rem; border-top: 1px solid var(--border);">
+                <h3 style="margin-bottom: 10px;">Live Viewers on Client Page</h3>
+                <div id="viewersList" style="color: #aaa; font-size: 0.9rem; max-height: 100px; overflow-y: auto;">
+                    No one is viewing right now.
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="status-label">
+                    <span>System Status:</span>
+                    <span id="statusText" class="status-text">ONLINE</span>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="onlineToggle" checked onchange="toggleStatus()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; flex-wrap: wrap;">
+                <button onclick="resetDacCount()" class="secondary-btn" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); flex: 1;">Start / Reset DAC Count</button>
+                <button onclick="changeDatabase()" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border); flex: 1;">Change DB</button>
+                <button onclick="logout()" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); flex: 1;">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script>
+        const TARGET_HASH = "d931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc";
+        let activeDbs = [];
+        let isPollingViewers = false;
+        let viewersTimerId = null;
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[s]));
+        }
+
+        async function hashString(str) {
+            const buffer = new TextEncoder().encode(str);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        async function login() {
+            const input = document.getElementById('accessKey').value;
+            const hash = await hashString(input);
+            if (hash === TARGET_HASH) {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('adminSection').classList.remove('hidden');
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function addDbInput(initialValue = '') {
+            const list = document.getElementById('fbUrlList');
+            const row = document.createElement('div');
+            row.className = 'fb-url-row';
+            row.innerHTML = `
+                <input type="url" class="fb-url-input" placeholder="https://another-project-default-rtdb.firebaseio.com" value="${escapeHtml(initialValue)}">
+                <button type="button" class="remove-db-btn" onclick="removeDbInput(this)" title="Remove">&times;</button>
+            `;
+            list.appendChild(row);
+            updateRemoveButtons();
+        }
+
+        function removeDbInput(btn) {
+            const list = document.getElementById('fbUrlList');
+            if (list.children.length <= 1) return;
+            btn.parentElement.remove();
+            updateRemoveButtons();
+        }
+
+        function updateRemoveButtons() {
+            const rows = document.querySelectorAll('#fbUrlList .fb-url-row');
+            rows.forEach(row => {
+                const btn = row.querySelector('.remove-db-btn');
+                if (btn) btn.classList.toggle('hidden', rows.length <= 1);
+            });
+        }
+
+        function normalizeDbUrl(raw) {
+            let url = raw.trim();
+            if (!url) return null;
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+            if (!url.endsWith('/')) url += '/';
+            try {
+                const parsed = new URL(url);
+                if (!parsed.hostname) return null;
+                return parsed.origin + '/';
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function collectDbUrls() {
+            const inputs = document.querySelectorAll('#fbUrlList .fb-url-input');
+            const urls = [];
+            const seen = new Set();
+            inputs.forEach(input => {
+                const parts = input.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+                parts.forEach(part => {
+                    const normalized = normalizeDbUrl(part);
+                    if (normalized && !seen.has(normalized)) {
+                        seen.add(normalized);
+                        urls.push(normalized);
+                    }
+                });
+            });
+            return urls;
+        }
+
+        // Simple XOR + Base64 encryption to hide URL(s)
+        function encodeToken(str) {
+            let xor = "";
+            for (let i = 0; i < str.length; i++) {
+                xor += String.fromCharCode(str.charCodeAt(i) ^ 42);
+            }
+            return btoa(xor);
+        }
+
+        function copyGeneratedLink() {
+            const link = document.getElementById('generatedUrl').href;
+            const btn = document.getElementById('copyLinkBtn');
+            const markCopied = () => {
+                btn.innerText = 'Copied!';
+                setTimeout(() => { btn.innerText = 'Copy Link'; }, 1500);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(link).then(markCopied).catch(() => fallbackCopy(link, markCopied));
+            } else {
+                fallbackCopy(link, markCopied);
+            }
+        }
+
+        function fallbackCopy(text, onDone) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); onDone(); } catch (e) {}
+            ta.remove();
+        }
+
+        function updateGlobalStats() {
+            let totalDevices = 0;
+            let totalSms = 0;
+            let totalDac = 0;
+
+            activeDbs.forEach(dbState => {
+                totalDevices += dbState.devices.size;
+                totalSms += dbState.totalCount;
+                totalDac += dbState.dacCount;
+            });
+
+            document.getElementById('statDbs').innerText = activeDbs.length;
+            document.getElementById('statDevices').innerText = totalDevices;
+            document.getElementById('statTotal').innerText = totalSms;
+            document.getElementById('statDac').innerText = totalDac;
+
+            const dbsListEl = document.getElementById('connectedDbsList');
+            dbsListEl.innerHTML = activeDbs.map((dbState, idx) => {
+                const statusClass = dbState.connected ? 'connected' : 'disconnected';
+                return `<div class="db-status-item">
+                    <div class="db-status-name" title="${escapeHtml(dbState.url)}">
+                        <span class="db-dot ${statusClass}"></span>
+                        <span>DB ${idx + 1}: ${escapeHtml(dbState.host)}</span>
+                    </div>
+                    <span class="db-status-meta">${dbState.devices.size} dev &middot; ${dbState.totalCount} SMS</span>
+                </div>`;
+            }).join('');
+        }
+
+        function startViewersPolling() {
+            isPollingViewers = false;
+            if (viewersTimerId) {
+                clearTimeout(viewersTimerId);
+                viewersTimerId = null;
+            }
+
+            function fetchViewers() {
+                if (!isPollingViewers || activeDbs.length === 0) return;
+
+                Promise.all(
+                    activeDbs.map(dbState =>
+                        fetch(dbState.url + "active_viewers.json")
+                            .then(r => r.json())
+                            .catch(() => null)
+                    )
+                ).then(results => {
+                    const list = document.getElementById('viewersList');
+                    const now = Date.now();
+                    const activeMap = new Map();
+
+                    results.forEach(data => {
+                        if (!data || typeof data !== 'object') return;
+                        Object.entries(data).forEach(([vId, info]) => {
+                            if (info && info.last_seen && (now - info.last_seen < 15000)) {
+                                const prev = activeMap.get(vId) || 0;
+                                if (info.last_seen > prev) activeMap.set(vId, info.last_seen);
+                            }
+                        });
+                    });
+
+                    if (activeMap.size === 0) {
+                        list.innerHTML = 'No active viewers right now.';
+                    } else {
+                        let html = '';
+                        activeMap.forEach((_, vId) => {
+                            html += `<div style="display: flex; align-items: center; gap: 10px; padding: 5px 0;">
+                                <div style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></div>
+                                <span style="color: white; font-weight: bold;">${escapeHtml(vId)}</span>
+                                <span style="color: #666; font-size: 0.8rem;">(Active now)</span>
+                            </div>`;
+                        });
+                        list.innerHTML = html;
+                    }
+                }).catch(() => {});
+
+                if (isPollingViewers) {
+                    viewersTimerId = window.setTimeout(fetchViewers, 3000);
+                }
+            }
+
+            isPollingViewers = true;
+            fetchViewers();
+        }
+
+        function startSystem() {
+            const fbUrls = collectDbUrls();
+            if (fbUrls.length === 0) return alert("Please enter at least one valid Firebase URL");
+
+            cleanupDatabases(false);
+
+            document.getElementById('configArea').classList.add('hidden');
+            document.getElementById('liveDashboard').classList.remove('hidden');
+
+            const baseUrl = window.location.href.replace('index.html', '').split('?')[0];
+            const payload = fbUrls.length === 1 ? fbUrls[0] : JSON.stringify(fbUrls);
+            const token = encodeToken(payload);
+            const finalUrl = baseUrl + (baseUrl.endsWith('/') ? '' : '/') + 'client.html?token=' + encodeURIComponent(token);
+
+            const a = document.getElementById('generatedUrl');
+            a.href = finalUrl;
+            a.innerText = finalUrl;
+
+            fbUrls.forEach((url, idx) => {
+                const host = new URL(url).hostname;
+                const dbState = {
+                    index: idx,
+                    url: url,
+                    host: host,
+                    app: null,
+                    db: null,
+                    connected: false,
+                    devices: new Set(),
+                    totalCount: 0,
+                    dacCount: 0,
+                    sessionStartKey: null,
+                    seenMessageKeys: new Set()
+                };
+                activeDbs.push(dbState);
+                listenForStatsOnDb(dbState);
+            });
+
+            updateGlobalStats();
+            setFirebaseStatus(true);
+            startViewersPolling();
+        }
+
+        function toggleStatus() {
+            const isOnline = document.getElementById('onlineToggle').checked;
+            const text = document.getElementById('statusText');
+
+            if (isOnline) {
+                text.innerText = "ONLINE";
+                text.className = "status-text";
+                setFirebaseStatus(true);
+            } else {
+                text.innerText = "OFFLINE";
+                text.className = "status-text offline";
+                setFirebaseStatus(false);
+            }
+        }
+
+        function setFirebaseStatus(isOnline) {
+            if (activeDbs.length === 0) return;
+            activeDbs.forEach(dbState => {
+                fetch(dbState.url + 'web_status.json', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ is_online: isOnline })
+                }).catch(e => console.error("Error updating status on " + dbState.host, e));
+            });
+        }
+
+        function applySessionReset(dbState, newKey) {
+            dbState.sessionStartKey = newKey;
+            dbState.seenMessageKeys.clear();
+            dbState.totalCount = 0;
+            dbState.dacCount = 0;
+
+            dbState.devices.forEach(deviceId => {
+                dbState.db.ref(`user_sms/${deviceId}`).off('child_added');
+                dbState.db.ref(`user_sms/${deviceId}`).orderByKey().startAt(newKey).on('child_added', (msnap) => {
+                    processMessageForDb(dbState, deviceId, msnap.key, msnap.val());
+                });
+            });
+            updateGlobalStats();
+        }
+
+        function resetDacCount() {
+            if (activeDbs.length === 0) return;
+            if (confirm("Reset DAC Counter to 0 for all viewers across all connected Firebases?")) {
+                const newKey = activeDbs[0].db.ref().push().key;
+
+                activeDbs.forEach(dbState => {
+                    applySessionReset(dbState, newKey);
+                    fetch(dbState.url + 'web_status.json', {
+                        method: 'PATCH',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ session_start_key: newKey })
+                    }).catch(e => console.error("Error resetting DAC on " + dbState.host, e));
+                });
+            }
+        }
+
+        function cleanupDatabases(markOffline) {
+            isPollingViewers = false;
+            if (viewersTimerId) {
+                clearTimeout(viewersTimerId);
+                viewersTimerId = null;
+            }
+            if (markOffline) {
+                setFirebaseStatus(false);
+            }
+            activeDbs.forEach(dbState => {
+                if (dbState.app) {
+                    dbState.app.delete().catch(() => {});
+                }
+            });
+            activeDbs = [];
+        }
+
+        function changeDatabase() {
+            cleanupDatabases(true);
+
+            document.getElementById('statDbs').innerText = "0";
+            document.getElementById('statTotal').innerText = "0";
+            document.getElementById('statDac').innerText = "0";
+            document.getElementById('statDevices').innerText = "0";
+            document.getElementById('connectedDbsList').innerHTML = '';
+
+            document.getElementById('liveDashboard').classList.add('hidden');
+            document.getElementById('configArea').classList.remove('hidden');
+            document.getElementById('onlineToggle').checked = true;
+
+            const text = document.getElementById('statusText');
+            text.innerText = "ONLINE";
+            text.className = "status-text";
+        }
+
+        function logout() {
+            changeDatabase();
+            document.getElementById('adminSection').classList.add('hidden');
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('accessKey').value = '';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        function processMessageForDb(dbState, deviceId, msgKey, msgData) {
+            const uniqueKey = deviceId + "_" + msgKey;
+            if (dbState.seenMessageKeys.has(uniqueKey)) return;
+            dbState.seenMessageKeys.add(uniqueKey);
+
+            if (typeof msgData !== 'object' || msgData === null) return;
+
+            const body = msgData.body || msgData.message || msgData.msg || '';
+            const isDac = body.toLowerCase().includes("dac");
+
+            dbState.totalCount++;
+            if (isDac) dbState.dacCount++;
+
+            updateGlobalStats();
+        }
+
+        function listenForStatsOnDb(dbState) {
+            const appName = 'adminApp_' + dbState.index + '_' + Date.now();
+            dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
+            dbState.db = dbState.app.database();
+            const db = dbState.db;
+
+            db.ref(".info/connected").on("value", (snap) => {
+                dbState.connected = snap.val() === true;
+                updateGlobalStats();
+            });
+
+            function startListeningToDevices(startKey) {
+                dbState.devices.forEach(deviceId => {
+                    db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
+                        processMessageForDb(dbState, deviceId, snap.key, snap.val());
+                    });
+                });
+
+                let initialDevicesFired = false;
+                db.ref("user_list").limitToLast(1).on('child_added', (snap) => {
+                    if (!initialDevicesFired) return;
+                    const newDeviceId = snap.key;
+                    if (!dbState.devices.has(newDeviceId)) {
+                        dbState.devices.add(newDeviceId);
+                        updateGlobalStats();
+
+                        const currentKey = dbState.sessionStartKey || startKey;
+                        db.ref(`user_sms/${newDeviceId}`).orderByKey().startAt(currentKey).on('child_added', (msgSnap) => {
+                            processMessageForDb(dbState, newDeviceId, msgSnap.key, msgSnap.val());
+                        });
+                    }
+                });
+                setTimeout(() => { initialDevicesFired = true; }, 3000);
+            }
+
+            fetch(dbState.url + "user_list.json?shallow=true")
+                .then(r => r.json())
+                .then(data => {
+                    if (data && typeof data === 'object') {
+                        Object.keys(data).forEach(d => dbState.devices.add(d));
+                        updateGlobalStats();
+                    }
+                })
+                .catch(e => console.error("Error fetching device list on " + dbState.host, e))
+                .finally(() => {
+                    fetch(dbState.url + 'web_status.json')
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data && data.session_start_key) {
+                                dbState.sessionStartKey = data.session_start_key;
+                            } else {
+                                dbState.sessionStartKey = db.ref().push().key;
+                                fetch(dbState.url + 'web_status.json', {
+                                    method: 'PATCH',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ session_start_key: dbState.sessionStartKey })
+                                }).catch(() => {});
+                            }
+
+                            startListeningToDevices(dbState.sessionStartKey);
+
+                            db.ref('web_status/session_start_key').on('value', (snap) => {
+                                const newKey = snap.val();
+                                if (newKey && newKey !== dbState.sessionStartKey) {
+                                    applySessionReset(dbState, newKey);
+                                }
+                            });
+                        }).catch(() => {
+                            dbState.sessionStartKey = db.ref().push().key;
+                            startListeningToDevices(dbState.sessionStartKey);
+                        });
+                });
+        }
+    </script>
+</body>
+</html>
