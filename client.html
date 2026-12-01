@@ -315,6 +315,122 @@
             font-size: 1.2rem;
         }
 
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .admin-access-btn {
+            background: rgba(139, 92, 246, 0.16);
+            color: #ddd6fe;
+            border: 1px solid rgba(139, 92, 246, 0.45);
+            padding: 0.5rem 0.95rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .admin-access-btn:hover {
+            background: rgba(139, 92, 246, 0.32);
+            transform: translateY(-1px);
+        }
+
+        #adminAuthModal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        #adminAuthModal.hidden {
+            display: none !important;
+        }
+
+        .auth-modal-card {
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .auth-modal-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 0.4rem;
+            color: #fff;
+        }
+
+        .auth-modal-card p {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .auth-modal-card input {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .auth-modal-card input:focus {
+            border-color: var(--primary);
+        }
+
+        .auth-modal-error {
+            color: var(--danger);
+            font-size: 0.82rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .auth-modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .auth-modal-actions button {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+        }
+
+        .auth-submit-btn {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .auth-submit-btn:hover {
+            background: #7c3aed;
+        }
+
+        .auth-cancel-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        }
+
     </style>
 </head>
 <body>
@@ -324,11 +440,27 @@
         <p>The system has been paused by the administrator.</p>
     </div>
 
+    <div id="adminAuthModal" class="hidden" onclick="if(event.target===this) closeAdminModal()">
+        <div class="auth-modal-card">
+            <h2>Admin Access</h2>
+            <p>Enter access key to open the admin control panel for these servers.</p>
+            <input type="password" id="adminModalPassword" placeholder="Enter password" onkeydown="if(event.key==='Enter') verifyClientAdmin()">
+            <div id="adminModalError" class="auth-modal-error">Incorrect access key.</div>
+            <div class="auth-modal-actions">
+                <button type="button" class="auth-cancel-btn" onclick="closeAdminModal()">Cancel</button>
+                <button type="button" class="auth-submit-btn" onclick="verifyClientAdmin()">Unlock Admin</button>
+            </div>
+        </div>
+    </div>
+
     <div class="header">
         <h1>Live SMS Stream</h1>
-        <div id="statusBadge" class="status-badge connecting">
-            <div class="status-dot"></div>
-            <span id="statusText">Connecting...</span>
+        <div class="header-actions">
+            <div id="statusBadge" class="status-badge connecting">
+                <div class="status-dot"></div>
+                <span id="statusText">Connecting...</span>
+            </div>
+            <button type="button" id="adminAccessBtn" class="admin-access-btn" onclick="openAdminModal()">Admin Access</button>
         </div>
     </div>
 
@@ -571,11 +703,64 @@
             pulse();
         }
 
+        const TARGET_HASH = "d931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc";
+
+        async function hashString(str) {
+            const buffer = new TextEncoder().encode(str);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function encodeToken(str) {
+            let xor = "";
+            for (let i = 0; i < str.length; i++) {
+                xor += String.fromCharCode(str.charCodeAt(i) ^ 42);
+            }
+            return btoa(xor);
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById('adminAuthModal');
+            const input = document.getElementById('adminModalPassword');
+            const err = document.getElementById('adminModalError');
+            err.style.display = 'none';
+            input.value = '';
+            modal.classList.remove('hidden');
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminAuthModal').classList.add('hidden');
+        }
+
+        async function verifyClientAdmin() {
+            const input = document.getElementById('adminModalPassword').value;
+            const hash = await hashString(input);
+            if (hash !== TARGET_HASH) {
+                document.getElementById('adminModalError').style.display = 'block';
+                return;
+            }
+
+            const urls = dbStates.map(d => d.url);
+            const handoff = JSON.stringify({ ts: Date.now(), urls: urls });
+            try { sessionStorage.setItem('agy_admin_handoff', handoff); } catch (e) {}
+            try { window.name = 'AGY_ADMIN_HANDOFF:' + handoff; } catch (e) {}
+
+            const target = new URL('index.html', window.location.href);
+            if (urls.length > 0) {
+                const payload = urls.length === 1 ? urls[0] : JSON.stringify(urls);
+                target.searchParams.set('token', encodeToken(payload));
+                target.searchParams.set('autostart', '1');
+            }
+            window.location.href = target.toString();
+        }
+
         function evaluateOfflineOverlay() {
             const overlay = document.getElementById('offlineOverlay');
             const allOffline = dbStates.length > 0 && dbStates.every(d => d.isAdminOnline === false);
             if (allOffline) {
-                overlay.innerHTML = '<h2>Access Denied</h2><p>Come with right URL</p>';
+                overlay.innerHTML = '<h2>Access Denied</h2><p>Come with right URL</p><button type="button" class="admin-access-btn" style="margin-top: 1.5rem;" onclick="openAdminModal()">Admin Access</button>';
                 overlay.classList.remove('hidden');
             } else {
                 overlay.classList.add('hidden');

@@ -80,7 +80,7 @@
             color: #cbd5e1;
         }
 
-        input {
+        input, textarea {
             width: 100%;
             padding: 1rem 1.25rem;
             background: rgba(15, 23, 42, 0.6);
@@ -92,7 +92,14 @@
             outline: none;
         }
 
-        input:focus {
+        textarea {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.5;
+            font-size: 0.92rem;
+        }
+
+        input:focus, textarea:focus {
             border-color: var(--primary);
             box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
         }
@@ -238,6 +245,41 @@
         .status-text.offline {
             color: var(--danger);
         }
+        .status-text.partial {
+            color: #f59e0b;
+        }
+
+        .bulk-status-ok {
+            color: #34d399;
+        }
+
+        .db-status-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .server-toggle-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 0.22rem 0.6rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            border-radius: 99px;
+            line-height: 1.2;
+        }
+
+        .server-toggle-btn.on {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.45);
+        }
+
+        .server-toggle-btn.off {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.45);
+        }
 
         .fb-url-list {
             display: flex;
@@ -380,6 +422,11 @@
         
         <div id="configArea">
             <div class="form-group">
+                <label>Paste Multiple Firebase URLs (Bulk Box)</label>
+                <textarea id="fbBulkInput" rows="4" oninput="onBulkInputChange()" placeholder="1.https://project1-default-rtdb.firebaseio.com&#10;2.https://project2-default-rtdb.firebaseio.com"></textarea>
+                <p id="bulkStatus" class="helper-hint">Paste numbered lists (1.url, 2.url), line-by-line, or comma-separated URLs to auto-fill below.</p>
+            </div>
+            <div class="form-group">
                 <label>Firebase Realtime Database URLs</label>
                 <div id="fbUrlList" class="fb-url-list">
                     <div class="fb-url-row">
@@ -388,7 +435,7 @@
                     </div>
                 </div>
                 <button type="button" class="add-db-btn" onclick="addDbInput()">+ Add Another Firebase</button>
-                <p class="helper-hint">Add one or more Firebase URLs (or paste comma/newline-separated URLs). All databases will be scanned together.</p>
+                <p class="helper-hint">All listed databases will be scanned together.</p>
             </div>
             <button onclick="startSystem()">Connect & Start System</button>
         </div>
@@ -459,6 +506,7 @@
         let activeDbs = [];
         let isPollingViewers = false;
         let viewersTimerId = null;
+        let pendingPreloadUrls = [];
 
         function escapeHtml(str) {
             return String(str).replace(/[&<>"']/g, s => ({
@@ -479,6 +527,12 @@
             if (hash === TARGET_HASH) {
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('adminSection').classList.remove('hidden');
+                if (pendingPreloadUrls.length > 0) {
+                    const urls = [...pendingPreloadUrls];
+                    pendingPreloadUrls = [];
+                    populateConfigUrls(urls);
+                    startSystemWithUrls(urls, { preserveStatus: true });
+                }
             } else {
                 document.getElementById('loginError').style.display = 'block';
             }
@@ -494,6 +548,27 @@
             `;
             list.appendChild(row);
             updateRemoveButtons();
+        }
+
+        function setDbInputs(urls) {
+            const list = document.getElementById('fbUrlList');
+            list.innerHTML = '';
+            const items = urls.length > 0 ? urls : [''];
+            items.forEach(u => addDbInput(u));
+            updateRemoveButtons();
+        }
+
+        function populateConfigUrls(urls) {
+            setDbInputs(urls);
+            const bulkEl = document.getElementById('fbBulkInput');
+            if (bulkEl) {
+                bulkEl.value = urls.map((u, i) => `${i + 1}.${u}`).join('\n');
+                const statusEl = document.getElementById('bulkStatus');
+                if (statusEl) {
+                    statusEl.innerText = `Loaded ${urls.length} Firebase URL${urls.length > 1 ? 's' : ''}.`;
+                    statusEl.className = 'helper-hint bulk-status-ok';
+                }
+            }
         }
 
         function removeDbInput(btn) {
@@ -512,16 +587,62 @@
         }
 
         function normalizeDbUrl(raw) {
-            let url = raw.trim();
+            let url = String(raw || '').trim();
             if (!url) return null;
             if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             if (!url.endsWith('/')) url += '/';
             try {
                 const parsed = new URL(url);
-                if (!parsed.hostname) return null;
+                if (!parsed.hostname || !parsed.hostname.includes('.')) return null;
                 return parsed.origin + '/';
             } catch (e) {
                 return null;
+            }
+        }
+
+        function cleanUrlToken(raw) {
+            let s = String(raw || '').trim();
+            if (!s) return null;
+            s = s.replace(/^\s*(?:[-*•]\s+|\d+(?:\.\s*|\)\s*|:\s*|\s+-\s+))/, '').trim();
+            s = s.replace(/[,;]+$/, '').trim();
+            if (!s) return null;
+            return normalizeDbUrl(s);
+        }
+
+        function parseUrlsFromText(text) {
+            const urls = [];
+            const seen = new Set();
+            const lines = String(text || '').split(/\r?\n/);
+            lines.forEach(line => {
+                const chunks = line.split(/[\s,;]+/).filter(Boolean);
+                chunks.forEach(chunk => {
+                    const normalized = cleanUrlToken(chunk);
+                    if (normalized && !seen.has(normalized)) {
+                        seen.add(normalized);
+                        urls.push(normalized);
+                    }
+                });
+            });
+            return urls;
+        }
+
+        function onBulkInputChange() {
+            const bulkEl = document.getElementById('fbBulkInput');
+            const statusEl = document.getElementById('bulkStatus');
+            const text = bulkEl.value;
+            if (!text.trim()) {
+                statusEl.innerText = 'Paste numbered lists (1.url, 2.url), line-by-line, or comma-separated URLs to auto-fill below.';
+                statusEl.className = 'helper-hint';
+                return;
+            }
+            const parsed = parseUrlsFromText(text);
+            if (parsed.length > 0) {
+                setDbInputs(parsed);
+                statusEl.innerText = `Detected ${parsed.length} Firebase URL${parsed.length > 1 ? 's' : ''} — auto-filled below.`;
+                statusEl.className = 'helper-hint bulk-status-ok';
+            } else {
+                statusEl.innerText = 'No valid Firebase URLs detected yet.';
+                statusEl.className = 'helper-hint';
             }
         }
 
@@ -530,15 +651,22 @@
             const urls = [];
             const seen = new Set();
             inputs.forEach(input => {
-                const parts = input.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
-                parts.forEach(part => {
-                    const normalized = normalizeDbUrl(part);
-                    if (normalized && !seen.has(normalized)) {
-                        seen.add(normalized);
-                        urls.push(normalized);
+                parseUrlsFromText(input.value).forEach(url => {
+                    if (!seen.has(url)) {
+                        seen.add(url);
+                        urls.push(url);
                     }
                 });
             });
+            const bulkEl = document.getElementById('fbBulkInput');
+            if (urls.length === 0 && bulkEl && bulkEl.value.trim()) {
+                parseUrlsFromText(bulkEl.value).forEach(url => {
+                    if (!seen.has(url)) {
+                        seen.add(url);
+                        urls.push(url);
+                    }
+                });
+            }
             return urls;
         }
 
@@ -549,6 +677,50 @@
                 xor += String.fromCharCode(str.charCodeAt(i) ^ 42);
             }
             return btoa(xor);
+        }
+
+        function decodeToken(b64) {
+            try {
+                let str = atob(b64);
+                let out = "";
+                for (let i = 0; i < str.length; i++) {
+                    out += String.fromCharCode(str.charCodeAt(i) ^ 42);
+                }
+                return out;
+            } catch (e) { return null; }
+        }
+
+        function parseDbUrlsFromParams(params) {
+            const rawCandidates = [];
+            const token = params.get('token');
+            if (token) {
+                const decoded = decodeToken(token);
+                if (decoded) {
+                    const trimmed = decoded.trim();
+                    if (trimmed.startsWith('[')) {
+                        try {
+                            const arr = JSON.parse(trimmed);
+                            if (Array.isArray(arr)) rawCandidates.push(...arr);
+                        } catch (e) {}
+                    } else {
+                        rawCandidates.push(...trimmed.split(/[\s,;|]+/));
+                    }
+                }
+            }
+            params.getAll('db').forEach(val => {
+                rawCandidates.push(...val.split(/[\s,;|]+/));
+            });
+
+            const unique = [];
+            const seen = new Set();
+            rawCandidates.forEach(item => {
+                const normalized = normalizeDbUrl(item);
+                if (normalized && !seen.has(normalized)) {
+                    seen.add(normalized);
+                    unique.push(normalized);
+                }
+            });
+            return unique;
         }
 
         function copyGeneratedLink() {
@@ -576,6 +748,28 @@
             ta.remove();
         }
 
+        function syncMasterStatusUI() {
+            if (activeDbs.length === 0) return;
+            const toggle = document.getElementById('onlineToggle');
+            const text = document.getElementById('statusText');
+            const allOnline = activeDbs.every(d => d.isOnline);
+            const allOffline = activeDbs.every(d => !d.isOnline);
+
+            if (allOnline) {
+                toggle.checked = true;
+                text.innerText = "ONLINE";
+                text.className = "status-text";
+            } else if (allOffline) {
+                toggle.checked = false;
+                text.innerText = "OFFLINE";
+                text.className = "status-text offline";
+            } else {
+                toggle.checked = true;
+                text.innerText = "PARTIAL";
+                text.className = "status-text partial";
+            }
+        }
+
         function updateGlobalStats() {
             let totalDevices = 0;
             let totalSms = 0;
@@ -595,12 +789,17 @@
             const dbsListEl = document.getElementById('connectedDbsList');
             dbsListEl.innerHTML = activeDbs.map((dbState, idx) => {
                 const statusClass = dbState.connected ? 'connected' : 'disconnected';
+                const btnClass = dbState.isOnline ? 'on' : 'off';
+                const btnLabel = dbState.isOnline ? 'ON' : 'OFF';
                 return `<div class="db-status-item">
                     <div class="db-status-name" title="${escapeHtml(dbState.url)}">
                         <span class="db-dot ${statusClass}"></span>
-                        <span>DB ${idx + 1}: ${escapeHtml(dbState.host)}</span>
+                        <span>Server ${idx + 1}: ${escapeHtml(dbState.host)}</span>
                     </div>
-                    <span class="db-status-meta">${dbState.devices.size} dev &middot; ${dbState.totalCount} SMS</span>
+                    <div class="db-status-actions">
+                        <span class="db-status-meta">${dbState.devices.size} dev &middot; ${dbState.totalCount} SMS</span>
+                        <button type="button" class="server-toggle-btn ${btnClass}" onclick="toggleSingleServer(${idx})">${btnLabel}</button>
+                    </div>
                 </div>`;
             }).join('');
         }
@@ -663,7 +862,12 @@
         function startSystem() {
             const fbUrls = collectDbUrls();
             if (fbUrls.length === 0) return alert("Please enter at least one valid Firebase URL");
+            setDbInputs(fbUrls);
+            startSystemWithUrls(fbUrls, { preserveStatus: false });
+        }
 
+        function startSystemWithUrls(fbUrls, options = {}) {
+            const preserveStatus = options.preserveStatus === true;
             cleanupDatabases(false);
 
             document.getElementById('configArea').classList.add('hidden');
@@ -687,6 +891,7 @@
                     app: null,
                     db: null,
                     connected: false,
+                    isOnline: true,
                     devices: new Set(),
                     totalCount: 0,
                     dacCount: 0,
@@ -694,37 +899,46 @@
                     seenMessageKeys: new Set()
                 };
                 activeDbs.push(dbState);
-                listenForStatsOnDb(dbState);
+                listenForStatsOnDb(dbState, preserveStatus);
             });
 
             updateGlobalStats();
-            setFirebaseStatus(true);
+            if (!preserveStatus) {
+                setFirebaseStatus(true);
+            }
+            syncMasterStatusUI();
             startViewersPolling();
+        }
+
+        function toggleSingleServer(idx) {
+            const dbState = activeDbs[idx];
+            if (!dbState) return;
+            dbState.isOnline = !dbState.isOnline;
+            setSingleFirebaseStatus(dbState, dbState.isOnline);
+            syncMasterStatusUI();
+            updateGlobalStats();
         }
 
         function toggleStatus() {
             const isOnline = document.getElementById('onlineToggle').checked;
-            const text = document.getElementById('statusText');
+            setFirebaseStatus(isOnline);
+            syncMasterStatusUI();
+            updateGlobalStats();
+        }
 
-            if (isOnline) {
-                text.innerText = "ONLINE";
-                text.className = "status-text";
-                setFirebaseStatus(true);
-            } else {
-                text.innerText = "OFFLINE";
-                text.className = "status-text offline";
-                setFirebaseStatus(false);
-            }
+        function setSingleFirebaseStatus(dbState, isOnline) {
+            dbState.isOnline = isOnline;
+            fetch(dbState.url + 'web_status.json', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ is_online: isOnline })
+            }).catch(e => console.error("Error updating status on " + dbState.host, e));
         }
 
         function setFirebaseStatus(isOnline) {
             if (activeDbs.length === 0) return;
             activeDbs.forEach(dbState => {
-                fetch(dbState.url + 'web_status.json', {
-                    method: 'PATCH',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ is_online: isOnline })
-                }).catch(e => console.error("Error updating status on " + dbState.host, e));
+                setSingleFirebaseStatus(dbState, isOnline);
             });
         }
 
@@ -818,7 +1032,7 @@
             updateGlobalStats();
         }
 
-        function listenForStatsOnDb(dbState) {
+        function listenForStatsOnDb(dbState, preserveStatus = false) {
             const appName = 'adminApp_' + dbState.index + '_' + Date.now();
             dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
             dbState.db = dbState.app.database();
@@ -866,6 +1080,12 @@
                     fetch(dbState.url + 'web_status.json')
                         .then(r => r.json())
                         .then(data => {
+                            if (preserveStatus && data && typeof data === 'object' && data.is_online !== undefined) {
+                                dbState.isOnline = data.is_online !== false;
+                                syncMasterStatusUI();
+                                updateGlobalStats();
+                            }
+
                             if (data && data.session_start_key) {
                                 dbState.sessionStartKey = data.session_start_key;
                             } else {
@@ -891,6 +1111,47 @@
                         });
                 });
         }
+
+        function consumeAdminHandoff() {
+            let raw = null;
+            try {
+                raw = sessionStorage.getItem('agy_admin_handoff');
+                if (raw) sessionStorage.removeItem('agy_admin_handoff');
+            } catch (e) {}
+
+            if (!raw && typeof window.name === 'string' && window.name.startsWith('AGY_ADMIN_HANDOFF:')) {
+                raw = window.name.slice('AGY_ADMIN_HANDOFF:'.length);
+                try { window.name = ''; } catch (e) {}
+            }
+
+            if (!raw) return null;
+            try {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.ts === 'number' && (Date.now() - parsed.ts < 120000)) {
+                    return parsed;
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        window.onload = () => {
+            const params = new URLSearchParams(window.location.search);
+            const paramUrls = parseDbUrlsFromParams(params);
+            const handoff = consumeAdminHandoff();
+            const handoffUrls = handoff && Array.isArray(handoff.urls)
+                ? handoff.urls.map(normalizeDbUrl).filter(Boolean)
+                : [];
+            const targetUrls = paramUrls.length > 0 ? paramUrls : handoffUrls;
+
+            if (handoff && targetUrls.length > 0) {
+                document.getElementById('loginSection').classList.add('hidden');
+                document.getElementById('adminSection').classList.remove('hidden');
+                populateConfigUrls(targetUrls);
+                startSystemWithUrls(targetUrls, { preserveStatus: true });
+            } else if (targetUrls.length > 0) {
+                pendingPreloadUrls = targetUrls;
+            }
+        };
     </script>
 </body>
 </html>
