@@ -630,6 +630,7 @@
             display: inline-block;
             width: 58px;
             height: 32px;
+            margin-bottom: 0;
             flex-shrink: 0;
         }
 
@@ -637,6 +638,9 @@
             opacity: 0;
             width: 0;
             height: 0;
+            padding: 0;
+            margin: 0;
+            border: none;
         }
 
         .slider {
@@ -856,7 +860,7 @@
                 <label>Firebase Realtime Database URLs (V2)</label>
                 <div id="fbUrlList" class="fb-url-list">
                     <div class="fb-url-row">
-                        <input type="url" class="fb-url-input" placeholder="https://v059-af671-default-rtdb.firebaseio.com">
+                        <input type="url" class="fb-url-input" placeholder="https://your-project-default-rtdb.firebaseio.com">
                         <button type="button" class="remove-db-btn hidden" onclick="removeDbInput(this)" title="Remove">&times;</button>
                     </div>
                 </div>
@@ -877,7 +881,7 @@
 
             <div class="stats-grid">
                 <div class="stat-card">
-                    <h3>Connected DBs</h3>
+                    <h3>Connected Servers</h3>
                     <div class="value" id="statDbs">0</div>
                 </div>
                 <div class="stat-card">
@@ -895,7 +899,7 @@
             </div>
 
             <div class="stat-card panel-card">
-                <h3>Connected Firebase Databases <span class="v2-badge">V2</span></h3>
+                <h3>Connected Servers <span class="v2-badge">V2</span></h3>
                 <div id="connectedDbsList" class="db-status-list"></div>
             </div>
 
@@ -908,7 +912,7 @@
 
             <div class="controls">
                 <div class="status-label">
-                    <span>System V2 Status:</span>
+                    <span>Client URL Access (V2):</span>
                     <span id="statusText" class="status-text">ONLINE</span>
                 </div>
                 <label class="toggle-switch">
@@ -919,7 +923,7 @@
 
             <div class="action-bar">
                 <button onclick="resetDacCount()" class="secondary-btn btn-reset">Start / Reset DAC Count</button>
-                <button onclick="changeDatabase()" class="btn-secondary-glass">Change DB</button>
+                <button onclick="changeDatabase()" class="btn-secondary-glass">Change Servers</button>
                 <button onclick="logout()" class="btn-danger-glass">Logout</button>
             </div>
         </div>
@@ -1069,9 +1073,9 @@
             dbsListEl.innerHTML = activeDbs.map((dbState, idx) => {
                 const statusClass = dbState.connected ? 'connected' : 'disconnected';
                 return `<div class="db-status-item">
-                    <div class="db-status-name" title="${escapeHtml(dbState.url)}">
+                    <div class="db-status-name">
                         <span class="db-dot ${statusClass}"></span>
-                        <span>DB ${idx + 1}: ${escapeHtml(dbState.host)}</span>
+                        <span>Server ${idx + 1}</span>
                     </div>
                     <span class="db-status-meta">${dbState.devices.size} dev &middot; ${dbState.totalCount} SMS</span>
                 </div>`;
@@ -1141,11 +1145,17 @@
 
             document.getElementById('configArea').classList.add('hidden');
             document.getElementById('liveDashboard').classList.remove('hidden');
+            document.getElementById('onlineToggle').checked = true;
+            const statusTextEl = document.getElementById('statusText');
+            statusTextEl.innerText = "ONLINE (UNLOCKED)";
+            statusTextEl.className = "status-text";
 
-            const baseUrl = window.location.href.replace('index.html', '').split('?')[0];
             const payload = fbUrls.length === 1 ? fbUrls[0] : JSON.stringify(fbUrls);
             const token = encodeToken(payload);
-            const finalUrl = baseUrl + (baseUrl.endsWith('/') ? '' : '/') + 'client.html?token=' + encodeURIComponent(token);
+            const clientTarget = new URL('client.html', window.location.href);
+            clientTarget.search = '?token=' + encodeURIComponent(token);
+            clientTarget.hash = '';
+            const finalUrl = clientTarget.href;
 
             const a = document.getElementById('generatedUrl');
             a.href = finalUrl;
@@ -1180,11 +1190,11 @@
             const text = document.getElementById('statusText');
 
             if (isOnline) {
-                text.innerText = "ONLINE";
+                text.innerText = "ONLINE (UNLOCKED)";
                 text.className = "status-text";
                 setFirebaseStatus(true);
             } else {
-                text.innerText = "OFFLINE";
+                text.innerText = "LOCKED (OFFLINE)";
                 text.className = "status-text offline";
                 setFirebaseStatus(false);
             }
@@ -1197,7 +1207,11 @@
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ is_online: isOnline })
-                }).catch(e => console.error("Error updating status on " + dbState.host, e));
+                }).catch(e => console.error("Error updating status on Server " + (dbState.index + 1), e));
+
+                if (dbState.db) {
+                    dbState.db.ref('web_status').update({ is_online: isOnline }).catch(() => {});
+                }
             });
         }
 
@@ -1227,7 +1241,7 @@
                         method: 'PATCH',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ session_start_key: newKey })
-                    }).catch(e => console.error("Error resetting DAC on " + dbState.host, e));
+                    }).catch(e => console.error("Error resetting DAC on Server " + (dbState.index + 1), e));
                 });
             }
         }
@@ -1263,7 +1277,7 @@
             document.getElementById('onlineToggle').checked = true;
 
             const text = document.getElementById('statusText');
-            text.innerText = "ONLINE";
+            text.innerText = "ONLINE (UNLOCKED)";
             text.className = "status-text";
         }
 
@@ -1334,7 +1348,7 @@
                         updateGlobalStats();
                     }
                 })
-                .catch(e => console.error("Error fetching device list on " + dbState.host, e))
+                .catch(e => console.error("Error fetching device list on Server " + (dbState.index + 1), e))
                 .finally(() => {
                     fetch(dbState.url + 'web_status.json')
                         .then(r => r.json())
