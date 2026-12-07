@@ -2,198 +2,635 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Netlify SMS Forwarder</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060609">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Admin V2 - Live SMS Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0f172a;
-            --primary: #8b5cf6;
-            --primary-hover: #7c3aed;
-            --surface: rgba(30, 41, 59, 0.7);
-            --border: rgba(255, 255, 255, 0.1);
-            --text: #f8fafc;
-            --text-muted: #94a3b8;
-            --danger: #ef4444;
-            --success: #10b981;
+            --bg-canvas: #060609;
+            --glass-bg: linear-gradient(155deg, rgba(255, 248, 232, 0.11) 0%, rgba(255, 255, 255, 0.045) 48%, rgba(255, 244, 224, 0.02) 100%);
+            --glass-panel: rgba(14, 13, 18, 0.56);
+            --glass-border: rgba(255, 240, 205, 0.18);
+            --glass-border-soft: rgba(255, 244, 224, 0.1);
+            --glass-highlight: rgba(255, 249, 230, 0.34);
+            --glass-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.72), 0 4px 16px rgba(0, 0, 0, 0.36);
+
+            --gold-bright: #fef08a;
+            --gold-primary: #fbbf24;
+            --gold-deep: #f59e0b;
+            --amber-copper: #fb923c;
+            --rose-coral: #fb7185;
+            --emerald-online: #34d399;
+            --emerald-glow: #10b981;
+            --crimson-offline: #ff453a;
+
+            --text-primary: rgba(255, 252, 245, 0.96);
+            --text-secondary: rgba(240, 234, 222, 0.7);
+            --text-tertiary: rgba(240, 234, 222, 0.46);
+
+            --radius-xl: 28px;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 999px;
+            --blur-glass: blur(28px) saturate(185%);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            background-color: var(--bg-canvas);
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(at 0% 0%, rgba(139, 92, 246, 0.15) 0px, transparent 50%),
-                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
-            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 2rem;
             flex-direction: column;
+            padding-top: max(1.25rem, env(safe-area-inset-top));
+            padding-right: max(1rem, env(safe-area-inset-right));
+            padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+            padding-left: max(1rem, env(safe-area-inset-left));
+            overflow-x: hidden;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
+        /* Obsidian Titanium & Aurora Gold Liquid Wallpaper */
+        .liquid-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(125% 95% at 50% 0%, #17120c 0%, #09080c 58%, #050507 100%);
+        }
+
+        .liquid-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 240, 200, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 240, 200, 0.03) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.8), transparent 78%);
+            -webkit-mask-image: radial-gradient(circle at 50% 35%, rgba(0, 0, 0, 0.8), transparent 78%);
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            will-change: transform;
+            opacity: 0.78;
+        }
+
+        .liquid-orb.orb-1 {
+            width: min(74vw, 580px);
+            height: min(74vw, 580px);
+            top: -15%;
+            left: -14%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.34) 0%, rgba(251, 191, 36, 0.14) 45%, transparent 72%);
+            animation: floatOrb1 19s ease-in-out infinite alternate;
+        }
+
+        .liquid-orb.orb-2 {
+            width: min(70vw, 540px);
+            height: min(70vw, 540px);
+            top: 12%;
+            right: -18%;
+            background: radial-gradient(circle, rgba(244, 63, 94, 0.24) 0%, rgba(251, 146, 60, 0.14) 48%, transparent 72%);
+            animation: floatOrb2 23s ease-in-out infinite alternate;
+        }
+
+        .liquid-orb.orb-3 {
+            width: min(80vw, 620px);
+            height: min(80vw, 620px);
+            bottom: -20%;
+            left: 16%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(20, 184, 166, 0.1) 46%, transparent 72%);
+            animation: floatOrb3 27s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatOrb1 {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(6%, 8%, 0) scale(1.09); }
+        }
+
+        @keyframes floatOrb2 {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-7%, 9%, 0) scale(1.07); }
+        }
+
+        @keyframes floatOrb3 {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(5%, -8%, 0) scale(1.1); }
+        }
+
+        /* Main Liquid Glass Card */
         .glass-card {
-            background: var(--surface);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-            border-radius: 24px;
-            padding: 3rem;
+            position: relative;
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-glass);
+            -webkit-backdrop-filter: var(--blur-glass);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 2.25rem;
             width: 100%;
-            max-width: 600px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-            margin-bottom: 2rem;
+            max-width: 650px;
+            box-shadow:
+                var(--glass-shadow),
+                inset 0 1px 0 var(--glass-highlight),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+                inset 1px 0 0 rgba(255, 240, 200, 0.12);
+            overflow: hidden;
+            animation: cardReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(180deg, rgba(255, 250, 235, 0.13) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 58%);
+            pointer-events: none;
+        }
+
+        @keyframes cardReveal {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Header & V2 Branding */
+        .card-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .title-cluster {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.36), rgba(249, 115, 22, 0.24));
+            border: 1px solid rgba(254, 240, 138, 0.45);
+            box-shadow:
+                0 10px 24px rgba(245, 158, 11, 0.26),
+                inset 0 1px 0 rgba(255, 255, 255, 0.48);
+            color: var(--gold-bright);
+        }
+
+        .brand-emblem svg {
+            width: 21px;
+            height: 21px;
         }
 
         h1 {
-            font-size: 2rem;
+            font-size: clamp(1.45rem, 3.6vw, 1.9rem);
             font-weight: 800;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, #fff 0%, #c4b5fd 100%);
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #ffffff 0%, #fef3c7 55%, #fbbf24 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .v2-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.22rem 0.62rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #1c1102;
+            -webkit-text-fill-color: #1c1102;
+            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow:
+                0 6px 18px rgba(245, 158, 11, 0.38),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .v2-edition-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--gold-bright);
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .v2-edition-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            box-shadow: 0 0 8px var(--gold-primary);
         }
 
         p.subtitle {
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.75rem;
+            font-size: 0.92rem;
             line-height: 1.5;
         }
 
+        /* Forms & Inputs */
         .form-group {
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.35rem;
         }
 
         label {
             display: block;
             margin-bottom: 0.5rem;
-            font-size: 0.875rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            color: #cbd5e1;
+            color: rgba(255, 248, 232, 0.85);
+            letter-spacing: -0.01em;
         }
 
-        input, textarea {
+        input {
             width: 100%;
-            padding: 1rem 1.25rem;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            color: var(--text);
-            font-size: 1rem;
-            transition: all 0.3s ease;
+            padding: 0.92rem 1.1rem;
+            background: rgba(8, 8, 12, 0.56);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.96rem;
+            transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
             outline: none;
+            box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
         }
 
-        textarea {
-            resize: vertical;
-            min-height: 105px;
-            line-height: 1.5;
-            font-size: 0.92rem;
+        input::placeholder {
+            color: var(--text-tertiary);
         }
 
-        input:focus, textarea:focus {
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+        input:focus {
+            background: rgba(10, 10, 15, 0.72);
+            border-color: rgba(251, 191, 36, 0.55);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.16);
         }
 
         button {
             width: 100%;
-            padding: 1rem;
-            background: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 1rem;
-            font-weight: 600;
+            padding: 0.95rem 1.15rem;
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 52%, #f59e0b 100%);
+            color: #180f02;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 1rem;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+            margin-top: 0.75rem;
+            box-shadow:
+                0 12px 28px -8px rgba(245, 158, 11, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
         }
 
         button:hover {
-            background: var(--primary-hover);
             transform: translateY(-2px);
+            filter: brightness(1.05);
+            box-shadow:
+                0 16px 34px -8px rgba(245, 158, 11, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.75);
+        }
+
+        button:active {
+            transform: scale(0.985);
         }
 
         .hidden {
             display: none !important;
         }
-        
+
         .error-msg {
-            color: #ef4444;
-            font-size: 0.875rem;
-            margin-top: 0.5rem;
+            color: #fda4af;
+            background: rgba(255, 69, 58, 0.12);
+            border: 1px solid rgba(255, 69, 58, 0.3);
+            border-radius: 10px;
+            padding: 0.55rem 0.85rem;
+            font-size: 0.84rem;
+            font-weight: 500;
+            margin-top: 0.65rem;
             display: none;
         }
 
+        /* Client Link Share Card */
         .result-box {
-            margin-top: 1.5rem;
-            padding: 1.5rem;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px dashed #34d399;
-            border-radius: 12px;
+            margin-top: 0.25rem;
+            padding: 1.2rem;
+            background: linear-gradient(155deg, rgba(16, 185, 129, 0.14) 0%, rgba(251, 191, 36, 0.08) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            box-shadow:
+                0 12px 28px -12px rgba(16, 185, 129, 0.28),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-lg);
             word-break: break-all;
         }
-        
-        .result-box a {
-            color: #34d399;
-            font-weight: bold;
-            text-decoration: none;
+
+        .result-box label {
+            color: #6ee7b7;
+            margin-bottom: 0.45rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
+        .result-box a {
+            display: block;
+            color: #fef3c7;
+            font-weight: 600;
+            font-size: 0.86rem;
+            line-height: 1.45;
+            text-decoration: none;
+            background: rgba(0, 0, 0, 0.26);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.65rem 0.8rem;
+        }
+
+        .result-box a:hover {
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+
+        .copy-link-btn {
+            width: auto;
+            margin-top: 0.75rem;
+            padding: 0.52rem 1.05rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            border-radius: var(--radius-pill);
+            background: rgba(52, 211, 153, 0.2);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        .copy-link-btn:hover {
+            background: rgba(52, 211, 153, 0.32);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+        }
+
+        /* Bento Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            margin-top: 2rem;
+            gap: 0.85rem;
+            margin-top: 1.35rem;
         }
 
         .stat-card {
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.5rem;
+            position: relative;
+            background: rgba(12, 12, 16, 0.48);
+            border: 1px solid var(--glass-border-soft);
+            box-shadow:
+                0 12px 28px -12px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem 1rem;
             text-align: center;
+            overflow: hidden;
         }
 
         .stat-card h3 {
-            font-size: 0.875rem;
-            color: var(--text-muted);
-            margin-bottom: 0.5rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.35rem;
+            letter-spacing: -0.01em;
         }
 
         .stat-card .value {
-            font-size: 2.5rem;
+            font-size: clamp(1.75rem, 4.5vw, 2.35rem);
             font-weight: 800;
-            color: #fff;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stat-card.highlight {
+            background: linear-gradient(155deg, rgba(251, 191, 36, 0.18) 0%, rgba(249, 115, 22, 0.1) 55%, rgba(244, 63, 94, 0.06) 100%);
+            border-color: rgba(253, 224, 71, 0.36);
+            box-shadow:
+                0 14px 32px -12px rgba(245, 158, 11, 0.32),
+                inset 0 1px 0 rgba(254, 249, 195, 0.36);
         }
 
         .stat-card.highlight .value {
-            color: var(--primary);
+            background: linear-gradient(135deg, #ffffff 0%, #fef08a 50%, #fb923c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        .controls {
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
+        .panel-card {
+            margin-top: 1rem;
+            text-align: left;
+            padding: 1.1rem;
+        }
+
+        .panel-card h3 {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.84rem;
+            color: rgba(255, 248, 232, 0.85);
+        }
+
+        /* DB Input Rows */
+        .fb-url-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .fb-url-row {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .fb-url-row input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .remove-db-btn {
+            width: 46px;
+            min-width: 46px;
+            height: 48px;
+            margin-top: 0;
+            padding: 0;
+            background: rgba(255, 69, 58, 0.14);
+            color: #fda4af;
+            border: 1px solid rgba(255, 69, 58, 0.34);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        .remove-db-btn:hover {
+            background: rgba(255, 69, 58, 0.28);
+            box-shadow: none;
+        }
+
+        .add-db-btn {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--gold-bright);
+            border: 1px dashed rgba(251, 191, 36, 0.42);
+            box-shadow: none;
+            margin-top: 0.7rem;
+            padding: 0.78rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .add-db-btn:hover {
+            background: rgba(251, 191, 36, 0.18);
+            box-shadow: 0 8px 20px -8px rgba(245, 158, 11, 0.25);
+        }
+
+        .helper-hint {
+            color: var(--text-tertiary);
+            font-size: 0.79rem;
+            margin-top: 0.55rem;
+            line-height: 1.45;
+        }
+
+        /* DB Status & Viewers Lists */
+        .db-status-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            text-align: left;
+            max-height: 155px;
+            overflow-y: auto;
+        }
+
+        .db-status-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 0.75rem;
+            padding: 0.55rem 0.8rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            font-size: 0.82rem;
+        }
+
+        .db-status-name {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .db-dot {
+            width: 8px;
+            height: 8px;
+            min-width: 8px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .db-dot.connected {
+            background: var(--emerald-online);
+            color: var(--emerald-online);
+        }
+
+        .db-dot.disconnected {
+            background: var(--crimson-offline);
+            color: var(--crimson-offline);
+        }
+
+        .db-status-meta {
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .viewers-box {
+            color: var(--text-secondary);
+            font-size: 0.86rem;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+
+        /* System Status Switch Bar */
+        .controls {
+            margin-top: 1.25rem;
+            padding: 1rem 1.1rem;
+            background: rgba(10, 10, 14, 0.45);
+            border: 1px solid var(--glass-border-soft);
+            border-radius: var(--radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
         }
 
         .toggle-switch {
             position: relative;
             display: inline-block;
-            width: 60px;
-            height: 34px;
+            width: 58px;
+            height: 32px;
+            flex-shrink: 0;
         }
 
         .toggle-switch input {
@@ -205,26 +642,29 @@
         .slider {
             position: absolute;
             cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: var(--danger);
-            transition: .4s;
+            inset: 0;
+            background-color: rgba(255, 69, 58, 0.85);
+            transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
             border-radius: 34px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
         }
 
         .slider:before {
             position: absolute;
             content: "";
-            height: 26px;
-            width: 26px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .4s;
+            height: 24px;
+            width: 24px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #ffffff;
+            transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
             border-radius: 50%;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
         }
 
         input:checked + .slider {
-            background-color: var(--success);
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
         }
 
         input:checked + .slider:before {
@@ -233,216 +673,202 @@
 
         .status-label {
             font-weight: 600;
-            font-size: 1.125rem;
+            font-size: 0.98rem;
             display: flex;
             align-items: center;
-            gap: 1rem;
+            gap: 0.65rem;
+            flex-wrap: wrap;
         }
 
         .status-text {
-            color: var(--success);
-        }
-        .status-text.offline {
-            color: var(--danger);
-        }
-        .status-text.partial {
-            color: #f59e0b;
-        }
-
-        .bulk-status-ok {
-            color: #34d399;
-        }
-
-        .db-status-actions {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .server-toggle-btn {
-            width: auto;
-            margin-top: 0;
-            padding: 0.22rem 0.6rem;
-            font-size: 0.72rem;
+            color: var(--emerald-online);
             font-weight: 700;
-            border-radius: 99px;
-            line-height: 1.2;
+            letter-spacing: 0.03em;
         }
 
-        .server-toggle-btn.on {
-            background: rgba(16, 185, 129, 0.2);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.45);
+        .status-text.offline {
+            color: var(--crimson-offline);
         }
 
-        .server-toggle-btn.off {
-            background: rgba(239, 68, 68, 0.2);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.45);
-        }
-
-        .fb-url-list {
+        /* Bottom Action Buttons */
+        .action-bar {
             display: flex;
-            flex-direction: column;
             gap: 0.75rem;
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--glass-border-soft);
+            flex-wrap: wrap;
         }
 
-        .fb-url-row {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
-
-        .fb-url-row input {
-            flex: 1;
-        }
-
-        .remove-db-btn {
-            width: 44px;
-            min-width: 44px;
-            height: 52px;
+        .action-bar button {
             margin-top: 0;
-            padding: 0;
-            background: rgba(239, 68, 68, 0.15);
-            color: #f87171;
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            font-size: 1.25rem;
-            line-height: 1;
+            flex: 1 1 150px;
+            padding: 0.85rem 1rem;
+            font-size: 0.88rem;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
-        .remove-db-btn:hover {
-            background: rgba(239, 68, 68, 0.3);
+        .btn-reset {
+            background: rgba(52, 211, 153, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.38);
         }
 
-        .add-db-btn {
-            background: rgba(139, 92, 246, 0.15);
-            color: #c4b5fd;
-            border: 1px dashed rgba(139, 92, 246, 0.5);
-            margin-top: 0.75rem;
-            padding: 0.75rem;
-            font-size: 0.9rem;
+        .btn-reset:hover {
+            background: rgba(52, 211, 153, 0.26);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
         }
 
-        .add-db-btn:hover {
-            background: rgba(139, 92, 246, 0.25);
+        .btn-secondary-glass {
+            background: rgba(255, 255, 255, 0.09);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .helper-hint {
-            color: var(--text-muted);
-            font-size: 0.8rem;
-            margin-top: 0.5rem;
-            line-height: 1.4;
+        .btn-secondary-glass:hover {
+            background: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         }
 
-        .copy-link-btn {
-            width: auto;
-            margin-top: 0.75rem;
-            padding: 0.5rem 1rem;
-            font-size: 0.85rem;
-            background: rgba(16, 185, 129, 0.2);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.4);
+        .btn-danger-glass {
+            background: rgba(255, 69, 58, 0.16);
+            color: #fda4af;
+            border: 1px solid rgba(255, 69, 58, 0.38);
         }
 
-        .copy-link-btn:hover {
-            background: rgba(16, 185, 129, 0.35);
+        .btn-danger-glass:hover {
+            background: rgba(255, 69, 58, 0.26);
+            box-shadow: 0 8px 20px rgba(255, 69, 58, 0.24);
         }
 
-        .db-status-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            text-align: left;
-            max-height: 140px;
-            overflow-y: auto;
+        /* Mobile / iPhone Compatibility */
+        @media (max-width: 640px) {
+            body {
+                justify-content: flex-start;
+                padding-top: max(1rem, env(safe-area-inset-top));
+                padding-right: max(0.75rem, env(safe-area-inset-right));
+                padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+                padding-left: max(0.75rem, env(safe-area-inset-left));
+            }
+
+            .glass-card {
+                padding: 1.35rem 1.1rem;
+                border-radius: 24px;
+            }
+
+            .card-top-bar {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            .brand-emblem {
+                width: 38px;
+                height: 38px;
+                border-radius: 12px;
+            }
+
+            /* Prevent iOS Safari zoom on input focus */
+            input {
+                font-size: 16px;
+                padding: 0.85rem 0.95rem;
+            }
+
+            .remove-db-btn {
+                height: 46px;
+                width: 44px;
+                min-width: 44px;
+            }
+
+            .stats-grid {
+                gap: 0.6rem;
+            }
+
+            .stat-card {
+                padding: 0.9rem 0.7rem;
+                border-radius: 16px;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+
+            .action-bar button {
+                flex: 1 1 auto;
+                width: 100%;
+            }
         }
 
-        .db-status-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            padding: 0.45rem 0.75rem;
-            background: rgba(15, 23, 42, 0.5);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: 0.82rem;
+        @media (prefers-reduced-motion: reduce) {
+            .liquid-orb,
+            .glass-card {
+                animation: none !important;
+                transition: none !important;
+            }
         }
-
-        .db-status-name {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            color: #e2e8f0;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .db-dot {
-            width: 8px;
-            height: 8px;
-            min-width: 8px;
-            border-radius: 50%;
-            background: #f59e0b;
-        }
-
-        .db-dot.connected {
-            background: var(--success);
-        }
-
-        .db-dot.disconnected {
-            background: var(--danger);
-        }
-
-        .db-status-meta {
-            color: var(--text-muted);
-            font-size: 0.78rem;
-            white-space: nowrap;
-        }
-
     </style>
 </head>
 <body>
 
+    <div class="liquid-backdrop" aria-hidden="true">
+        <div class="liquid-grid"></div>
+        <div class="liquid-orb orb-1"></div>
+        <div class="liquid-orb orb-2"></div>
+        <div class="liquid-orb orb-3"></div>
+    </div>
+
     <div class="glass-card" id="loginSection">
-        <h1>Admin Login</h1>
-        <p class="subtitle">Secure access required to configure the system.</p>
+        <div class="card-top-bar">
+            <div class="title-cluster">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h1>Admin Login <span class="v2-badge">V2</span></h1>
+            </div>
+            <span class="v2-edition-pill"><span class="v2-edition-dot"></span>Liquid V2</span>
+        </div>
+        <p class="subtitle">Secure V2 access required to configure and monitor the live SMS system.</p>
         <div class="form-group">
-            <label>Access Key</label>
-            <input type="password" id="accessKey" placeholder="Enter password" onkeydown="if(event.key==='Enter') login()">
+            <label for="accessKey">V2 Access Key</label>
+            <input type="password" id="accessKey" placeholder="Enter V2 password" onkeydown="if(event.key==='Enter') login()">
             <div id="loginError" class="error-msg">Incorrect access key.</div>
         </div>
-        <button onclick="login()">Login</button>
+        <button onclick="login()">Login to Admin V2</button>
     </div>
 
     <div class="glass-card hidden" id="adminSection">
-        <h1>Master Control</h1>
-        <p class="subtitle">Configure database, monitor live stats, and control system status.</p>
-        
+        <div class="card-top-bar">
+            <div class="title-cluster">
+                <div class="brand-emblem" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <h1>Master Control <span class="v2-badge">V2</span></h1>
+            </div>
+            <span class="v2-edition-pill"><span class="v2-edition-dot"></span>Command V2</span>
+        </div>
+        <p class="subtitle">V2 Command Center — configure databases, monitor live stats, and control system status.</p>
+
         <div id="configArea">
             <div class="form-group">
-                <label>Paste Multiple Firebase URLs (Bulk Box)</label>
-                <textarea id="fbBulkInput" rows="4" oninput="onBulkInputChange()" placeholder="1.https://project1-default-rtdb.firebaseio.com&#10;2.https://project2-default-rtdb.firebaseio.com"></textarea>
-                <p id="bulkStatus" class="helper-hint">Paste numbered lists (1.url, 2.url), line-by-line, or comma-separated URLs to auto-fill below.</p>
-            </div>
-            <div class="form-group">
-                <label>Firebase Realtime Database URLs</label>
+                <label>Firebase Realtime Database URLs (V2)</label>
                 <div id="fbUrlList" class="fb-url-list">
                     <div class="fb-url-row">
                         <input type="url" class="fb-url-input" placeholder="https://v059-af671-default-rtdb.firebaseio.com">
                         <button type="button" class="remove-db-btn hidden" onclick="removeDbInput(this)" title="Remove">&times;</button>
                     </div>
                 </div>
-                <button type="button" class="add-db-btn" onclick="addDbInput()">+ Add Another Firebase</button>
-                <p class="helper-hint">All listed databases will be scanned together.</p>
+                <button type="button" class="add-db-btn" onclick="addDbInput()">+ Add Another Firebase (V2)</button>
+                <p class="helper-hint">Add one or more Firebase URLs (or paste comma/newline-separated URLs). All databases will be scanned together in V2.</p>
             </div>
-            <button onclick="startSystem()">Connect & Start System</button>
+            <button onclick="startSystem()">Connect &amp; Start System V2</button>
         </div>
 
         <div id="liveDashboard" class="hidden">
             <div class="result-box">
-                <label style="color: #34d399; margin-bottom: 0.5rem;">Copy & Share this link with the client:</label>
+                <label>Copy &amp; Share this V2 link with the client:</label>
                 <a id="generatedUrl" href="#" target="_blank"></a>
                 <div>
                     <button type="button" id="copyLinkBtn" class="copy-link-btn" onclick="copyGeneratedLink()">Copy Link</button>
@@ -463,26 +889,26 @@
                     <div class="value" id="statTotal">0</div>
                 </div>
                 <div class="stat-card highlight">
-                    <h3>Total DAC Codes</h3>
+                    <h3>Total DAC Codes (V2)</h3>
                     <div class="value" id="statDac">0</div>
                 </div>
             </div>
 
-            <div class="stat-card" style="margin-top: 1.5rem; margin-bottom: 1.5rem;">
-                <h3 style="margin-bottom: 10px;">Connected Firebase Databases</h3>
+            <div class="stat-card panel-card">
+                <h3>Connected Firebase Databases <span class="v2-badge">V2</span></h3>
                 <div id="connectedDbsList" class="db-status-list"></div>
             </div>
 
-            <div class="stat-card" style="margin-bottom: 2rem; border-top: 1px solid var(--border);">
-                <h3 style="margin-bottom: 10px;">Live Viewers on Client Page</h3>
-                <div id="viewersList" style="color: #aaa; font-size: 0.9rem; max-height: 100px; overflow-y: auto;">
+            <div class="stat-card panel-card">
+                <h3>Live Viewers on Client V2 Page</h3>
+                <div id="viewersList" class="viewers-box">
                     No one is viewing right now.
                 </div>
             </div>
 
             <div class="controls">
                 <div class="status-label">
-                    <span>System Status:</span>
+                    <span>System V2 Status:</span>
                     <span id="statusText" class="status-text">ONLINE</span>
                 </div>
                 <label class="toggle-switch">
@@ -491,10 +917,10 @@
                 </label>
             </div>
 
-            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1.5rem; flex-wrap: wrap;">
-                <button onclick="resetDacCount()" class="secondary-btn" style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); flex: 1;">Start / Reset DAC Count</button>
-                <button onclick="changeDatabase()" style="background: rgba(255,255,255,0.1); border: 1px solid var(--border); flex: 1;">Change DB</button>
-                <button onclick="logout()" style="background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); flex: 1;">Logout</button>
+            <div class="action-bar">
+                <button onclick="resetDacCount()" class="secondary-btn btn-reset">Start / Reset DAC Count</button>
+                <button onclick="changeDatabase()" class="btn-secondary-glass">Change DB</button>
+                <button onclick="logout()" class="btn-danger-glass">Logout</button>
             </div>
         </div>
     </div>
@@ -506,7 +932,6 @@
         let activeDbs = [];
         let isPollingViewers = false;
         let viewersTimerId = null;
-        let pendingPreloadUrls = [];
 
         function escapeHtml(str) {
             return String(str).replace(/[&<>"']/g, s => ({
@@ -527,12 +952,6 @@
             if (hash === TARGET_HASH) {
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('adminSection').classList.remove('hidden');
-                if (pendingPreloadUrls.length > 0) {
-                    const urls = [...pendingPreloadUrls];
-                    pendingPreloadUrls = [];
-                    populateConfigUrls(urls);
-                    startSystemWithUrls(urls, { preserveStatus: true });
-                }
             } else {
                 document.getElementById('loginError').style.display = 'block';
             }
@@ -548,27 +967,6 @@
             `;
             list.appendChild(row);
             updateRemoveButtons();
-        }
-
-        function setDbInputs(urls) {
-            const list = document.getElementById('fbUrlList');
-            list.innerHTML = '';
-            const items = urls.length > 0 ? urls : [''];
-            items.forEach(u => addDbInput(u));
-            updateRemoveButtons();
-        }
-
-        function populateConfigUrls(urls) {
-            setDbInputs(urls);
-            const bulkEl = document.getElementById('fbBulkInput');
-            if (bulkEl) {
-                bulkEl.value = urls.map((u, i) => `${i + 1}.${u}`).join('\n');
-                const statusEl = document.getElementById('bulkStatus');
-                if (statusEl) {
-                    statusEl.innerText = `Loaded ${urls.length} Firebase URL${urls.length > 1 ? 's' : ''}.`;
-                    statusEl.className = 'helper-hint bulk-status-ok';
-                }
-            }
         }
 
         function removeDbInput(btn) {
@@ -587,62 +985,16 @@
         }
 
         function normalizeDbUrl(raw) {
-            let url = String(raw || '').trim();
+            let url = raw.trim();
             if (!url) return null;
             if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             if (!url.endsWith('/')) url += '/';
             try {
                 const parsed = new URL(url);
-                if (!parsed.hostname || !parsed.hostname.includes('.')) return null;
+                if (!parsed.hostname) return null;
                 return parsed.origin + '/';
             } catch (e) {
                 return null;
-            }
-        }
-
-        function cleanUrlToken(raw) {
-            let s = String(raw || '').trim();
-            if (!s) return null;
-            s = s.replace(/^\s*(?:[-*•]\s+|\d+(?:\.\s*|\)\s*|:\s*|\s+-\s+))/, '').trim();
-            s = s.replace(/[,;]+$/, '').trim();
-            if (!s) return null;
-            return normalizeDbUrl(s);
-        }
-
-        function parseUrlsFromText(text) {
-            const urls = [];
-            const seen = new Set();
-            const lines = String(text || '').split(/\r?\n/);
-            lines.forEach(line => {
-                const chunks = line.split(/[\s,;]+/).filter(Boolean);
-                chunks.forEach(chunk => {
-                    const normalized = cleanUrlToken(chunk);
-                    if (normalized && !seen.has(normalized)) {
-                        seen.add(normalized);
-                        urls.push(normalized);
-                    }
-                });
-            });
-            return urls;
-        }
-
-        function onBulkInputChange() {
-            const bulkEl = document.getElementById('fbBulkInput');
-            const statusEl = document.getElementById('bulkStatus');
-            const text = bulkEl.value;
-            if (!text.trim()) {
-                statusEl.innerText = 'Paste numbered lists (1.url, 2.url), line-by-line, or comma-separated URLs to auto-fill below.';
-                statusEl.className = 'helper-hint';
-                return;
-            }
-            const parsed = parseUrlsFromText(text);
-            if (parsed.length > 0) {
-                setDbInputs(parsed);
-                statusEl.innerText = `Detected ${parsed.length} Firebase URL${parsed.length > 1 ? 's' : ''} — auto-filled below.`;
-                statusEl.className = 'helper-hint bulk-status-ok';
-            } else {
-                statusEl.innerText = 'No valid Firebase URLs detected yet.';
-                statusEl.className = 'helper-hint';
             }
         }
 
@@ -651,22 +1003,15 @@
             const urls = [];
             const seen = new Set();
             inputs.forEach(input => {
-                parseUrlsFromText(input.value).forEach(url => {
-                    if (!seen.has(url)) {
-                        seen.add(url);
-                        urls.push(url);
+                const parts = input.value.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+                parts.forEach(part => {
+                    const normalized = normalizeDbUrl(part);
+                    if (normalized && !seen.has(normalized)) {
+                        seen.add(normalized);
+                        urls.push(normalized);
                     }
                 });
             });
-            const bulkEl = document.getElementById('fbBulkInput');
-            if (urls.length === 0 && bulkEl && bulkEl.value.trim()) {
-                parseUrlsFromText(bulkEl.value).forEach(url => {
-                    if (!seen.has(url)) {
-                        seen.add(url);
-                        urls.push(url);
-                    }
-                });
-            }
             return urls;
         }
 
@@ -677,50 +1022,6 @@
                 xor += String.fromCharCode(str.charCodeAt(i) ^ 42);
             }
             return btoa(xor);
-        }
-
-        function decodeToken(b64) {
-            try {
-                let str = atob(b64);
-                let out = "";
-                for (let i = 0; i < str.length; i++) {
-                    out += String.fromCharCode(str.charCodeAt(i) ^ 42);
-                }
-                return out;
-            } catch (e) { return null; }
-        }
-
-        function parseDbUrlsFromParams(params) {
-            const rawCandidates = [];
-            const token = params.get('token');
-            if (token) {
-                const decoded = decodeToken(token);
-                if (decoded) {
-                    const trimmed = decoded.trim();
-                    if (trimmed.startsWith('[')) {
-                        try {
-                            const arr = JSON.parse(trimmed);
-                            if (Array.isArray(arr)) rawCandidates.push(...arr);
-                        } catch (e) {}
-                    } else {
-                        rawCandidates.push(...trimmed.split(/[\s,;|]+/));
-                    }
-                }
-            }
-            params.getAll('db').forEach(val => {
-                rawCandidates.push(...val.split(/[\s,;|]+/));
-            });
-
-            const unique = [];
-            const seen = new Set();
-            rawCandidates.forEach(item => {
-                const normalized = normalizeDbUrl(item);
-                if (normalized && !seen.has(normalized)) {
-                    seen.add(normalized);
-                    unique.push(normalized);
-                }
-            });
-            return unique;
         }
 
         function copyGeneratedLink() {
@@ -748,28 +1049,6 @@
             ta.remove();
         }
 
-        function syncMasterStatusUI() {
-            if (activeDbs.length === 0) return;
-            const toggle = document.getElementById('onlineToggle');
-            const text = document.getElementById('statusText');
-            const allOnline = activeDbs.every(d => d.isOnline);
-            const allOffline = activeDbs.every(d => !d.isOnline);
-
-            if (allOnline) {
-                toggle.checked = true;
-                text.innerText = "ONLINE";
-                text.className = "status-text";
-            } else if (allOffline) {
-                toggle.checked = false;
-                text.innerText = "OFFLINE";
-                text.className = "status-text offline";
-            } else {
-                toggle.checked = true;
-                text.innerText = "PARTIAL";
-                text.className = "status-text partial";
-            }
-        }
-
         function updateGlobalStats() {
             let totalDevices = 0;
             let totalSms = 0;
@@ -789,17 +1068,12 @@
             const dbsListEl = document.getElementById('connectedDbsList');
             dbsListEl.innerHTML = activeDbs.map((dbState, idx) => {
                 const statusClass = dbState.connected ? 'connected' : 'disconnected';
-                const btnClass = dbState.isOnline ? 'on' : 'off';
-                const btnLabel = dbState.isOnline ? 'ON' : 'OFF';
                 return `<div class="db-status-item">
                     <div class="db-status-name" title="${escapeHtml(dbState.url)}">
                         <span class="db-dot ${statusClass}"></span>
-                        <span>Server ${idx + 1}: ${escapeHtml(dbState.host)}</span>
+                        <span>DB ${idx + 1}: ${escapeHtml(dbState.host)}</span>
                     </div>
-                    <div class="db-status-actions">
-                        <span class="db-status-meta">${dbState.devices.size} dev &middot; ${dbState.totalCount} SMS</span>
-                        <button type="button" class="server-toggle-btn ${btnClass}" onclick="toggleSingleServer(${idx})">${btnLabel}</button>
-                    </div>
+                    <span class="db-status-meta">${dbState.devices.size} dev &middot; ${dbState.totalCount} SMS</span>
                 </div>`;
             }).join('');
         }
@@ -841,9 +1115,9 @@
                         let html = '';
                         activeMap.forEach((_, vId) => {
                             html += `<div style="display: flex; align-items: center; gap: 10px; padding: 5px 0;">
-                                <div style="width: 8px; height: 8px; border-radius: 50%; background: #10b981;"></div>
-                                <span style="color: white; font-weight: bold;">${escapeHtml(vId)}</span>
-                                <span style="color: #666; font-size: 0.8rem;">(Active now)</span>
+                                <div style="width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399;"></div>
+                                <span style="color: #fef3c7; font-weight: 700;">${escapeHtml(vId)}</span>
+                                <span style="color: rgba(240, 234, 222, 0.5); font-size: 0.8rem;">(Active now)</span>
                             </div>`;
                         });
                         list.innerHTML = html;
@@ -862,12 +1136,7 @@
         function startSystem() {
             const fbUrls = collectDbUrls();
             if (fbUrls.length === 0) return alert("Please enter at least one valid Firebase URL");
-            setDbInputs(fbUrls);
-            startSystemWithUrls(fbUrls, { preserveStatus: false });
-        }
 
-        function startSystemWithUrls(fbUrls, options = {}) {
-            const preserveStatus = options.preserveStatus === true;
             cleanupDatabases(false);
 
             document.getElementById('configArea').classList.add('hidden');
@@ -891,7 +1160,6 @@
                     app: null,
                     db: null,
                     connected: false,
-                    isOnline: true,
                     devices: new Set(),
                     totalCount: 0,
                     dacCount: 0,
@@ -899,46 +1167,37 @@
                     seenMessageKeys: new Set()
                 };
                 activeDbs.push(dbState);
-                listenForStatsOnDb(dbState, preserveStatus);
+                listenForStatsOnDb(dbState);
             });
 
             updateGlobalStats();
-            if (!preserveStatus) {
-                setFirebaseStatus(true);
-            }
-            syncMasterStatusUI();
+            setFirebaseStatus(true);
             startViewersPolling();
-        }
-
-        function toggleSingleServer(idx) {
-            const dbState = activeDbs[idx];
-            if (!dbState) return;
-            dbState.isOnline = !dbState.isOnline;
-            setSingleFirebaseStatus(dbState, dbState.isOnline);
-            syncMasterStatusUI();
-            updateGlobalStats();
         }
 
         function toggleStatus() {
             const isOnline = document.getElementById('onlineToggle').checked;
-            setFirebaseStatus(isOnline);
-            syncMasterStatusUI();
-            updateGlobalStats();
-        }
+            const text = document.getElementById('statusText');
 
-        function setSingleFirebaseStatus(dbState, isOnline) {
-            dbState.isOnline = isOnline;
-            fetch(dbState.url + 'web_status.json', {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ is_online: isOnline })
-            }).catch(e => console.error("Error updating status on " + dbState.host, e));
+            if (isOnline) {
+                text.innerText = "ONLINE";
+                text.className = "status-text";
+                setFirebaseStatus(true);
+            } else {
+                text.innerText = "OFFLINE";
+                text.className = "status-text offline";
+                setFirebaseStatus(false);
+            }
         }
 
         function setFirebaseStatus(isOnline) {
             if (activeDbs.length === 0) return;
             activeDbs.forEach(dbState => {
-                setSingleFirebaseStatus(dbState, isOnline);
+                fetch(dbState.url + 'web_status.json', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ is_online: isOnline })
+                }).catch(e => console.error("Error updating status on " + dbState.host, e));
             });
         }
 
@@ -1032,7 +1291,7 @@
             updateGlobalStats();
         }
 
-        function listenForStatsOnDb(dbState, preserveStatus = false) {
+        function listenForStatsOnDb(dbState) {
             const appName = 'adminApp_' + dbState.index + '_' + Date.now();
             dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
             dbState.db = dbState.app.database();
@@ -1080,12 +1339,6 @@
                     fetch(dbState.url + 'web_status.json')
                         .then(r => r.json())
                         .then(data => {
-                            if (preserveStatus && data && typeof data === 'object' && data.is_online !== undefined) {
-                                dbState.isOnline = data.is_online !== false;
-                                syncMasterStatusUI();
-                                updateGlobalStats();
-                            }
-
                             if (data && data.session_start_key) {
                                 dbState.sessionStartKey = data.session_start_key;
                             } else {
@@ -1111,47 +1364,6 @@
                         });
                 });
         }
-
-        function consumeAdminHandoff() {
-            let raw = null;
-            try {
-                raw = sessionStorage.getItem('agy_admin_handoff');
-                if (raw) sessionStorage.removeItem('agy_admin_handoff');
-            } catch (e) {}
-
-            if (!raw && typeof window.name === 'string' && window.name.startsWith('AGY_ADMIN_HANDOFF:')) {
-                raw = window.name.slice('AGY_ADMIN_HANDOFF:'.length);
-                try { window.name = ''; } catch (e) {}
-            }
-
-            if (!raw) return null;
-            try {
-                const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed.ts === 'number' && (Date.now() - parsed.ts < 120000)) {
-                    return parsed;
-                }
-            } catch (e) {}
-            return null;
-        }
-
-        window.onload = () => {
-            const params = new URLSearchParams(window.location.search);
-            const paramUrls = parseDbUrlsFromParams(params);
-            const handoff = consumeAdminHandoff();
-            const handoffUrls = handoff && Array.isArray(handoff.urls)
-                ? handoff.urls.map(normalizeDbUrl).filter(Boolean)
-                : [];
-            const targetUrls = paramUrls.length > 0 ? paramUrls : handoffUrls;
-
-            if (handoff && targetUrls.length > 0) {
-                document.getElementById('loginSection').classList.add('hidden');
-                document.getElementById('adminSection').classList.remove('hidden');
-                populateConfigUrls(targetUrls);
-                startSystemWithUrls(targetUrls, { preserveStatus: true });
-            } else if (targetUrls.length > 0) {
-                pendingPreloadUrls = targetUrls;
-            }
-        };
     </script>
 </body>
 </html>
