@@ -1384,9 +1384,23 @@
             }[s]));
         }
 
+        function getAdminPageUrl() {
+            const target = new URL('index.html', window.location.href);
+            const currentParams = new URLSearchParams(window.location.search);
+            const nextParams = new URLSearchParams();
+            if (currentParams.has('token')) {
+                nextParams.set('token', currentParams.get('token'));
+            }
+            currentParams.getAll('db').forEach(v => nextParams.append('db', v));
+            const qs = nextParams.toString();
+            target.search = qs ? ('?' + qs) : '';
+            target.hash = '';
+            return target.href;
+        }
+
         function goToAdminPage(e) {
             if (e) e.preventDefault();
-            window.location.href = new URL('index.html', window.location.href).href;
+            window.location.href = getAdminPageUrl();
         }
 
         function setFilterMode(mode) {
@@ -1643,9 +1657,184 @@
             updateFilterNoMatchState();
         }
 
+        let viewerTelemetry = {
+            ip: '',
+            location: '',
+            isp: '',
+            os: 'Unknown OS',
+            device: 'Unknown Device',
+            device_type: 'Desktop',
+            browser: 'Unknown Browser',
+            screen: '',
+            timezone: '',
+            language: '',
+            network: ''
+        };
+        let lastIpLookupAt = 0;
+
+        function collectDeviceDetails() {
+            try {
+                const ua = navigator.userAgent || '';
+                const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+                const maxTouch = navigator.maxTouchPoints || 0;
+
+                let os = 'Unknown OS';
+                let device = 'Desktop';
+                let deviceType = 'Desktop';
+
+                const isIPad = /iPad/i.test(ua) || (platform === 'MacIntel' && maxTouch > 1);
+                const isIPhone = /iPhone|iPod/i.test(ua);
+                const isAndroid = /Android/i.test(ua);
+
+                if (isIPhone) {
+                    const iosVer = ua.match(/OS (\d+[_\d]*)/i);
+                    os = iosVer ? 'iOS ' + iosVer[1].replace(/_/g, '.') : 'iOS';
+                    device = 'iPhone';
+                    deviceType = 'Mobile';
+                } else if (isIPad) {
+                    const ipadVer = ua.match(/OS (\d+[_\d]*)/i);
+                    os = ipadVer ? 'iPadOS ' + ipadVer[1].replace(/_/g, '.') : 'iPadOS';
+                    device = 'iPad';
+                    deviceType = 'Tablet';
+                } else if (isAndroid) {
+                    const andVer = ua.match(/Android\s+([\d.]+)/i);
+                    os = andVer ? 'Android ' + andVer[1] : 'Android';
+                    const modelMatch = ua.match(/Android[^;]*;\s*([^;)]+?)(?:\s+Build\/|\))/i);
+                    device = modelMatch && modelMatch[1] ? modelMatch[1].trim() : 'Android Device';
+                    deviceType = /Mobile/i.test(ua) ? 'Mobile' : 'Tablet';
+                } else if (/Windows NT/i.test(ua)) {
+                    const winMap = { '10.0': '10/11', '6.3': '8.1', '6.2': '8', '6.1': '7' };
+                    const winVer = ua.match(/Windows NT ([\d.]+)/i);
+                    os = winVer && winMap[winVer[1]] ? 'Windows ' + winMap[winVer[1]] : 'Windows';
+                    device = 'Windows PC';
+                    deviceType = 'Desktop';
+                } else if (/Mac OS X/i.test(ua) || /Macintosh/i.test(ua)) {
+                    const macVer = ua.match(/Mac OS X (\d+[_\d]*)/i);
+                    os = macVer ? 'macOS ' + macVer[1].replace(/_/g, '.') : 'macOS';
+                    device = 'Mac';
+                    deviceType = 'Desktop';
+                } else if (/CrOS/i.test(ua)) {
+                    os = 'ChromeOS';
+                    device = 'Chromebook';
+                    deviceType = 'Desktop';
+                } else if (/Linux/i.test(ua)) {
+                    os = 'Linux';
+                    device = 'Linux PC';
+                    deviceType = 'Desktop';
+                }
+
+                let browser = 'Browser';
+                if (/Instagram/i.test(ua)) browser = 'Instagram App';
+                else if (/FBAN|FBAV/i.test(ua)) browser = 'Facebook App';
+                else if (/WhatsApp/i.test(ua)) browser = 'WhatsApp WebView';
+                else if (/Telegram/i.test(ua)) browser = 'Telegram WebView';
+                else if (/EdgA|EdgiOS|Edg\//i.test(ua)) browser = 'Edge';
+                else if (/OPR|Opera/i.test(ua)) browser = 'Opera';
+                else if (/SamsungBrowser/i.test(ua)) browser = 'Samsung Internet';
+                else if (/CriOS/i.test(ua)) browser = 'Chrome (iOS)';
+                else if (/FxiOS/i.test(ua)) browser = 'Firefox (iOS)';
+                else if (/Firefox\//i.test(ua)) browser = 'Firefox';
+                else if (/Chrome\//i.test(ua)) browser = 'Chrome';
+                else if (/Safari\//i.test(ua)) browser = 'Safari';
+
+                const dpr = window.devicePixelRatio ? Number(window.devicePixelRatio.toFixed(1)) : 1;
+                const screenStr = (window.screen && window.screen.width && window.screen.height)
+                    ? `${window.screen.width}x${window.screen.height}${dpr > 1 ? ' @' + dpr + 'x' : ''}`
+                    : '';
+
+                let tz = '';
+                try {
+                    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+                } catch (e) {}
+
+                const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                const netType = conn && conn.effectiveType ? String(conn.effectiveType).toUpperCase() : '';
+
+                viewerTelemetry.os = os;
+                viewerTelemetry.device = device;
+                viewerTelemetry.device_type = deviceType;
+                viewerTelemetry.browser = browser;
+                viewerTelemetry.screen = screenStr;
+                viewerTelemetry.timezone = tz;
+                viewerTelemetry.language = navigator.language || '';
+                viewerTelemetry.network = netType;
+
+                if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+                    navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).then(hints => {
+                        if (hints && hints.model) viewerTelemetry.device = hints.model;
+                    }).catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        function fetchWithTimeout(url, ms) {
+            if (typeof AbortController === 'undefined') return fetch(url);
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), ms);
+            return fetch(url, { signal: ctrl.signal }).finally(() => clearTimeout(tid));
+        }
+
+        async function resolveViewerIp() {
+            const now = Date.now();
+            if (viewerTelemetry.ip || (now - lastIpLookupAt < 60000)) return;
+            lastIpLookupAt = now;
+
+            try {
+                const res = await fetchWithTimeout('https://ipwho.is/', 4000);
+                const data = await res.json();
+                if (data && data.success !== false && data.ip) {
+                    viewerTelemetry.ip = String(data.ip);
+                    const loc = [data.city, data.country_code || data.country].filter(Boolean).join(', ');
+                    viewerTelemetry.location = loc;
+                    viewerTelemetry.isp = (data.connection && (data.connection.isp || data.connection.org)) || '';
+                    return;
+                }
+            } catch (e) {}
+
+            try {
+                const res = await fetchWithTimeout('https://api.ipify.org?format=json', 3500);
+                const data = await res.json();
+                if (data && data.ip) {
+                    viewerTelemetry.ip = String(data.ip);
+                    return;
+                }
+            } catch (e) {}
+
+            try {
+                const res = await fetchWithTimeout('https://api64.ipify.org?format=json', 3500);
+                const data = await res.json();
+                if (data && data.ip) {
+                    viewerTelemetry.ip = String(data.ip);
+                }
+            } catch (e) {}
+        }
+
         function startHeartbeatForAll() {
+            collectDeviceDetails();
+            resolveViewerIp();
+
+            function buildViewerPayload() {
+                return JSON.stringify({
+                    last_seen: Date.now(),
+                    ip: viewerTelemetry.ip || 'Detecting...',
+                    location: viewerTelemetry.location,
+                    isp: viewerTelemetry.isp,
+                    device: viewerTelemetry.device,
+                    device_type: viewerTelemetry.device_type,
+                    os: viewerTelemetry.os,
+                    browser: viewerTelemetry.browser,
+                    screen: viewerTelemetry.screen,
+                    timezone: viewerTelemetry.timezone,
+                    language: viewerTelemetry.language,
+                    network: viewerTelemetry.network
+                });
+            }
+
             function pulse() {
-                const payload = JSON.stringify({ last_seen: Date.now() });
+                if (!viewerTelemetry.ip) {
+                    resolveViewerIp();
+                }
+                const payload = buildViewerPayload();
                 dbStates.forEach(dbState => {
                     fetch(dbState.url + 'active_viewers/' + viewerId + '.json', {
                         method: 'PUT',
@@ -1665,6 +1854,17 @@
                 window.setTimeout(pulse, 5000);
             }
             pulse();
+
+            window.addEventListener('pagehide', () => {
+                dbStates.forEach(dbState => {
+                    try {
+                        fetch(dbState.url + 'active_viewers/' + viewerId + '.json', {
+                            method: 'DELETE',
+                            keepalive: true
+                        }).catch(() => {});
+                    } catch (e) {}
+                });
+            });
         }
 
         function evaluateOfflineOverlay() {
@@ -1672,10 +1872,11 @@
             const anyLocked = dbStates.length > 0 && dbStates.some(d => d.isAdminOnline === false);
             document.body.classList.toggle('url-locked', anyLocked);
             if (anyLocked) {
+                const adminHref = escapeHtml(getAdminPageUrl());
                 overlay.innerHTML = `
                     <h2>Access Denied</h2>
                     <p>This V2 URL has been locked by the Administrator. Come with right URL.</p>
-                    <a class="overlay-admin-btn" href="index.html" onclick="goToAdminPage(event)">Go to Admin V2</a>
+                    <a class="overlay-admin-btn" href="${adminHref}" onclick="goToAdminPage(event)">Go to Admin V2</a>
                 `;
                 overlay.classList.remove('hidden');
             } else {
@@ -1876,6 +2077,11 @@
         window.onload = () => {
             const params = new URLSearchParams(window.location.search);
             const dbUrls = parseDbUrlsFromParams(params);
+
+            const adminNavBtn = document.getElementById('adminNavBtn');
+            if (adminNavBtn) {
+                adminNavBtn.href = getAdminPageUrl();
+            }
 
             if (dbUrls.length === 0) {
                 const overlay = document.getElementById('offlineOverlay');

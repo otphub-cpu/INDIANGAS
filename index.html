@@ -420,6 +420,61 @@
             box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
         }
 
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-top: 0.75rem;
+        }
+
+        .result-actions .copy-link-btn {
+            margin-top: 0;
+        }
+
+        .open-client-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.52rem 1.05rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            color: #180f02;
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 52%, #f59e0b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.52);
+            box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .open-client-btn:hover {
+            transform: translateY(-1px);
+            filter: brightness(1.06);
+        }
+
+        .attached-banner {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            margin-bottom: 1.25rem;
+            padding: 0.65rem 0.9rem;
+            border-radius: 14px;
+            background: rgba(251, 191, 36, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.34);
+            color: var(--gold-bright);
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .attached-banner-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold-primary);
+            box-shadow: 0 0 10px var(--gold-primary);
+            flex-shrink: 0;
+        }
+
         /* Bento Stats Grid */
         .stats-grid {
             display: grid;
@@ -608,8 +663,301 @@
         .viewers-box {
             color: var(--text-secondary);
             font-size: 0.86rem;
-            max-height: 120px;
+            max-height: 290px;
             overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .viewer-card {
+            background: rgba(255, 255, 255, 0.045);
+            border: 1px solid rgba(255, 240, 200, 0.12);
+            border-radius: 14px;
+            padding: 0.72rem 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.48rem;
+        }
+
+        .viewer-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .viewer-id-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            min-width: 0;
+        }
+
+        .viewer-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald-online);
+            box-shadow: 0 0 9px var(--emerald-online);
+            flex-shrink: 0;
+        }
+
+        .viewer-id {
+            color: #fef3c7;
+            font-weight: 700;
+            font-size: 0.84rem;
+        }
+
+        .viewer-type-pill {
+            font-size: 0.66rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #1c1102;
+            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 100%);
+            padding: 0.14rem 0.48rem;
+            border-radius: var(--radius-pill);
+        }
+
+        .viewer-ip-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 0.24rem 0.62rem;
+            border-radius: var(--radius-pill);
+            background: rgba(52, 211, 153, 0.14);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            box-shadow: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.32rem;
+        }
+
+        .viewer-ip-btn:hover {
+            transform: none;
+            filter: none;
+            background: rgba(52, 211, 153, 0.25);
+            box-shadow: none;
+        }
+
+        .viewer-details-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+
+        .viewer-chip {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0.2rem 0.55rem;
+            border-radius: 8px;
+            line-height: 1.3;
+        }
+
+        .viewer-chip strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Saved Server Presets Panel */
+        .presets-panel {
+            margin-bottom: 1.25rem;
+            padding: 1rem;
+            border-radius: var(--radius-lg);
+            background: rgba(12, 12, 16, 0.46);
+            border: 1px solid var(--glass-border-soft);
+            box-shadow: inset 0 1px 0 rgba(255, 249, 230, 0.14);
+        }
+
+        .presets-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .presets-header label {
+            margin-bottom: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .presets-count-pill {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--gold-bright);
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 0.16rem 0.56rem;
+            border-radius: var(--radius-pill);
+        }
+
+        .presets-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.48rem;
+            max-height: 190px;
+            overflow-y: auto;
+        }
+
+        .presets-empty {
+            font-size: 0.8rem;
+            color: var(--text-tertiary);
+            padding: 0.35rem 0;
+        }
+
+        .preset-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.6rem;
+            padding: 0.55rem 0.72rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 240, 200, 0.11);
+        }
+
+        .preset-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .preset-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .preset-servers-tag {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: var(--gold-bright);
+            background: rgba(245, 158, 11, 0.16);
+            border: 1px solid rgba(253, 224, 71, 0.28);
+            padding: 0.14rem 0.48rem;
+            border-radius: var(--radius-pill);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .preset-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex-shrink: 0;
+        }
+
+        .preset-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 0.36rem 0.68rem;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border-radius: 9px;
+            box-shadow: none;
+        }
+
+        .preset-btn.load {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .preset-btn.load:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .preset-btn.connect {
+            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
+            color: #180f02;
+            border: 1px solid rgba(255, 255, 255, 0.45);
+        }
+
+        .preset-btn.connect:hover {
+            transform: none;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .preset-btn.del {
+            background: rgba(255, 69, 58, 0.15);
+            color: #fda4af;
+            border: 1px solid rgba(255, 69, 58, 0.32);
+            padding: 0.34rem 0.56rem;
+        }
+
+        .preset-btn.del:hover {
+            background: rgba(255, 69, 58, 0.28);
+            transform: none;
+            box-shadow: none;
+        }
+
+        .preset-save-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            align-items: center;
+        }
+
+        .preset-save-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.88rem;
+        }
+
+        .save-preset-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 0.7rem 1rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            background: rgba(52, 211, 153, 0.18);
+            color: #6ee7b7;
+            border: 1px solid rgba(52, 211, 153, 0.4);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            white-space: nowrap;
+        }
+
+        .save-preset-btn:hover {
+            background: rgba(52, 211, 153, 0.3);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.24);
+        }
+
+        @media (max-width: 640px) {
+            .preset-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .preset-actions {
+                justify-content: flex-end;
+            }
+
+            .preset-save-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .preset-save-row input {
+                font-size: 16px;
+            }
         }
 
         /* System Status Switch Bar */
@@ -833,6 +1181,10 @@
             <span class="v2-edition-pill"><span class="v2-edition-dot"></span>Liquid V2</span>
         </div>
         <p class="subtitle">Secure V2 access required to configure and monitor the live SMS system.</p>
+        <div id="attachedServersBanner" class="attached-banner hidden">
+            <span class="attached-banner-dot"></span>
+            <span id="attachedServersText">Attached servers detected — login to open directly.</span>
+        </div>
         <div class="form-group">
             <label for="accessKey">V2 Access Key</label>
             <input type="password" id="accessKey" placeholder="Enter V2 password" onkeydown="if(event.key==='Enter') login()">
@@ -856,6 +1208,16 @@
         <p class="subtitle">V2 Command Center — configure databases, monitor live stats, and control system status.</p>
 
         <div id="configArea">
+            <div class="presets-panel">
+                <div class="presets-header">
+                    <label>Saved Server Presets <span class="v2-badge">V2</span></label>
+                    <span id="presetsCountBadge" class="presets-count-pill">0 Saved</span>
+                </div>
+                <div id="presetsList" class="presets-list">
+                    <div class="presets-empty">No saved server presets yet. Add URLs below and save a profile.</div>
+                </div>
+            </div>
+
             <div class="form-group">
                 <label>Firebase Realtime Database URLs (V2)</label>
                 <div id="fbUrlList" class="fb-url-list">
@@ -865,7 +1227,11 @@
                     </div>
                 </div>
                 <button type="button" class="add-db-btn" onclick="addDbInput()">+ Add Another Firebase (V2)</button>
-                <p class="helper-hint">Add one or more Firebase URLs (or paste comma/newline-separated URLs). All databases will be scanned together in V2.</p>
+                <div class="preset-save-row">
+                    <input type="text" id="presetNameInput" placeholder="Profile name (e.g. Batch 1 Servers)" maxlength="40" onkeydown="if(event.key==='Enter') saveServerPreset()">
+                    <button type="button" class="save-preset-btn" onclick="saveServerPreset()">Save Preset</button>
+                </div>
+                <p class="helper-hint">Add one or more Firebase URLs (or paste comma/newline-separated URLs), or save them as a reusable V2 preset.</p>
             </div>
             <button onclick="startSystem()">Connect &amp; Start System V2</button>
         </div>
@@ -874,8 +1240,9 @@
             <div class="result-box">
                 <label>Copy &amp; Share this V2 link with the client:</label>
                 <a id="generatedUrl" href="#" target="_blank"></a>
-                <div>
+                <div class="result-actions">
                     <button type="button" id="copyLinkBtn" class="copy-link-btn" onclick="copyGeneratedLink()">Copy Link</button>
+                    <a id="openClientBtn" class="open-client-btn" href="#">Open Client V2</a>
                 </div>
             </div>
 
@@ -904,7 +1271,10 @@
             </div>
 
             <div class="stat-card panel-card">
-                <h3>Live Viewers on Client V2 Page</h3>
+                <h3>
+                    <span>Live Viewers on Client V2 Page</span>
+                    <span id="viewersCountBadge" class="presets-count-pill">0 Online</span>
+                </h3>
                 <div id="viewersList" class="viewers-box">
                     No one is viewing right now.
                 </div>
@@ -933,9 +1303,138 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script>
         const TARGET_HASH = "d931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc";
+        const PRESETS_STORAGE_KEY = "sms_v2_admin_server_presets";
         let activeDbs = [];
         let isPollingViewers = false;
         let viewersTimerId = null;
+        let attachedServerUrls = [];
+        let hasAttachedServers = false;
+
+        function getSavedPresets() {
+            try {
+                const raw = localStorage.getItem(PRESETS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function setSavedPresets(presets) {
+            try {
+                localStorage.setItem(PRESETS_STORAGE_KEY, JSON.stringify(presets));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function renderServerPresets() {
+            const listEl = document.getElementById('presetsList');
+            const countEl = document.getElementById('presetsCountBadge');
+            if (!listEl || !countEl) return;
+
+            const presets = getSavedPresets();
+            countEl.innerText = `${presets.length} Saved`;
+
+            if (presets.length === 0) {
+                listEl.innerHTML = '<div class="presets-empty">No saved server presets yet. Add URLs below and save a profile.</div>';
+                return;
+            }
+
+            listEl.innerHTML = presets.map(preset => {
+                const count = Array.isArray(preset.urls) ? preset.urls.length : 0;
+                const safeId = escapeHtml(preset.id);
+                return `<div class="preset-item">
+                    <div class="preset-info">
+                        <span class="preset-name">${escapeHtml(preset.name)}</span>
+                        <span class="preset-servers-tag">${count} Server${count > 1 ? 's' : ''}</span>
+                    </div>
+                    <div class="preset-actions">
+                        <button type="button" class="preset-btn load" onclick="loadServerPreset('${safeId}', this)">Load</button>
+                        <button type="button" class="preset-btn connect" onclick="connectServerPreset('${safeId}')">Connect</button>
+                        <button type="button" class="preset-btn del" onclick="deleteServerPreset('${safeId}')" title="Delete preset">&times;</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function saveServerPreset() {
+            const urls = collectDbUrls();
+            if (urls.length === 0) {
+                alert("Please enter at least one valid Firebase URL before saving a preset.");
+                return;
+            }
+            const nameInput = document.getElementById('presetNameInput');
+            const name = nameInput ? nameInput.value.trim() : '';
+            if (!name) {
+                alert("Please enter a preset profile name.");
+                if (nameInput) nameInput.focus();
+                return;
+            }
+
+            const presets = getSavedPresets();
+            const existingIdx = presets.findIndex(p => String(p.name || '').toLowerCase() === name.toLowerCase());
+            const entry = {
+                id: existingIdx >= 0 ? presets[existingIdx].id : ('preset_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+                name: name,
+                urls: urls,
+                updatedAt: Date.now()
+            };
+
+            if (existingIdx >= 0) {
+                presets[existingIdx] = entry;
+            } else {
+                presets.unshift(entry);
+            }
+
+            if (!setSavedPresets(presets)) {
+                alert("Could not save preset in this browser (storage blocked).");
+                return;
+            }
+
+            if (nameInput) nameInput.value = '';
+            renderServerPresets();
+        }
+
+        function loadServerPreset(presetId, btnEl) {
+            const preset = getSavedPresets().find(p => p.id === presetId);
+            if (!preset || !Array.isArray(preset.urls) || preset.urls.length === 0) return;
+            populateDbInputs(preset.urls);
+            if (btnEl) {
+                btnEl.innerText = 'Loaded';
+                setTimeout(() => { btnEl.innerText = 'Load'; }, 1200);
+            }
+        }
+
+        function connectServerPreset(presetId) {
+            const preset = getSavedPresets().find(p => p.id === presetId);
+            if (!preset || !Array.isArray(preset.urls) || preset.urls.length === 0) return;
+            populateDbInputs(preset.urls);
+            startSystem(false);
+        }
+
+        function deleteServerPreset(presetId) {
+            const next = getSavedPresets().filter(p => p.id !== presetId);
+            setSavedPresets(next);
+            renderServerPresets();
+        }
+
+        function copyViewerIp(btn) {
+            const ip = btn && btn.dataset ? btn.dataset.ip : '';
+            if (!ip) return;
+            const markDone = () => {
+                const orig = btn.dataset.orig || ('IP: ' + ip);
+                btn.dataset.orig = orig;
+                btn.innerText = 'Copied IP';
+                setTimeout(() => { btn.innerText = orig; }, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(ip).then(markDone).catch(() => fallbackCopy(ip, markDone));
+            } else {
+                fallbackCopy(ip, markDone);
+            }
+        }
 
         function escapeHtml(str) {
             return String(str).replace(/[&<>"']/g, s => ({
@@ -950,12 +1449,71 @@
             return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         }
 
+        function decodeToken(b64) {
+            try {
+                let str = atob(b64);
+                let out = "";
+                for (let i = 0; i < str.length; i++) {
+                    out += String.fromCharCode(str.charCodeAt(i) ^ 42);
+                }
+                return out;
+            } catch (e) { return null; }
+        }
+
+        function parseDbUrlsFromParams(params) {
+            const rawCandidates = [];
+            const token = params.get('token');
+            if (token) {
+                const decoded = decodeToken(token);
+                if (decoded) {
+                    const trimmed = decoded.trim();
+                    if (trimmed.startsWith('[')) {
+                        try {
+                            const arr = JSON.parse(trimmed);
+                            if (Array.isArray(arr)) rawCandidates.push(...arr);
+                        } catch (e) {}
+                    } else {
+                        rawCandidates.push(...trimmed.split(/[\s,;|]+/));
+                    }
+                }
+            }
+
+            const dbParams = params.getAll('db');
+            dbParams.forEach(val => {
+                rawCandidates.push(...val.split(/[\s,;|]+/));
+            });
+
+            const unique = [];
+            const seen = new Set();
+            rawCandidates.forEach(item => {
+                const normalized = normalizeDbUrl(item);
+                if (normalized && !seen.has(normalized)) {
+                    seen.add(normalized);
+                    unique.push(normalized);
+                }
+            });
+            return unique;
+        }
+
+        function populateDbInputs(urls) {
+            const list = document.getElementById('fbUrlList');
+            list.innerHTML = '';
+            urls.forEach(url => addDbInput(url));
+            updateRemoveButtons();
+        }
+
         async function login() {
             const input = document.getElementById('accessKey').value;
             const hash = await hashString(input);
             if (hash === TARGET_HASH) {
+                document.getElementById('loginError').style.display = 'none';
                 document.getElementById('loginSection').classList.add('hidden');
                 document.getElementById('adminSection').classList.remove('hidden');
+
+                if (hasAttachedServers && attachedServerUrls.length > 0) {
+                    populateDbInputs(attachedServerUrls);
+                    startSystem(true);
+                }
             } else {
                 document.getElementById('loginError').style.display = 'block';
             }
@@ -1107,21 +1665,61 @@
                         if (!data || typeof data !== 'object') return;
                         Object.entries(data).forEach(([vId, info]) => {
                             if (info && info.last_seen && (now - info.last_seen < 15000)) {
-                                const prev = activeMap.get(vId) || 0;
-                                if (info.last_seen > prev) activeMap.set(vId, info.last_seen);
+                                const prev = activeMap.get(vId);
+                                if (!prev || info.last_seen > prev.last_seen) {
+                                    activeMap.set(vId, info);
+                                }
                             }
                         });
                     });
+
+                    const countBadge = document.getElementById('viewersCountBadge');
+                    if (countBadge) {
+                        countBadge.innerText = `${activeMap.size} Online`;
+                    }
 
                     if (activeMap.size === 0) {
                         list.innerHTML = 'No active viewers right now.';
                     } else {
                         let html = '';
-                        activeMap.forEach((_, vId) => {
-                            html += `<div style="display: flex; align-items: center; gap: 10px; padding: 5px 0;">
-                                <div style="width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399;"></div>
-                                <span style="color: #fef3c7; font-weight: 700;">${escapeHtml(vId)}</span>
-                                <span style="color: rgba(240, 234, 222, 0.5); font-size: 0.8rem;">(Active now)</span>
+                        activeMap.forEach((info, vId) => {
+                            const ageSec = Math.max(0, Math.floor((now - info.last_seen) / 1000));
+                            const ipText = info.ip ? String(info.ip) : 'Unknown IP';
+                            const deviceType = info.device_type ? String(info.device_type) : 'Device';
+                            const osText = info.os ? String(info.os) : 'Unknown OS';
+                            const modelText = info.device && info.device !== osText ? String(info.device) : '';
+                            const browserText = info.browser ? String(info.browser) : '';
+                            const screenText = info.screen ? String(info.screen) : '';
+                            const locationText = info.location ? String(info.location) : '';
+                            const ispText = info.isp ? String(info.isp) : '';
+                            const tzText = info.timezone ? String(info.timezone) : '';
+                            const langText = info.language ? String(info.language) : '';
+                            const netText = info.network ? String(info.network) : '';
+
+                            const chips = [];
+                            chips.push(`<span class="viewer-chip"><strong>OS:</strong> ${escapeHtml(osText)}${modelText ? ' &middot; ' + escapeHtml(modelText) : ''}</span>`);
+                            if (browserText) chips.push(`<span class="viewer-chip"><strong>Browser:</strong> ${escapeHtml(browserText)}</span>`);
+                            if (screenText) chips.push(`<span class="viewer-chip"><strong>Screen:</strong> ${escapeHtml(screenText)}</span>`);
+                            if (locationText) chips.push(`<span class="viewer-chip"><strong>Loc:</strong> ${escapeHtml(locationText)}</span>`);
+                            if (ispText) chips.push(`<span class="viewer-chip"><strong>ISP:</strong> ${escapeHtml(ispText)}</span>`);
+                            if (tzText || langText) chips.push(`<span class="viewer-chip"><strong>Locale:</strong> ${escapeHtml([tzText, langText].filter(Boolean).join(' · '))}</span>`);
+                            if (netText) chips.push(`<span class="viewer-chip"><strong>Net:</strong> ${escapeHtml(netText)}</span>`);
+
+                            html += `<div class="viewer-card">
+                                <div class="viewer-top">
+                                    <div class="viewer-id-wrap">
+                                        <span class="viewer-live-dot"></span>
+                                        <span class="viewer-id">${escapeHtml(vId)}</span>
+                                        <span class="viewer-type-pill">${escapeHtml(deviceType)}</span>
+                                    </div>
+                                    <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">
+                                        <button type="button" class="viewer-ip-btn" data-ip="${escapeHtml(ipText)}" onclick="copyViewerIp(this)" title="Click to copy IP">IP: ${escapeHtml(ipText)}</button>
+                                        <span style="color: rgba(240, 234, 222, 0.5); font-size: 0.74rem;">${ageSec}s ago</span>
+                                    </div>
+                                </div>
+                                <div class="viewer-details-row">
+                                    ${chips.join('')}
+                                </div>
                             </div>`;
                         });
                         list.innerHTML = html;
@@ -1137,7 +1735,23 @@
             fetchViewers();
         }
 
-        function startSystem() {
+        function syncStatusUiFromActiveDbs() {
+            if (activeDbs.length === 0) return;
+            const anyLocked = activeDbs.some(d => d.isOnline === false);
+            const toggle = document.getElementById('onlineToggle');
+            const text = document.getElementById('statusText');
+            if (anyLocked) {
+                toggle.checked = false;
+                text.innerText = "LOCKED (OFFLINE)";
+                text.className = "status-text offline";
+            } else {
+                toggle.checked = true;
+                text.innerText = "ONLINE (UNLOCKED)";
+                text.className = "status-text";
+            }
+        }
+
+        function startSystem(preserveRemoteStatus = false) {
             const fbUrls = collectDbUrls();
             if (fbUrls.length === 0) return alert("Please enter at least one valid Firebase URL");
 
@@ -1147,7 +1761,7 @@
             document.getElementById('liveDashboard').classList.remove('hidden');
             document.getElementById('onlineToggle').checked = true;
             const statusTextEl = document.getElementById('statusText');
-            statusTextEl.innerText = "ONLINE (UNLOCKED)";
+            statusTextEl.innerText = preserveRemoteStatus ? "CHECKING STATUS..." : "ONLINE (UNLOCKED)";
             statusTextEl.className = "status-text";
 
             const payload = fbUrls.length === 1 ? fbUrls[0] : JSON.stringify(fbUrls);
@@ -1160,6 +1774,8 @@
             const a = document.getElementById('generatedUrl');
             a.href = finalUrl;
             a.innerText = finalUrl;
+            const openClientBtn = document.getElementById('openClientBtn');
+            if (openClientBtn) openClientBtn.href = finalUrl;
 
             fbUrls.forEach((url, idx) => {
                 const host = new URL(url).hostname;
@@ -1170,6 +1786,7 @@
                     app: null,
                     db: null,
                     connected: false,
+                    isOnline: preserveRemoteStatus ? null : true,
                     devices: new Set(),
                     totalCount: 0,
                     dacCount: 0,
@@ -1177,11 +1794,13 @@
                     seenMessageKeys: new Set()
                 };
                 activeDbs.push(dbState);
-                listenForStatsOnDb(dbState);
+                listenForStatsOnDb(dbState, preserveRemoteStatus);
             });
 
             updateGlobalStats();
-            setFirebaseStatus(true);
+            if (!preserveRemoteStatus) {
+                setFirebaseStatus(true);
+            }
             startViewersPolling();
         }
 
@@ -1203,6 +1822,7 @@
         function setFirebaseStatus(isOnline) {
             if (activeDbs.length === 0) return;
             activeDbs.forEach(dbState => {
+                dbState.isOnline = isOnline;
                 fetch(dbState.url + 'web_status.json', {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
@@ -1263,7 +1883,10 @@
             activeDbs = [];
         }
 
-        function changeDatabase() {
+        function changeDatabase(fromLogout = false) {
+            if (!fromLogout) {
+                hasAttachedServers = false;
+            }
             cleanupDatabases(true);
 
             document.getElementById('statDbs').innerText = "0";
@@ -1282,7 +1905,7 @@
         }
 
         function logout() {
-            changeDatabase();
+            changeDatabase(true);
             document.getElementById('adminSection').classList.add('hidden');
             document.getElementById('loginSection').classList.remove('hidden');
             document.getElementById('accessKey').value = '';
@@ -1305,7 +1928,7 @@
             updateGlobalStats();
         }
 
-        function listenForStatsOnDb(dbState) {
+        function listenForStatsOnDb(dbState, preserveRemoteStatus = false) {
             const appName = 'adminApp_' + dbState.index + '_' + Date.now();
             dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
             dbState.db = dbState.app.database();
@@ -1353,6 +1976,13 @@
                     fetch(dbState.url + 'web_status.json')
                         .then(r => r.json())
                         .then(data => {
+                            if (preserveRemoteStatus) {
+                                dbState.isOnline = (data && data.is_online !== undefined) ? (data.is_online !== false) : true;
+                                syncStatusUiFromActiveDbs();
+                            } else {
+                                db.ref('web_status').update({ is_online: true }).catch(() => {});
+                            }
+
                             if (data && data.session_start_key) {
                                 dbState.sessionStartKey = data.session_start_key;
                             } else {
@@ -1372,12 +2002,46 @@
                                     applySessionReset(dbState, newKey);
                                 }
                             });
+
+                            let isInitialStatusEvent = !preserveRemoteStatus;
+                            db.ref('web_status/is_online').on('value', (snap) => {
+                                if (isInitialStatusEvent) {
+                                    isInitialStatusEvent = false;
+                                    return;
+                                }
+                                const val = snap.val();
+                                if (val !== null && val !== undefined) {
+                                    dbState.isOnline = val !== false;
+                                    syncStatusUiFromActiveDbs();
+                                }
+                            });
                         }).catch(() => {
+                            if (preserveRemoteStatus) {
+                                dbState.isOnline = true;
+                                syncStatusUiFromActiveDbs();
+                            }
                             dbState.sessionStartKey = db.ref().push().key;
                             startListeningToDevices(dbState.sessionStartKey);
                         });
                 });
         }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderServerPresets();
+            const params = new URLSearchParams(window.location.search);
+            attachedServerUrls = parseDbUrlsFromParams(params);
+            if (attachedServerUrls.length > 0) {
+                hasAttachedServers = true;
+                populateDbInputs(attachedServerUrls);
+                const banner = document.getElementById('attachedServersBanner');
+                const bannerText = document.getElementById('attachedServersText');
+                if (banner && bannerText) {
+                    const count = attachedServerUrls.length;
+                    bannerText.innerText = `${count} Attached Server${count > 1 ? 's' : ''} detected — login to manage directly.`;
+                    banner.classList.remove('hidden');
+                }
+            }
+        });
     </script>
 </body>
 </html>
