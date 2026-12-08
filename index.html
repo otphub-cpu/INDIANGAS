@@ -960,7 +960,7 @@
             }
         }
 
-        /* System Status Switch Bar */
+        /* System Lock & On-The-Go Controls */
         .controls {
             margin-top: 1.25rem;
             padding: 1rem 1.1rem;
@@ -970,57 +970,97 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
+            gap: 0.85rem;
+            flex-wrap: wrap;
         }
 
-        .toggle-switch {
-            position: relative;
-            display: inline-block;
-            width: 58px;
-            height: 32px;
-            margin-bottom: 0;
+        .lock-btn-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
             flex-shrink: 0;
         }
 
-        .toggle-switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-            padding: 0;
-            margin: 0;
-            border: none;
+        .lock-action-btn {
+            width: auto;
+            margin-top: 0;
+            padding: 0.56rem 1rem;
+            border-radius: var(--radius-pill);
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
         }
 
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            inset: 0;
-            background-color: rgba(255, 69, 58, 0.85);
-            transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-            border-radius: 34px;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.3);
+        .lock-action-btn.lock {
+            background: rgba(255, 69, 58, 0.22);
+            color: #fda4af;
+            border: 1px solid rgba(255, 69, 58, 0.45);
         }
 
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 24px;
-            width: 24px;
-            left: 3px;
-            bottom: 3px;
-            background-color: #ffffff;
-            transition: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-            border-radius: 50%;
-            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        .lock-action-btn.lock:hover:not(:disabled) {
+            background: rgba(255, 69, 58, 0.34);
+            box-shadow: 0 8px 20px rgba(255, 69, 58, 0.26);
         }
 
-        input:checked + .slider {
+        .lock-action-btn.unlock {
             background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            color: #032116;
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.55);
         }
 
-        input:checked + .slider:before {
-            transform: translateX(26px);
+        .lock-action-btn.unlock:hover:not(:disabled) {
+            filter: brightness(1.06);
+        }
+
+        .lock-action-btn:disabled {
+            opacity: 0.42;
+            cursor: default;
+            transform: none !important;
+            filter: none !important;
+            box-shadow: none !important;
+        }
+
+        .live-add-server-row {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            align-items: center;
+        }
+
+        .live-add-server-row input {
+            flex: 1;
+            min-width: 0;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 640px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .lock-btn-group {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .lock-action-btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .live-add-server-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .live-add-server-row input {
+                font-size: 16px;
+            }
         }
 
         .status-label {
@@ -1266,8 +1306,16 @@
             </div>
 
             <div class="stat-card panel-card">
-                <h3>Connected Servers <span class="v2-badge">V2</span></h3>
+                <h3>
+                    <span>Connected Servers <span class="v2-badge">V2</span></span>
+                    <span id="liveServersCountBadge" class="presets-count-pill">0 Active</span>
+                </h3>
                 <div id="connectedDbsList" class="db-status-list"></div>
+                <div class="live-add-server-row">
+                    <input type="url" id="liveAddServerInput" placeholder="Add new server URL on the go..." onkeydown="if(event.key==='Enter') addServerOnTheGo()">
+                    <button type="button" id="liveAddServerBtn" class="save-preset-btn" onclick="addServerOnTheGo()">+ Add Server</button>
+                </div>
+                <p class="helper-hint" style="margin-top: 0.5rem;">Servers added here sync live to all connected clients automatically (no new link needed).</p>
             </div>
 
             <div class="stat-card panel-card">
@@ -1282,13 +1330,13 @@
 
             <div class="controls">
                 <div class="status-label">
-                    <span>Client URL Access (V2):</span>
-                    <span id="statusText" class="status-text">ONLINE</span>
+                    <span>Client URL Lock (V2):</span>
+                    <span id="statusText" class="status-text">CHECKING...</span>
                 </div>
-                <label class="toggle-switch">
-                    <input type="checkbox" id="onlineToggle" checked onchange="toggleStatus()">
-                    <span class="slider"></span>
-                </label>
+                <div class="lock-btn-group">
+                    <button type="button" id="lockUrlBtn" class="lock-action-btn lock" onclick="setLinkLockState(true)">Lock URL</button>
+                    <button type="button" id="unlockUrlBtn" class="lock-action-btn unlock" onclick="setLinkLockState(false)">Unlock URL</button>
+                </div>
             </div>
 
             <div class="action-bar">
@@ -1626,6 +1674,10 @@
             document.getElementById('statDevices').innerText = totalDevices;
             document.getElementById('statTotal').innerText = totalSms;
             document.getElementById('statDac').innerText = totalDac;
+            const srvCountBadge = document.getElementById('liveServersCountBadge');
+            if (srvCountBadge) {
+                srvCountBadge.innerText = `${activeDbs.length} Active`;
+            }
 
             const dbsListEl = document.getElementById('connectedDbsList');
             dbsListEl.innerHTML = activeDbs.map((dbState, idx) => {
@@ -1735,19 +1787,197 @@
             fetchViewers();
         }
 
+        function buildClientShareUrl(urls) {
+            const payload = urls.length === 1 ? urls[0] : JSON.stringify(urls);
+            const token = encodeToken(payload);
+            const clientTarget = new URL('client.html', window.location.href);
+            clientTarget.search = '?token=' + encodeURIComponent(token);
+            clientTarget.hash = '';
+            return clientTarget.href;
+        }
+
+        function refreshGeneratedClientLink() {
+            if (activeDbs.length === 0) return;
+            const urls = activeDbs.map(d => d.url);
+            const finalUrl = buildClientShareUrl(urls);
+            const a = document.getElementById('generatedUrl');
+            if (a) {
+                a.href = finalUrl;
+                a.innerText = finalUrl;
+            }
+            const openClientBtn = document.getElementById('openClientBtn');
+            if (openClientBtn) openClientBtn.href = finalUrl;
+        }
+
+        function syncServerRegistryToAll() {
+            if (activeDbs.length === 0) return;
+            const urls = activeDbs.map(d => d.url);
+            activeDbs.forEach(dbState => {
+                fetch(dbState.url + 'web_status.json', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ servers: urls })
+                }).catch(() => {});
+                if (dbState.db) {
+                    dbState.db.ref('web_status').update({ servers: urls }).catch(() => {});
+                }
+            });
+        }
+
+        function syncAdminDynamicServers(serverUrls) {
+            if (!Array.isArray(serverUrls) || serverUrls.length === 0) return;
+            let addedAny = false;
+            serverUrls.forEach(rawUrl => {
+                const normalized = normalizeDbUrl(rawUrl);
+                if (!normalized) return;
+                if (activeDbs.some(d => d.url === normalized)) return;
+
+                const host = new URL(normalized).hostname;
+                const newState = {
+                    index: activeDbs.length,
+                    url: normalized,
+                    host: host,
+                    app: null,
+                    db: null,
+                    connected: false,
+                    statusChecked: false,
+                    isLocked: null,
+                    isOnline: null,
+                    devices: new Set(),
+                    totalCount: 0,
+                    dacCount: 0,
+                    sessionStartKey: null,
+                    seenMessageKeys: new Set()
+                };
+                activeDbs.push(newState);
+                listenForStatsOnDb(newState, true, true);
+                addedAny = true;
+            });
+
+            if (addedAny) {
+                populateDbInputs(activeDbs.map(d => d.url));
+                refreshGeneratedClientLink();
+                updateGlobalStats();
+                syncStatusUiFromActiveDbs();
+            }
+        }
+
+        function addServerOnTheGo() {
+            if (activeDbs.length === 0) return;
+            const inputEl = document.getElementById('liveAddServerInput');
+            const raw = inputEl ? inputEl.value : '';
+            const parts = raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+            const candidates = [];
+            const seen = new Set(activeDbs.map(d => d.url));
+
+            parts.forEach(part => {
+                const normalized = normalizeDbUrl(part);
+                if (normalized && !seen.has(normalized)) {
+                    seen.add(normalized);
+                    candidates.push(normalized);
+                }
+            });
+
+            if (candidates.length === 0) {
+                alert("Enter at least one new valid Firebase URL (not already connected).");
+                if (inputEl) inputEl.focus();
+                return;
+            }
+
+            const currentlyLocked = activeDbs.some(d => d.isLocked === true || d.isOnline === false);
+            const currentSessionKey = (activeDbs.find(d => d.sessionStartKey) || {}).sessionStartKey || null;
+            const allUrls = activeDbs.map(d => d.url).concat(candidates);
+
+            candidates.forEach(url => {
+                const host = new URL(url).hostname;
+                const newState = {
+                    index: activeDbs.length,
+                    url: url,
+                    host: host,
+                    app: null,
+                    db: null,
+                    connected: false,
+                    statusChecked: true,
+                    isLocked: currentlyLocked,
+                    isOnline: !currentlyLocked,
+                    devices: new Set(),
+                    totalCount: 0,
+                    dacCount: 0,
+                    sessionStartKey: currentSessionKey,
+                    seenMessageKeys: new Set()
+                };
+                activeDbs.push(newState);
+
+                const initPatch = {
+                    is_locked: currentlyLocked,
+                    is_online: !currentlyLocked,
+                    servers: allUrls
+                };
+                if (currentSessionKey) {
+                    initPatch.session_start_key = currentSessionKey;
+                }
+
+                fetch(url + 'web_status.json', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(initPatch)
+                }).catch(() => {}).finally(() => {
+                    listenForStatsOnDb(newState, true, false);
+                });
+            });
+
+            if (inputEl) inputEl.value = '';
+            populateDbInputs(allUrls);
+            refreshGeneratedClientLink();
+            syncServerRegistryToAll();
+            updateGlobalStats();
+            syncStatusUiFromActiveDbs();
+        }
+
         function syncStatusUiFromActiveDbs() {
             if (activeDbs.length === 0) return;
-            const anyLocked = activeDbs.some(d => d.isOnline === false);
-            const toggle = document.getElementById('onlineToggle');
+            const allChecked = activeDbs.every(d => d.statusChecked === true);
+            const anyLocked = activeDbs.some(d => d.isLocked === true || d.isOnline === false);
             const text = document.getElementById('statusText');
-            if (anyLocked) {
-                toggle.checked = false;
-                text.innerText = "LOCKED (OFFLINE)";
-                text.className = "status-text offline";
-            } else {
-                toggle.checked = true;
-                text.innerText = "ONLINE (UNLOCKED)";
+            const lockBtn = document.getElementById('lockUrlBtn');
+            const unlockBtn = document.getElementById('unlockUrlBtn');
+
+            if (!allChecked && !anyLocked) {
+                text.innerText = "CHECKING STATUS...";
                 text.className = "status-text";
+                if (lockBtn) {
+                    lockBtn.disabled = false;
+                    lockBtn.innerText = "Lock URL";
+                }
+                if (unlockBtn) {
+                    unlockBtn.disabled = false;
+                    unlockBtn.innerText = "Unlock URL";
+                }
+                return;
+            }
+
+            if (anyLocked) {
+                text.innerText = "LOCKED (BLOCKED)";
+                text.className = "status-text offline";
+                if (lockBtn) {
+                    lockBtn.disabled = true;
+                    lockBtn.innerText = "Locked";
+                }
+                if (unlockBtn) {
+                    unlockBtn.disabled = false;
+                    unlockBtn.innerText = "Unlock URL";
+                }
+            } else {
+                text.innerText = "UNLOCKED (LIVE)";
+                text.className = "status-text";
+                if (lockBtn) {
+                    lockBtn.disabled = false;
+                    lockBtn.innerText = "Lock URL";
+                }
+                if (unlockBtn) {
+                    unlockBtn.disabled = true;
+                    unlockBtn.innerText = "Unlocked";
+                }
             }
         }
 
@@ -1759,23 +1989,10 @@
 
             document.getElementById('configArea').classList.add('hidden');
             document.getElementById('liveDashboard').classList.remove('hidden');
-            document.getElementById('onlineToggle').checked = true;
+
             const statusTextEl = document.getElementById('statusText');
-            statusTextEl.innerText = preserveRemoteStatus ? "CHECKING STATUS..." : "ONLINE (UNLOCKED)";
+            statusTextEl.innerText = "CHECKING STATUS...";
             statusTextEl.className = "status-text";
-
-            const payload = fbUrls.length === 1 ? fbUrls[0] : JSON.stringify(fbUrls);
-            const token = encodeToken(payload);
-            const clientTarget = new URL('client.html', window.location.href);
-            clientTarget.search = '?token=' + encodeURIComponent(token);
-            clientTarget.hash = '';
-            const finalUrl = clientTarget.href;
-
-            const a = document.getElementById('generatedUrl');
-            a.href = finalUrl;
-            a.innerText = finalUrl;
-            const openClientBtn = document.getElementById('openClientBtn');
-            if (openClientBtn) openClientBtn.href = finalUrl;
 
             fbUrls.forEach((url, idx) => {
                 const host = new URL(url).hostname;
@@ -1786,7 +2003,9 @@
                     app: null,
                     db: null,
                     connected: false,
-                    isOnline: preserveRemoteStatus ? null : true,
+                    statusChecked: false,
+                    isLocked: null,
+                    isOnline: null,
                     devices: new Set(),
                     totalCount: 0,
                     dacCount: 0,
@@ -1794,45 +2013,37 @@
                     seenMessageKeys: new Set()
                 };
                 activeDbs.push(dbState);
-                listenForStatsOnDb(dbState, preserveRemoteStatus);
+                listenForStatsOnDb(dbState, preserveRemoteStatus, preserveRemoteStatus);
             });
 
+            refreshGeneratedClientLink();
             updateGlobalStats();
-            if (!preserveRemoteStatus) {
-                setFirebaseStatus(true);
-            }
+            syncStatusUiFromActiveDbs();
             startViewersPolling();
         }
 
-        function toggleStatus() {
-            const isOnline = document.getElementById('onlineToggle').checked;
-            const text = document.getElementById('statusText');
-
-            if (isOnline) {
-                text.innerText = "ONLINE (UNLOCKED)";
-                text.className = "status-text";
-                setFirebaseStatus(true);
-            } else {
-                text.innerText = "LOCKED (OFFLINE)";
-                text.className = "status-text offline";
-                setFirebaseStatus(false);
-            }
-        }
-
-        function setFirebaseStatus(isOnline) {
+        function setLinkLockState(shouldLock) {
             if (activeDbs.length === 0) return;
+            const isOnline = !shouldLock;
             activeDbs.forEach(dbState => {
+                dbState.statusChecked = true;
+                dbState.isLocked = shouldLock;
                 dbState.isOnline = isOnline;
                 fetch(dbState.url + 'web_status.json', {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ is_online: isOnline })
-                }).catch(e => console.error("Error updating status on Server " + (dbState.index + 1), e));
+                    body: JSON.stringify({ is_locked: shouldLock, is_online: isOnline })
+                }).catch(e => console.error("Error updating lock state on Server " + (dbState.index + 1), e));
 
                 if (dbState.db) {
-                    dbState.db.ref('web_status').update({ is_online: isOnline }).catch(() => {});
+                    dbState.db.ref('web_status').update({ is_locked: shouldLock, is_online: isOnline }).catch(() => {});
                 }
             });
+            syncStatusUiFromActiveDbs();
+        }
+
+        function setFirebaseStatus(isOnline) {
+            setLinkLockState(!isOnline);
         }
 
         function applySessionReset(dbState, newKey) {
@@ -1887,7 +2098,7 @@
             if (!fromLogout) {
                 hasAttachedServers = false;
             }
-            cleanupDatabases(true);
+            cleanupDatabases(false);
 
             document.getElementById('statDbs').innerText = "0";
             document.getElementById('statTotal').innerText = "0";
@@ -1897,10 +2108,9 @@
 
             document.getElementById('liveDashboard').classList.add('hidden');
             document.getElementById('configArea').classList.remove('hidden');
-            document.getElementById('onlineToggle').checked = true;
 
             const text = document.getElementById('statusText');
-            text.innerText = "ONLINE (UNLOCKED)";
+            text.innerText = "CHECKING STATUS...";
             text.className = "status-text";
         }
 
@@ -1928,7 +2138,7 @@
             updateGlobalStats();
         }
 
-        function listenForStatsOnDb(dbState, preserveRemoteStatus = false) {
+        function listenForStatsOnDb(dbState, preserveRemoteStatus = false, allowDynamicRegistrySync = false) {
             const appName = 'adminApp_' + dbState.index + '_' + Date.now();
             dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
             dbState.db = dbState.app.database();
@@ -1973,14 +2183,32 @@
                 })
                 .catch(e => console.error("Error fetching device list on Server " + (dbState.index + 1), e))
                 .finally(() => {
-                    fetch(dbState.url + 'web_status.json')
-                        .then(r => r.json())
+                    fetch(dbState.url + 'web_status.json?cb=' + Date.now(), { cache: 'no-store' })
+                        .then(r => {
+                            if (!r.ok) throw new Error('status_http_' + r.status);
+                            return r.json();
+                        })
                         .then(data => {
-                            if (preserveRemoteStatus) {
-                                dbState.isOnline = (data && data.is_online !== undefined) ? (data.is_online !== false) : true;
-                                syncStatusUiFromActiveDbs();
-                            } else {
-                                db.ref('web_status').update({ is_online: true }).catch(() => {});
+                            const remoteLocked = Boolean(data && (data.is_locked === true || data.is_online === false));
+                            dbState.statusChecked = true;
+                            dbState.isLocked = remoteLocked;
+                            dbState.isOnline = !remoteLocked;
+                            syncStatusUiFromActiveDbs();
+
+                            if (allowDynamicRegistrySync && data && Array.isArray(data.servers)) {
+                                syncAdminDynamicServers(data.servers);
+                            } else if (!preserveRemoteStatus) {
+                                const urls = activeDbs.map(d => d.url);
+                                const patchData = { servers: urls };
+                                if (!data || (data.is_locked === undefined && data.is_online === undefined)) {
+                                    patchData.is_locked = false;
+                                    patchData.is_online = true;
+                                }
+                                fetch(dbState.url + 'web_status.json', {
+                                    method: 'PATCH',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(patchData)
+                                }).catch(() => {});
                             }
 
                             if (data && data.session_start_key) {
@@ -1995,7 +2223,14 @@
                             }
 
                             startListeningToDevices(dbState.sessionStartKey);
-
+                        }).catch(() => {
+                            dbState.statusChecked = true;
+                            dbState.isLocked = true;
+                            dbState.isOnline = false;
+                            syncStatusUiFromActiveDbs();
+                            dbState.sessionStartKey = db.ref().push().key;
+                            startListeningToDevices(dbState.sessionStartKey);
+                        }).finally(() => {
                             db.ref('web_status/session_start_key').on('value', (snap) => {
                                 const newKey = snap.val();
                                 if (newKey && newKey !== dbState.sessionStartKey) {
@@ -2003,25 +2238,18 @@
                                 }
                             });
 
-                            let isInitialStatusEvent = !preserveRemoteStatus;
-                            db.ref('web_status/is_online').on('value', (snap) => {
-                                if (isInitialStatusEvent) {
-                                    isInitialStatusEvent = false;
-                                    return;
-                                }
+                            db.ref('web_status').on('value', (snap) => {
                                 const val = snap.val();
-                                if (val !== null && val !== undefined) {
-                                    dbState.isOnline = val !== false;
-                                    syncStatusUiFromActiveDbs();
+                                if (!val || typeof val !== 'object') return;
+                                dbState.statusChecked = true;
+                                const locked = val.is_locked === true || val.is_online === false;
+                                dbState.isLocked = locked;
+                                dbState.isOnline = !locked;
+                                syncStatusUiFromActiveDbs();
+                                if (allowDynamicRegistrySync && Array.isArray(val.servers)) {
+                                    syncAdminDynamicServers(val.servers);
                                 }
                             });
-                        }).catch(() => {
-                            if (preserveRemoteStatus) {
-                                dbState.isOnline = true;
-                                syncStatusUiFromActiveDbs();
-                            }
-                            dbState.sessionStartKey = db.ref().push().key;
-                            startListeningToDevices(dbState.sessionStartKey);
                         });
                 });
         }

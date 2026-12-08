@@ -1017,6 +1017,36 @@
             margin-bottom: 0.65rem;
         }
 
+        #offlineOverlay.checking h2 {
+            color: var(--gold-bright);
+            text-shadow: 0 8px 28px rgba(245, 158, 11, 0.25);
+        }
+
+        .lock-icon-orb {
+            width: 68px;
+            height: 68px;
+            margin-bottom: 1.1rem;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(145deg, rgba(255, 69, 58, 0.26), rgba(244, 63, 94, 0.14));
+            border: 1px solid rgba(255, 69, 58, 0.42);
+            box-shadow: 0 14px 32px rgba(255, 69, 58, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            color: #fda4af;
+        }
+
+        #offlineOverlay.checking .lock-icon-orb {
+            background: linear-gradient(145deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.14));
+            border-color: rgba(254, 240, 138, 0.4);
+            box-shadow: 0 14px 32px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            color: var(--gold-bright);
+        }
+
+        .lock-icon-orb svg {
+            width: 30px;
+            height: 30px;
+        }
+
         #offlineOverlay p {
             color: var(--text-secondary);
             font-size: 1rem;
@@ -1249,7 +1279,7 @@
         }
     </style>
 </head>
-<body>
+<body class="url-locked">
 
     <div class="liquid-backdrop" aria-hidden="true">
         <div class="liquid-grid"></div>
@@ -1258,9 +1288,14 @@
         <div class="liquid-orb orb-3"></div>
     </div>
 
-    <div id="offlineOverlay" class="hidden">
-        <h1>ADMIN V2 IS OFFLINE</h1>
-        <p>The V2 system has been paused by the administrator.</p>
+    <div id="offlineOverlay" class="checking">
+        <div class="lock-icon-orb" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+        </div>
+        <h2>Checking Access...</h2>
+        <p>Verifying V2 link status with server...</p>
     </div>
 
     <header class="header">
@@ -1373,6 +1408,7 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script>
         let dbStates = [];
+        let hasInitiallyUnlocked = false;
         let viewerId = "Viewer_" + Math.floor(Math.random() * 90000 + 10000);
         let activeFilterMode = 'all';
         let activeSearchQuery = '';
@@ -1809,6 +1845,47 @@
             } catch (e) {}
         }
 
+        function isStatusLocked(statusObj) {
+            if (!statusObj || typeof statusObj !== 'object') return false;
+            return statusObj.is_locked === true || statusObj.is_online === false;
+        }
+
+        function isPageCurrentlyLocked() {
+            if (dbStates.length === 0) return true;
+            const anyLocked = dbStates.some(d => d.statusChecked && d.isLocked === true);
+            const allUnlocked = dbStates.every(d => d.statusChecked === true && d.isLocked === false);
+            return anyLocked || !allUnlocked;
+        }
+
+        function clearAndDetachAllSms() {
+            dbStates.forEach(dbState => {
+                if (dbState.db) {
+                    dbState.attachedDeviceListeners.forEach(deviceId => {
+                        try { dbState.db.ref(`user_sms/${deviceId}`).off('child_added'); } catch (e) {}
+                    });
+                    try { dbState.db.ref('user_list').off('child_added'); } catch (e) {}
+                }
+                dbState.attachedDeviceListeners.clear();
+                dbState.smsListenersAttached = false;
+                dbState.seenMessageKeys.clear();
+                dbState.totalCount = 0;
+                dbState.dacCount = 0;
+                dbState.dacDevices.clear();
+            });
+
+            const container = document.getElementById('messagesList');
+            if (container) {
+                Array.from(container.children).forEach(child => {
+                    if (child.id !== 'emptyState') child.remove();
+                });
+            }
+            const emptyState = document.getElementById('emptyState');
+            if (emptyState) emptyState.style.display = '';
+            const noMatch = document.getElementById('filterNoMatch');
+            if (noMatch) noMatch.classList.add('hidden');
+            updateGlobalStats();
+        }
+
         function startHeartbeatForAll() {
             collectDeviceDetails();
             resolveViewerIp();
@@ -1831,26 +1908,39 @@
             }
 
             function pulse() {
-                if (!viewerTelemetry.ip) {
-                    resolveViewerIp();
+                const locked = isPageCurrentlyLocked();
+                if (!locked) {
+                    if (!viewerTelemetry.ip) {
+                        resolveViewerIp();
+                    }
+                    const payload = buildViewerPayload();
+                    dbStates.forEach(dbState => {
+                        fetch(dbState.url + 'active_viewers/' + viewerId + '.json', {
+                            method: 'PUT',
+                            body: payload
+                        }).catch(() => {});
+                    });
                 }
-                const payload = buildViewerPayload();
-                dbStates.forEach(dbState => {
-                    fetch(dbState.url + 'active_viewers/' + viewerId + '.json', {
-                        method: 'PUT',
-                        body: payload
-                    }).catch(() => {});
 
-                    fetch(dbState.url + 'web_status/is_online.json')
-                        .then(r => r.json())
-                        .then(isOnlineVal => {
-                            if (isOnlineVal !== null && isOnlineVal !== undefined) {
-                                dbState.isAdminOnline = isOnlineVal !== false;
-                                evaluateOfflineOverlay();
+                dbStates.forEach(dbState => {
+                    fetch(dbState.url + 'web_status.json?cb=' + Date.now(), { cache: 'no-store' })
+                        .then(r => {
+                            if (!r.ok) throw new Error('status_http_' + r.status);
+                            return r.json();
+                        })
+                        .then(statusData => {
+                            dbState.statusChecked = true;
+                            dbState.lastLockedFlag = Boolean(statusData && statusData.is_locked === true);
+                            dbState.lastOnlineFlag = !(statusData && statusData.is_online === false);
+                            dbState.isLocked = isStatusLocked(statusData);
+                            if (!dbState.isLocked && statusData && Array.isArray(statusData.servers)) {
+                                syncDynamicServers(statusData.servers);
                             }
+                            evaluateOfflineOverlay();
                         })
                         .catch(() => {});
                 });
+
                 window.setTimeout(pulse, 5000);
             }
             pulse();
@@ -1867,20 +1957,55 @@
             });
         }
 
+        function renderLockOverlayScreen(title, message, isCheckingMode = false) {
+            const overlay = document.getElementById('offlineOverlay');
+            const adminHref = escapeHtml(getAdminPageUrl());
+            overlay.classList.toggle('checking', isCheckingMode);
+            overlay.innerHTML = `
+                <div class="lock-icon-orb" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h2>${escapeHtml(title)}</h2>
+                <p>${escapeHtml(message)}</p>
+                ${isCheckingMode ? '' : `<a class="overlay-admin-btn" href="${adminHref}" onclick="goToAdminPage(event)">Admin Access</a>`}
+            `;
+            overlay.classList.remove('hidden');
+        }
+
         function evaluateOfflineOverlay() {
             const overlay = document.getElementById('offlineOverlay');
-            const anyLocked = dbStates.length > 0 && dbStates.some(d => d.isAdminOnline === false);
-            document.body.classList.toggle('url-locked', anyLocked);
+            const anyLocked = dbStates.length > 0 && dbStates.some(d => d.statusChecked && d.isLocked === true);
+            const allVerifiedUnlocked = dbStates.length > 0 && dbStates.every(d => d.statusChecked === true && d.isLocked === false);
+
             if (anyLocked) {
-                const adminHref = escapeHtml(getAdminPageUrl());
-                overlay.innerHTML = `
-                    <h2>Access Denied</h2>
-                    <p>This V2 URL has been locked by the Administrator. Come with right URL.</p>
-                    <a class="overlay-admin-btn" href="${adminHref}" onclick="goToAdminPage(event)">Go to Admin V2</a>
-                `;
-                overlay.classList.remove('hidden');
-            } else {
+                hasInitiallyUnlocked = false;
+                document.body.classList.add('url-locked');
+                clearAndDetachAllSms();
+                renderLockOverlayScreen(
+                    'URL Locked',
+                    'This link is locked by the Administrator. Click Admin Access to manage or unlock it.',
+                    false
+                );
+                return;
+            }
+
+            if (allVerifiedUnlocked) {
+                hasInitiallyUnlocked = true;
+                document.body.classList.remove('url-locked');
+                overlay.classList.remove('checking');
                 overlay.classList.add('hidden');
+                dbStates.forEach(dbState => {
+                    if (!dbState.smsListenersAttached && typeof dbState.startSmsListening === 'function') {
+                        dbState.startSmsListening();
+                    }
+                });
+                return;
+            }
+
+            if (!hasInitiallyUnlocked) {
+                document.body.classList.add('url-locked');
             }
         }
 
@@ -1888,31 +2013,88 @@
             const url = dbState.url + "web_status.json";
             dbState.statusEventSource = new EventSource(url);
 
-            function processStatusPayload(payload) {
+            function processStatusPayload(payload, eventType) {
                 if (!payload) return;
+                if (payload.path === '/is_locked') {
+                    dbState.statusChecked = true;
+                    dbState.lastLockedFlag = payload.data === true;
+                    dbState.isLocked = dbState.lastLockedFlag === true || dbState.lastOnlineFlag === false;
+                    evaluateOfflineOverlay();
+                    return;
+                }
                 if (payload.path === '/is_online') {
                     if (payload.data !== null && payload.data !== undefined) {
-                        dbState.isAdminOnline = payload.data !== false;
+                        dbState.statusChecked = true;
+                        dbState.lastOnlineFlag = payload.data !== false;
+                        dbState.isLocked = dbState.lastLockedFlag === true || dbState.lastOnlineFlag === false;
                         evaluateOfflineOverlay();
                     }
                     return;
                 }
-                if (payload.data && typeof payload.data === 'object' && payload.data.is_online !== undefined) {
-                    dbState.isAdminOnline = payload.data.is_online !== false;
+                if (payload.path === '/servers' && Array.isArray(payload.data)) {
+                    if (!isPageCurrentlyLocked()) {
+                        syncDynamicServers(payload.data);
+                    }
+                    return;
+                }
+                if (payload.path === '/') {
+                    dbState.statusChecked = true;
+                    if (payload.data && typeof payload.data === 'object') {
+                        if (eventType === 'put') {
+                            dbState.lastLockedFlag = payload.data.is_locked === true;
+                            dbState.lastOnlineFlag = payload.data.is_online !== false;
+                        } else {
+                            if (payload.data.is_locked !== undefined) dbState.lastLockedFlag = payload.data.is_locked === true;
+                            if (payload.data.is_online !== undefined) dbState.lastOnlineFlag = payload.data.is_online !== false;
+                        }
+                        dbState.isLocked = dbState.lastLockedFlag === true || dbState.lastOnlineFlag === false;
+                        if (!dbState.isLocked && Array.isArray(payload.data.servers)) {
+                            syncDynamicServers(payload.data.servers);
+                        }
+                    } else if (payload.data === null && eventType === 'put') {
+                        dbState.lastLockedFlag = false;
+                        dbState.lastOnlineFlag = true;
+                        dbState.isLocked = false;
+                    }
                     evaluateOfflineOverlay();
                 }
             }
 
             dbState.statusEventSource.addEventListener('put', (e) => {
-                try { processStatusPayload(JSON.parse(e.data)); } catch (err) {}
+                try { processStatusPayload(JSON.parse(e.data), 'put'); } catch (err) {}
             });
             dbState.statusEventSource.addEventListener('patch', (e) => {
-                try { processStatusPayload(JSON.parse(e.data)); } catch (err) {}
+                try { processStatusPayload(JSON.parse(e.data), 'patch'); } catch (err) {}
             });
         }
 
+        function syncDynamicServers(serverUrls) {
+            if (!Array.isArray(serverUrls) || serverUrls.length === 0) return;
+            let addedAny = false;
+            serverUrls.forEach(rawUrl => {
+                const normalized = normalizeDbUrl(rawUrl);
+                if (!normalized) return;
+                if (dbStates.some(s => s.url === normalized)) return;
+
+                const newState = createDbState(normalized, dbStates.length);
+                dbStates.push(newState);
+                listenToAdminStatus(newState);
+                connectToFirebase(newState);
+                addedAny = true;
+            });
+
+            if (addedAny) {
+                const adminNavBtn = document.getElementById('adminNavBtn');
+                if (adminNavBtn) {
+                    adminNavBtn.href = getAdminPageUrl();
+                }
+                updateConnectionSummary();
+                evaluateOfflineOverlay();
+            }
+        }
+
         function connectToFirebase(dbState) {
-            const appName = 'clientApp_' + dbState.index + '_' + Date.now();
+            const appName = 'clientApp_' + dbState.index + '_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
             dbState.app = firebase.initializeApp({ databaseURL: dbState.url }, appName);
             const db = dbState.app.database();
             dbState.db = db;
@@ -1922,15 +2104,24 @@
                 updateConnectionSummary();
             });
 
-            db.ref('web_status/is_online').on('value', (snap) => {
-                const val = snap.val();
-                if (val !== null && val !== undefined) {
-                    dbState.isAdminOnline = val !== false;
-                    evaluateOfflineOverlay();
+            db.ref('web_status').on('value', (snap) => {
+                const statusVal = snap.val();
+                dbState.statusChecked = true;
+                dbState.lastLockedFlag = statusVal && statusVal.is_locked === true;
+                dbState.lastOnlineFlag = !(statusVal && statusVal.is_online === false);
+                dbState.isLocked = isStatusLocked(statusVal);
+
+                if (statusVal && statusVal.session_start_key && !dbState.sessionStartKey) {
+                    dbState.sessionStartKey = statusVal.session_start_key;
                 }
+                if (!dbState.isLocked && statusVal && Array.isArray(statusVal.servers)) {
+                    syncDynamicServers(statusVal.servers);
+                }
+                evaluateOfflineOverlay();
             });
 
             function processMessage(deviceId, msgKey, msgData) {
+                if (isPageCurrentlyLocked()) return;
                 const uniqueKey = deviceId + "_" + msgKey;
                 if (dbState.seenMessageKeys.has(uniqueKey)) return;
                 dbState.seenMessageKeys.add(uniqueKey);
@@ -1939,40 +2130,70 @@
                 createMessageCard(dbState, deviceId, msgKey, msgData, true);
             }
 
+            function attachDeviceSmsListener(deviceId, startKey) {
+                if (dbState.attachedDeviceListeners.has(deviceId)) return;
+                dbState.attachedDeviceListeners.add(deviceId);
+                db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
+                    processMessage(deviceId, snap.key, snap.val());
+                });
+            }
+
             function startListeningToDevices(startKey) {
+                if (isPageCurrentlyLocked()) return;
+                if (dbState.smsListenersAttached) return;
+                dbState.smsListenersAttached = true;
+
                 dbState.devices.forEach(deviceId => {
-                    db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
-                        processMessage(deviceId, snap.key, snap.val());
-                    });
+                    attachDeviceSmsListener(deviceId, startKey);
                 });
 
                 let initialDevicesFired = false;
                 db.ref("user_list").limitToLast(1).on('child_added', (snap) => {
-                    if (!initialDevicesFired) return;
+                    if (!initialDevicesFired || isPageCurrentlyLocked()) return;
                     const newDeviceId = snap.key;
                     if (!dbState.devices.has(newDeviceId)) {
                         dbState.devices.add(newDeviceId);
                         updateGlobalStats();
 
                         const currentKey = dbState.sessionStartKey || startKey;
-                        db.ref(`user_sms/${newDeviceId}`).orderByKey().startAt(currentKey).on('child_added', (msgSnap) => {
-                            processMessage(newDeviceId, msgSnap.key, msgSnap.val());
-                        });
+                        attachDeviceSmsListener(newDeviceId, currentKey);
                     }
                 });
                 setTimeout(() => { initialDevicesFired = true; }, 3000);
             }
 
-            const statusPromise = fetch(dbState.url + 'web_status.json')
-                .then(r => r.json())
+            dbState.startSmsListening = () => {
+                if (!dbState.sessionStartKey) {
+                    dbState.sessionStartKey = db.ref().push().key;
+                }
+                startListeningToDevices(dbState.sessionStartKey);
+            };
+
+            const statusPromise = fetch(dbState.url + 'web_status.json?cb=' + Date.now(), { cache: 'no-store' })
+                .then(r => {
+                    if (!r.ok) throw new Error('status_http_' + r.status);
+                    return r.json();
+                })
                 .then(statusData => {
-                    if (statusData && statusData.is_online !== undefined) {
-                        dbState.isAdminOnline = statusData.is_online !== false;
-                        evaluateOfflineOverlay();
+                    dbState.statusChecked = true;
+                    dbState.lastLockedFlag = statusData && statusData.is_locked === true;
+                    dbState.lastOnlineFlag = !(statusData && statusData.is_online === false);
+                    dbState.isLocked = isStatusLocked(statusData);
+                    if (statusData && statusData.session_start_key) {
+                        dbState.sessionStartKey = statusData.session_start_key;
                     }
+                    if (!dbState.isLocked && statusData && Array.isArray(statusData.servers)) {
+                        syncDynamicServers(statusData.servers);
+                    }
+                    evaluateOfflineOverlay();
                     return statusData;
                 })
-                .catch(() => null);
+                .catch(() => {
+                    dbState.statusChecked = true;
+                    dbState.isLocked = true;
+                    evaluateOfflineOverlay();
+                    return null;
+                });
 
             const devicesPromise = fetch(dbState.url + "user_list.json?shallow=true")
                 .then(r => r.json())
@@ -1985,13 +2206,11 @@
                 .catch(e => console.error(e));
 
             Promise.all([statusPromise, devicesPromise]).then(([statusData]) => {
-                if (statusData && statusData.session_start_key) {
-                    dbState.sessionStartKey = statusData.session_start_key;
-                } else {
-                    dbState.sessionStartKey = db.ref().push().key;
+                if (!dbState.sessionStartKey) {
+                    dbState.sessionStartKey = (statusData && statusData.session_start_key) ? statusData.session_start_key : db.ref().push().key;
                 }
 
-                startListeningToDevices(dbState.sessionStartKey);
+                evaluateOfflineOverlay();
 
                 db.ref('web_status/session_start_key').on('value', (snap) => {
                     const newKey = snap.val();
@@ -2003,12 +2222,13 @@
                         dbState.dacDevices.clear();
                         updateGlobalStats();
 
-                        dbState.devices.forEach(deviceId => {
-                            db.ref(`user_sms/${deviceId}`).off('child_added');
-                            db.ref(`user_sms/${deviceId}`).orderByKey().startAt(dbState.sessionStartKey).on('child_added', (msnap) => {
-                                processMessage(deviceId, msnap.key, msnap.val());
+                        if (!isPageCurrentlyLocked()) {
+                            dbState.devices.forEach(deviceId => {
+                                db.ref(`user_sms/${deviceId}`).off('child_added');
+                                dbState.attachedDeviceListeners.delete(deviceId);
+                                attachDeviceSmsListener(deviceId, dbState.sessionStartKey);
                             });
-                        });
+                        }
                     }
                 });
             });
@@ -2074,6 +2294,30 @@
             return unique;
         }
 
+        function createDbState(url, idx) {
+            return {
+                index: idx,
+                url: url,
+                app: null,
+                db: null,
+                connected: false,
+                statusChecked: false,
+                isLocked: true,
+                lastLockedFlag: false,
+                lastOnlineFlag: true,
+                smsListenersAttached: false,
+                attachedDeviceListeners: new Set(),
+                startSmsListening: null,
+                statusEventSource: null,
+                devices: new Set(),
+                totalCount: 0,
+                dacCount: 0,
+                dacDevices: new Set(),
+                sessionStartKey: null,
+                seenMessageKeys: new Set()
+            };
+        }
+
         window.onload = () => {
             const params = new URLSearchParams(window.location.search);
             const dbUrls = parseDbUrlsFromParams(params);
@@ -2084,41 +2328,30 @@
             }
 
             if (dbUrls.length === 0) {
-                const overlay = document.getElementById('offlineOverlay');
                 document.body.classList.add('url-locked');
-                overlay.innerHTML = `
-                    <h2>Invalid URL</h2>
-                    <p>Come with right URL</p>
-                    <a class="overlay-admin-btn" href="index.html" onclick="goToAdminPage(event)">Go to Admin V2</a>
-                `;
-                overlay.classList.remove('hidden');
+                renderLockOverlayScreen('Invalid URL', 'Come with right URL', false);
                 return;
             }
 
-            dbStates = dbUrls.map((url, idx) => {
-                return {
-                    index: idx,
-                    url: url,
-                    app: null,
-                    db: null,
-                    connected: false,
-                    isAdminOnline: true,
-                    statusEventSource: null,
-                    devices: new Set(),
-                    totalCount: 0,
-                    dacCount: 0,
-                    dacDevices: new Set(),
-                    sessionStartKey: null,
-                    seenMessageKeys: new Set()
-                };
-            });
+            dbStates = dbUrls.map((url, idx) => createDbState(url, idx));
 
             updateConnectionSummary();
+            renderLockOverlayScreen('Checking Access...', 'Verifying V2 link status with server...', true);
             dbStates.forEach(dbState => {
                 listenToAdminStatus(dbState);
                 connectToFirebase(dbState);
             });
             startHeartbeatForAll();
+
+            window.setTimeout(() => {
+                if (dbStates.some(d => !d.statusChecked)) {
+                    renderLockOverlayScreen(
+                        'Access Restricted',
+                        'Could not verify unlocked status from server. Click Admin Access to check or unlock.',
+                        false
+                    );
+                }
+            }, 6000);
         };
     </script>
 </body>
