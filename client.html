@@ -1,45 +1,97 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="sakura">
 <head>
     <meta charset="UTF-8">
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=cb25b6a6-6b89-43a9-a935-d3c0753d5f39
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#060609">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#080714">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Live SMS Dashboard V2</title>
+    <title>Live SMS Stream V2 — Anime Edition</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-canvas: #060609;
-            --glass-bg: linear-gradient(155deg, rgba(255, 248, 232, 0.11) 0%, rgba(255, 255, 255, 0.045) 48%, rgba(255, 244, 224, 0.02) 100%);
-            --glass-border: rgba(255, 240, 205, 0.18);
-            --glass-border-soft: rgba(255, 244, 224, 0.11);
-            --glass-highlight: rgba(255, 249, 230, 0.34);
-            --glass-shadow: 0 20px 48px -14px rgba(0, 0, 0, 0.68), 0 3px 12px rgba(0, 0, 0, 0.32);
+            --bg-canvas: #080714;
+            --bg-aura-1: rgba(255, 71, 145, 0.28);
+            --bg-aura-2: rgba(34, 211, 238, 0.22);
+            --bg-aura-3: rgba(168, 85, 247, 0.22);
+            --bg-radial-top: #1a102b;
 
-            --gold-bright: #fef08a;
-            --gold-primary: #fbbf24;
-            --gold-deep: #f59e0b;
-            --amber-copper: #fb923c;
-            --rose-coral: #fb7185;
+            --accent-primary: #ff4791;
+            --accent-primary-soft: #ff85b3;
+            --accent-secondary: #22d3ee;
+            --accent-gold: #fde047;
+            --accent-gradient: linear-gradient(135deg, #ff79b0 0%, #ff4791 52%, #a855f7 100%);
+            --accent-btn-text: #ffffff;
+            --accent-glow: rgba(255, 71, 145, 0.36);
+
+            --glass-bg: linear-gradient(155deg, rgba(255, 115, 179, 0.11) 0%, rgba(18, 16, 36, 0.72) 52%, rgba(34, 211, 238, 0.06) 100%);
+            --glass-header: linear-gradient(155deg, rgba(29, 19, 48, 0.84) 0%, rgba(12, 11, 26, 0.74) 100%);
+            --glass-border: rgba(255, 130, 190, 0.26);
+            --glass-border-soft: rgba(255, 255, 255, 0.12);
+            --glass-highlight: rgba(255, 220, 240, 0.28);
+            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(255, 71, 145, 0.24);
+
             --emerald-online: #34d399;
-            --ios-orange: #ff9f0a;
             --ios-red: #ff453a;
 
-            --text-primary: rgba(255, 252, 245, 0.96);
-            --text-secondary: rgba(240, 234, 222, 0.7);
-            --text-tertiary: rgba(240, 234, 222, 0.46);
+            --text-primary: rgba(255, 250, 255, 0.96);
+            --text-secondary: rgba(226, 220, 245, 0.74);
+            --text-tertiary: rgba(205, 195, 235, 0.5);
 
-            --radius-xl: 28px;
-            --radius-lg: 22px;
-            --radius-md: 16px;
+            --radius-xl: 24px;
+            --radius-lg: 20px;
+            --radius-md: 15px;
             --radius-pill: 999px;
-            --blur-glass: blur(28px) saturate(185%);
+            --blur-glass: blur(26px) saturate(185%);
+        }
+
+        html[data-theme="shonen"] {
+            --bg-canvas: #090609;
+            --bg-aura-1: rgba(251, 191, 36, 0.3);
+            --bg-aura-2: rgba(244, 63, 94, 0.24);
+            --bg-aura-3: rgba(249, 115, 22, 0.2);
+            --bg-radial-top: #1c120b;
+
+            --accent-primary: #fbbf24;
+            --accent-primary-soft: #fef08a;
+            --accent-secondary: #fb7185;
+            --accent-gold: #fef08a;
+            --accent-gradient: linear-gradient(135deg, #fef08a 0%, #fbbf24 52%, #f97316 100%);
+            --accent-btn-text: #1c1102;
+            --accent-glow: rgba(251, 191, 36, 0.38);
+
+            --glass-bg: linear-gradient(155deg, rgba(251, 191, 36, 0.11) 0%, rgba(20, 14, 14, 0.74) 55%, rgba(244, 63, 94, 0.06) 100%);
+            --glass-header: linear-gradient(155deg, rgba(32, 22, 16, 0.86) 0%, rgba(15, 12, 14, 0.76) 100%);
+            --glass-border: rgba(251, 191, 36, 0.28);
+            --glass-highlight: rgba(254, 243, 199, 0.28);
+            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(245, 158, 11, 0.24);
+        }
+
+        html[data-theme="mecha"] {
+            --bg-canvas: #050a0e;
+            --bg-aura-1: rgba(52, 211, 153, 0.26);
+            --bg-aura-2: rgba(167, 139, 250, 0.26);
+            --bg-aura-3: rgba(34, 211, 238, 0.18);
+            --bg-radial-top: #0b191d;
+
+            --accent-primary: #34d399;
+            --accent-primary-soft: #a7f3d0;
+            --accent-secondary: #a78bfa;
+            --accent-gold: #6ee7b7;
+            --accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #34d399 50%, #8b5cf6 100%);
+            --accent-btn-text: #041d15;
+            --accent-glow: rgba(52, 211, 153, 0.34);
+
+            --glass-bg: linear-gradient(155deg, rgba(52, 211, 153, 0.1) 0%, rgba(11, 18, 24, 0.75) 55%, rgba(167, 139, 250, 0.08) 100%);
+            --glass-header: linear-gradient(155deg, rgba(14, 28, 30, 0.86) 0%, rgba(10, 14, 20, 0.78) 100%);
+            --glass-border: rgba(52, 211, 153, 0.28);
+            --glass-highlight: rgba(167, 243, 208, 0.25);
+            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(52, 211, 153, 0.22);
         }
 
         * {
@@ -52,157 +104,184 @@
         html {
             background-color: var(--bg-canvas);
             scroll-behavior: smooth;
+            overflow-x: hidden;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
             background-color: var(--bg-canvas);
             color: var(--text-primary);
             min-height: 100vh;
             min-height: 100dvh;
-            padding-top: max(1rem, env(safe-area-inset-top));
-            padding-right: max(1rem, env(safe-area-inset-right));
+            padding-top: max(0.65rem, env(safe-area-inset-top));
+            padding-right: max(0.75rem, env(safe-area-inset-right));
             padding-bottom: max(2.25rem, env(safe-area-inset-bottom));
-            padding-left: max(1rem, env(safe-area-inset-left));
+            padding-left: max(0.75rem, env(safe-area-inset-left));
             display: flex;
             flex-direction: column;
             align-items: center;
             overflow-x: hidden;
             position: relative;
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
         }
 
-        /* Obsidian Titanium & Aurora Gold Liquid Wallpaper */
-        .liquid-backdrop {
+        /* Anime Cyber-Sakura Backdrop */
+        .anime-backdrop {
             position: fixed;
             inset: 0;
             z-index: -1;
             overflow: hidden;
             pointer-events: none;
-            background:
-                radial-gradient(125% 95% at 50% 0%, #17120c 0%, #09080c 58%, #050507 100%);
+            background: radial-gradient(125% 95% at 50% 0%, var(--bg-radial-top) 0%, var(--bg-canvas) 62%, #04030a 100%);
         }
 
-        .liquid-grid {
+        .anime-grid {
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(255, 240, 200, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 240, 200, 0.03) 1px, transparent 1px);
-            background-size: 44px 44px;
-            mask-image: radial-gradient(circle at 50% 30%, rgba(0, 0, 0, 0.8), transparent 78%);
-            -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0, 0, 0, 0.8), transparent 78%);
+                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 36px 36px;
+            mask-image: radial-gradient(circle at 50% 28%, rgba(0, 0, 0, 0.85), transparent 80%);
+            -webkit-mask-image: radial-gradient(circle at 50% 28%, rgba(0, 0, 0, 0.85), transparent 80%);
         }
 
-        .liquid-orb {
+        .anime-speedlines {
+            position: absolute;
+            inset: -20%;
+            opacity: 0.14;
+            background: repeating-conic-gradient(from 0deg at 50% 18%, transparent 0deg 6deg, rgba(255, 255, 255, 0.08) 6deg 6.5deg, transparent 6.5deg 18deg);
+            mask-image: radial-gradient(circle at 50% 18%, transparent 18%, rgba(0, 0, 0, 0.85) 75%);
+            -webkit-mask-image: radial-gradient(circle at 50% 18%, transparent 18%, rgba(0, 0, 0, 0.85) 75%);
+        }
+
+        .anime-orb {
             position: absolute;
             border-radius: 50%;
             will-change: transform;
-            opacity: 0.78;
+            opacity: 0.82;
         }
 
-        .liquid-orb.orb-1 {
-            width: min(74vw, 580px);
-            height: min(74vw, 580px);
-            top: -14%;
-            left: -14%;
-            background: radial-gradient(circle, rgba(245, 158, 11, 0.34) 0%, rgba(251, 191, 36, 0.14) 45%, transparent 72%);
-            animation: floatOrb1 19s ease-in-out infinite alternate;
+        .anime-orb.orb-1 {
+            width: min(82vw, 520px);
+            height: min(82vw, 520px);
+            top: -16%;
+            left: -18%;
+            background: radial-gradient(circle, var(--bg-aura-1) 0%, transparent 70%);
+            animation: floatOrb1 18s ease-in-out infinite alternate;
         }
 
-        .liquid-orb.orb-2 {
-            width: min(70vw, 540px);
-            height: min(70vw, 540px);
-            top: 10%;
-            right: -18%;
-            background: radial-gradient(circle, rgba(244, 63, 94, 0.24) 0%, rgba(251, 146, 60, 0.14) 48%, transparent 72%);
-            animation: floatOrb2 23s ease-in-out infinite alternate;
+        .anime-orb.orb-2 {
+            width: min(76vw, 480px);
+            height: min(76vw, 480px);
+            top: 12%;
+            right: -20%;
+            background: radial-gradient(circle, var(--bg-aura-2) 0%, transparent 70%);
+            animation: floatOrb2 22s ease-in-out infinite alternate;
         }
 
-        .liquid-orb.orb-3 {
-            width: min(80vw, 620px);
-            height: min(80vw, 620px);
-            bottom: -18%;
-            left: 16%;
-            background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(20, 184, 166, 0.1) 46%, transparent 72%);
-            animation: floatOrb3 27s ease-in-out infinite alternate;
+        .anime-orb.orb-3 {
+            width: min(84vw, 560px);
+            height: min(84vw, 560px);
+            bottom: -20%;
+            left: 12%;
+            background: radial-gradient(circle, var(--bg-aura-3) 0%, transparent 72%);
+            animation: floatOrb3 26s ease-in-out infinite alternate;
+        }
+
+        .sakura-petal {
+            position: absolute;
+            top: -10%;
+            width: 11px;
+            height: 8px;
+            border-radius: 80% 15% 80% 15%;
+            background: linear-gradient(135deg, var(--accent-primary-soft), var(--accent-primary));
+            opacity: 0.36;
+            filter: blur(0.3px);
+            animation: petalFall linear infinite;
+        }
+
+        .sakura-petal:nth-child(5) { left: 12%; animation-duration: 13s; animation-delay: -2s; }
+        .sakura-petal:nth-child(6) { left: 36%; width: 9px; height: 7px; animation-duration: 16s; animation-delay: -7s; }
+        .sakura-petal:nth-child(7) { left: 68%; animation-duration: 14s; animation-delay: -4s; }
+        .sakura-petal:nth-child(8) { left: 86%; width: 8px; height: 6px; animation-duration: 18s; animation-delay: -10s; }
+
+        @keyframes petalFall {
+            0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.42; }
+            85% { opacity: 0.32; }
+            100% { transform: translate3d(-40px, 110vh, 0) rotate(320deg); opacity: 0; }
         }
 
         @keyframes floatOrb1 {
             0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(6%, 8%, 0) scale(1.09); }
+            100% { transform: translate3d(6%, 8%, 0) scale(1.08); }
         }
 
         @keyframes floatOrb2 {
             0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(-7%, 9%, 0) scale(1.07); }
+            100% { transform: translate3d(-7%, 8%, 0) scale(1.06); }
         }
 
         @keyframes floatOrb3 {
             0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(5%, -8%, 0) scale(1.1); }
+            100% { transform: translate3d(5%, -8%, 0) scale(1.09); }
         }
 
-        /* Shared App Container Width */
+        /* Mobile-first App Width */
         .header,
         .stats-grid,
-        .db-pills,
+        .latest-dac-banner,
+        .scroll-strip,
         .toolbar-glass,
         .messages-container,
         #filterNoMatch {
             width: 100%;
-            max-width: 820px;
+            max-width: 760px;
         }
 
-        /* Sticky Dynamic Titanium Glass Header */
+        /* Sticky Anime HUD Header */
         .header {
             position: sticky;
-            top: max(0.65rem, env(safe-area-inset-top));
+            top: max(0.45rem, env(safe-area-inset-top));
             z-index: 40;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.85rem 1.15rem;
-            margin-bottom: 1rem;
-            border-radius: var(--radius-xl);
-            background: linear-gradient(155deg, rgba(32, 26, 20, 0.62) 0%, rgba(16, 14, 18, 0.48) 100%);
-            backdrop-filter: blur(34px) saturate(200%);
-            -webkit-backdrop-filter: blur(34px) saturate(200%);
-            border: 1px solid rgba(255, 240, 205, 0.22);
-            box-shadow:
-                0 18px 42px -12px rgba(0, 0, 0, 0.68),
-                inset 0 1px 0 rgba(255, 249, 230, 0.36),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+            gap: 0.6rem;
+            padding: 0.7rem 0.85rem;
+            margin-bottom: 0.7rem;
+            border-radius: 20px;
+            background: var(--glass-header);
+            backdrop-filter: blur(30px) saturate(195%);
+            -webkit-backdrop-filter: blur(30px) saturate(195%);
+            border: 1.5px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
         }
 
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            gap: 0.6rem;
             min-width: 0;
         }
 
         .brand-icon {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             flex-shrink: 0;
-            border-radius: 13px;
+            border-radius: 12px;
             display: grid;
             place-items: center;
-            background: linear-gradient(145deg, rgba(251, 191, 36, 0.44), rgba(249, 115, 22, 0.32));
-            border: 1px solid rgba(254, 240, 138, 0.48);
-            box-shadow:
-                0 8px 22px rgba(245, 158, 11, 0.28),
-                inset 0 1px 1px rgba(255, 255, 255, 0.48);
-            color: #fffbeb;
+            background: var(--accent-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            color: var(--accent-btn-text);
         }
 
         .brand-icon svg {
             width: 20px;
             height: 20px;
-            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
         }
 
         .brand-text {
@@ -210,16 +289,15 @@
         }
 
         .header h1 {
-            font-size: 1.18rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
+            font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+            font-size: 1.02rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             line-height: 1.15;
-            background: linear-gradient(135deg, #ffffff 0%, #fef3c7 55%, #fbbf24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--text-primary);
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.38rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -229,323 +307,365 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.18rem 0.52rem;
+            padding: 0.16rem 0.46rem;
             border-radius: var(--radius-pill);
-            font-size: 0.64rem;
+            font-size: 0.6rem;
             font-weight: 800;
             letter-spacing: 0.06em;
             text-transform: uppercase;
-            color: #1c1102;
-            -webkit-text-fill-color: #1c1102;
-            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow:
-                0 4px 14px rgba(245, 158, 11, 0.38),
-                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 12px var(--accent-glow);
             line-height: 1;
             flex-shrink: 0;
         }
 
         .brand-subtitle {
-            font-size: 0.72rem;
-            font-weight: 500;
-            color: var(--text-tertiary);
-            letter-spacing: 0.01em;
+            font-size: 0.67rem;
+            font-weight: 600;
+            color: var(--accent-secondary);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
             margin-top: 2px;
         }
 
-        /* Dynamic Island Status Pill & Admin Button */
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
             flex-shrink: 0;
         }
 
         .admin-nav-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.38rem;
-            padding: 0.45rem 0.82rem;
+            gap: 0.32rem;
+            min-height: 36px;
+            padding: 0.4rem 0.78rem;
             border-radius: var(--radius-pill);
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: -0.01em;
             text-decoration: none;
-            color: #1c1102;
-            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            box-shadow:
-                0 6px 18px rgba(245, 158, 11, 0.28),
-                inset 0 1px 0 rgba(255, 255, 255, 0.65);
-            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 5px 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
             white-space: nowrap;
             cursor: pointer;
+            transition: transform 0.18s ease, filter 0.18s ease;
         }
 
-        .admin-nav-btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-        }
-
-        .admin-nav-btn:active {
-            transform: scale(0.95);
-        }
-
-        .admin-nav-btn svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
+        .admin-nav-btn:active { transform: scale(0.95); }
+        .admin-nav-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
         .status-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            padding: 0.45rem 0.9rem;
+            gap: 0.38rem;
+            min-height: 36px;
+            padding: 0.38rem 0.72rem;
             border-radius: var(--radius-pill);
-            font-size: 0.8rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            flex-shrink: 0;
+            font-size: 0.72rem;
+            font-weight: 700;
             color: var(--emerald-online);
             background: rgba(52, 211, 153, 0.14);
-            border: 1px solid rgba(52, 211, 153, 0.34);
-            box-shadow:
-                0 4px 16px rgba(16, 185, 129, 0.18),
-                inset 0 1px 0 rgba(255, 255, 255, 0.28);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(52, 211, 153, 0.38);
+            white-space: nowrap;
         }
 
         .status-badge.connecting {
             background: rgba(251, 191, 36, 0.16);
-            color: var(--gold-primary);
-            border-color: rgba(251, 191, 36, 0.38);
-            box-shadow:
-                0 4px 16px rgba(245, 158, 11, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            color: #fde047;
+            border-color: rgba(251, 191, 36, 0.4);
         }
 
         .status-badge.offline {
             background: rgba(255, 69, 58, 0.16);
             color: var(--ios-red);
-            border-color: rgba(255, 69, 58, 0.36);
-            box-shadow:
-                0 4px 16px rgba(255, 69, 58, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 69, 58, 0.38);
         }
 
         .status-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             background-color: currentColor;
             border-radius: 50%;
-            box-shadow: 0 0 10px currentColor;
+            box-shadow: 0 0 8px currentColor;
             animation: pulse 2s ease-in-out infinite;
             flex-shrink: 0;
         }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.45; transform: scale(1.28); }
+            50% { opacity: 0.45; transform: scale(1.25); }
         }
 
-        /* iOS Bento Stats Grid */
+        /* Compact 3-Column Bento Stats for Phones */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.85rem;
-            margin-bottom: 1rem;
+            gap: 0.55rem;
+            margin-bottom: 0.65rem;
         }
 
         .stat-card {
             position: relative;
-            border-radius: var(--radius-lg);
-            padding: 1.1rem 1rem;
-            text-align: left;
+            border-radius: 17px;
+            padding: 0.78rem 0.68rem;
             background: var(--glass-bg);
             backdrop-filter: var(--blur-glass);
             -webkit-backdrop-filter: var(--blur-glass);
             border: 1px solid var(--glass-border);
-            box-shadow:
-                0 14px 32px -12px rgba(0, 0, 0, 0.56),
-                inset 0 1px 0 var(--glass-highlight),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
             overflow: hidden;
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-        }
-
-        .stat-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: linear-gradient(180deg, rgba(255, 250, 235, 0.14) 0%, transparent 45%);
-            pointer-events: none;
-        }
-
-        .stat-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(255, 240, 200, 0.3);
         }
 
         .stat-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.4rem;
-            margin-bottom: 0.55rem;
+            gap: 0.3rem;
+            margin-bottom: 0.35rem;
         }
 
         .stat-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: 10px;
+            width: 26px;
+            height: 26px;
+            border-radius: 8px;
             display: grid;
             place-items: center;
-            flex-shrink: 0;
-            background: rgba(255, 248, 225, 0.1);
-            border: 1px solid rgba(255, 240, 200, 0.22);
-            color: var(--gold-bright);
-        }
-
-        .stat-card:nth-child(2) .stat-icon {
-            color: var(--amber-copper);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            color: var(--accent-secondary);
         }
 
         .stat-card.highlight .stat-icon {
-            color: #1c1102;
-            background: linear-gradient(145deg, #fef08a, #f59e0b);
-            border-color: rgba(255, 255, 255, 0.55);
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.32);
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border-color: rgba(255, 255, 255, 0.5);
         }
 
-        .stat-icon svg {
-            width: 15px;
-            height: 15px;
-        }
+        .stat-icon svg { width: 13px; height: 13px; }
 
         .stat-pill-tag {
-            font-size: 0.62rem;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            color: #fef3c7;
-            background: rgba(245, 158, 11, 0.22);
-            border: 1px solid rgba(253, 224, 71, 0.38);
-            padding: 0.16rem 0.48rem;
+            font-size: 0.56rem;
+            font-weight: 800;
+            color: var(--accent-primary-soft);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            padding: 0.12rem 0.38rem;
             border-radius: var(--radius-pill);
             white-space: nowrap;
         }
 
         .stat-card h3 {
-            font-size: 0.78rem;
-            font-weight: 500;
+            font-size: 0.66rem;
+            font-weight: 600;
             color: var(--text-secondary);
-            margin-bottom: 0.25rem;
-            letter-spacing: -0.01em;
+            margin-bottom: 0.14rem;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .stat-card .value {
-            font-size: clamp(1.65rem, 3.8vw, 2.35rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
-            line-height: 1.08;
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            font-size: clamp(1.35rem, 4.5vw, 1.95rem);
+            font-weight: 700;
+            line-height: 1.05;
             color: #ffffff;
             font-variant-numeric: tabular-nums;
         }
 
         .stat-card.highlight {
-            background: linear-gradient(155deg, rgba(251, 191, 36, 0.2) 0%, rgba(249, 115, 22, 0.11) 55%, rgba(244, 63, 94, 0.07) 100%);
-            border-color: rgba(253, 224, 71, 0.38);
-            box-shadow:
-                0 16px 38px -12px rgba(245, 158, 11, 0.34),
-                inset 0 1px 0 rgba(254, 249, 195, 0.42),
-                inset 0 -1px 0 rgba(245, 158, 11, 0.16);
+            border-color: var(--accent-primary);
+            box-shadow: 0 12px 28px -12px var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
         }
 
         .stat-card.highlight .value {
-            background: linear-gradient(135deg, #ffffff 0%, #fef08a 52%, #fb923c 100%);
+            background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* DB Status Pills */
-        .db-pills {
+        /* Latest DAC Hero Banner */
+        .latest-dac-banner {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.78rem 0.9rem;
+            margin-bottom: 0.65rem;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255, 71, 145, 0.18) 0%, rgba(18, 16, 38, 0.85) 55%, rgba(34, 211, 238, 0.14) 100%);
+            border: 1.5px solid var(--accent-primary);
+            box-shadow: 0 12px 30px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            backdrop-filter: var(--blur-glass);
+            -webkit-backdrop-filter: var(--blur-glass);
+            animation: cardPop 0.3s ease;
         }
 
-        .db-pills.hidden {
-            display: none;
+        .latest-dac-banner.hidden { display: none; }
+
+        .latest-dac-info {
+            min-width: 0;
+            flex: 1;
         }
 
-        .db-pill {
+        .latest-dac-tag {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: var(--text-primary);
-            background: var(--glass-bg);
-            backdrop-filter: blur(18px) saturate(170%);
-            -webkit-backdrop-filter: blur(18px) saturate(170%);
-            border: 1px solid var(--glass-border-soft);
-            box-shadow: inset 0 1px 0 rgba(255, 249, 230, 0.22);
-            padding: 0.38rem 0.78rem;
-            border-radius: var(--radius-pill);
+            gap: 0.32rem;
+            font-size: 0.62rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent-secondary);
+            margin-bottom: 0.18rem;
         }
+
+        .latest-dac-code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 1.32rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            text-shadow: 0 0 14px var(--accent-glow);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .latest-dac-meta {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 0.12rem;
+        }
+
+        .latest-dac-copy-btn {
+            min-height: 42px;
+            padding: 0.55rem 1rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: var(--accent-gradient);
+            color: var(--accent-btn-text);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px var(--accent-glow);
+        }
+
+        .latest-dac-copy-btn:active { transform: scale(0.95); }
+
+        /* Horizontal Scroll Chip Strips (Phone-friendly, zero wrapping clutter) */
+        .scroll-strip {
+            display: flex;
+            align-items: center;
+            gap: 0.42rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 0.15rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .scroll-strip::-webkit-scrollbar { display: none; }
+        .scroll-strip.hidden { display: none; }
+
+        .chip-btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-height: 34px;
+            padding: 0.32rem 0.72rem;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border-soft);
+            white-space: nowrap;
+            flex-shrink: 0;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .chip-btn.active {
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border-color: rgba(255, 255, 255, 0.48);
+            font-weight: 700;
+            box-shadow: 0 4px 12px var(--accent-glow);
+        }
+
+        .chip-btn:active { transform: scale(0.95); }
 
         .db-pill-dot {
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: var(--gold-primary);
-            box-shadow: 0 0 8px currentColor;
+            background: #fde047;
+            box-shadow: 0 0 6px currentColor;
         }
 
-        .db-pill-dot.online {
-            background: var(--emerald-online);
-            color: var(--emerald-online);
+        .db-pill-dot.online { background: var(--emerald-online); color: var(--emerald-online); }
+        .db-pill-dot.offline { background: var(--ios-red); color: var(--ios-red); }
+
+        .device-select {
+            appearance: none;
+            min-height: 34px;
+            padding: 0.32rem 0.75rem;
+            border-radius: var(--radius-pill);
+            font-family: inherit;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: rgba(10, 10, 20, 0.78);
+            border: 1px solid var(--glass-border);
+            outline: none;
+            flex-shrink: 0;
+            max-width: 170px;
         }
 
-        .db-pill-dot.offline {
-            background: var(--ios-red);
-            color: var(--ios-red);
-        }
-
-        /* Liquid Glass Controls Bar (Filter + Search) */
+        /* Mobile-First Toolbar */
         .toolbar-glass {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0.6rem;
+            margin-bottom: 0.75rem;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-glass);
+            -webkit-backdrop-filter: var(--blur-glass);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+        }
+
+        .toolbar-top-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.55rem;
-            margin-bottom: 1rem;
-            border-radius: 20px;
-            background: linear-gradient(155deg, rgba(255, 248, 232, 0.1) 0%, rgba(255, 255, 255, 0.035) 100%);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
-            border: 1px solid var(--glass-border-soft);
-            box-shadow:
-                0 10px 28px -10px rgba(0, 0, 0, 0.48),
-                inset 0 1px 0 rgba(255, 249, 230, 0.25);
+            gap: 0.45rem;
+            flex-wrap: wrap;
         }
 
         .segmented-control {
-            display: inline-flex;
-            align-items: center;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             padding: 3px;
-            border-radius: 14px;
-            background: rgba(0, 0, 0, 0.34);
-            border: 1px solid rgba(255, 240, 200, 0.09);
-            flex-shrink: 0;
+            border-radius: 13px;
+            background: rgba(0, 0, 0, 0.36);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            flex: 1 1 200px;
         }
 
         .seg-btn {
@@ -554,100 +674,149 @@
             background: transparent;
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 600;
-            padding: 0.46rem 0.9rem;
-            border-radius: 11px;
+            min-height: 36px;
+            padding: 0.38rem 0.5rem;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
             white-space: nowrap;
+            transition: all 0.2s ease;
         }
 
         .seg-btn.active {
-            color: #1c1102;
-            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 58%, #f59e0b 100%);
-            box-shadow:
-                0 4px 14px rgba(245, 158, 11, 0.32),
-                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            font-weight: 700;
+            box-shadow: 0 3px 10px var(--accent-glow);
         }
 
-        .seg-btn:active {
-            transform: scale(0.96);
+        .utility-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .utility-actions::-webkit-scrollbar { display: none; }
+
+        .util-btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.28rem;
+            min-height: 38px;
+            padding: 0.38rem 0.68rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border-soft);
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .util-btn.active {
+            color: var(--accent-secondary);
+            border-color: var(--accent-secondary);
+            background: rgba(34, 211, 238, 0.14);
+        }
+
+        .util-btn.danger:active {
+            color: #fda4af;
+            border-color: rgba(255, 69, 58, 0.45);
+        }
+
+        .util-btn:active { transform: scale(0.95); }
+
+        .toolbar-inputs-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.45rem;
+        }
+
+        @media (min-width: 640px) {
+            .toolbar-inputs-row {
+                grid-template-columns: 1.4fr 1fr;
+            }
         }
 
         .search-wrap {
             position: relative;
-            flex: 1;
-            min-width: 0;
             display: flex;
             align-items: center;
+            min-width: 0;
         }
 
         .search-wrap svg {
             position: absolute;
-            left: 0.8rem;
+            left: 0.78rem;
             width: 16px;
             height: 16px;
             color: var(--text-tertiary);
             pointer-events: none;
         }
 
+        /* 16px font-size prevents automatic zoom on mobile */
         .search-input {
             width: 100%;
-            min-height: 38px;
-            padding: 0.48rem 2.2rem 0.48rem 2.25rem;
+            min-height: 42px;
+            padding: 0.5rem 2.2rem 0.5rem 2.25rem;
             border-radius: 13px;
-            border: 1px solid rgba(255, 240, 200, 0.1);
-            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border-soft);
+            background: rgba(0, 0, 0, 0.34);
             color: var(--text-primary);
             font-family: inherit;
-            font-size: 0.9rem;
+            font-size: 16px;
             outline: none;
-            transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .search-input::placeholder {
             color: var(--text-tertiary);
+            font-size: 0.86rem;
         }
 
         .search-input:focus {
-            background: rgba(0, 0, 0, 0.45);
-            border-color: rgba(251, 191, 36, 0.52);
-            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+            background: rgba(0, 0, 0, 0.52);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px var(--accent-glow);
         }
 
         .search-clear {
             position: absolute;
-            right: 0.45rem;
-            width: 24px;
-            height: 24px;
+            right: 0.5rem;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             border: none;
-            background: rgba(255, 240, 200, 0.18);
+            background: rgba(255, 255, 255, 0.16);
             color: #fff;
-            font-size: 0.78rem;
-            line-height: 1;
+            font-size: 0.85rem;
             display: none;
             place-items: center;
             cursor: pointer;
         }
 
-        .search-clear.visible {
-            display: grid;
-        }
+        .search-clear.visible { display: grid; }
 
         /* Messages Feed */
         .messages-container {
             display: flex;
             flex-direction: column;
-            gap: 0.9rem;
+            gap: 0.72rem;
         }
 
-        .messages-container.filter-dac-only .message-card:not(.dac-highlight) {
+        .messages-container.filter-dac-only .message-card:not(.dac-highlight),
+        .messages-container.filter-kw-only .message-card:not(.kw-highlight) {
             display: none;
         }
 
-        .message-card.search-hidden {
+        .message-card.search-hidden,
+        .message-card.facet-hidden {
             display: none !important;
         }
 
@@ -657,299 +826,284 @@
             backdrop-filter: var(--blur-glass);
             -webkit-backdrop-filter: var(--blur-glass);
             border: 1px solid var(--glass-border);
-            border-radius: var(--radius-lg);
-            padding: 1.15rem;
-            animation: liquidSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow:
-                0 16px 38px -14px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 var(--glass-highlight),
-                inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+            border-radius: 19px;
+            padding: 0.92rem;
+            animation: cardPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
             overflow: hidden;
         }
 
-        .message-card::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: linear-gradient(180deg, rgba(255, 250, 235, 0.12) 0%, transparent 38%);
-            pointer-events: none;
-        }
-
-        .message-card:hover {
-            transform: translateY(-2px);
-            border-color: rgba(255, 240, 200, 0.32);
-            box-shadow:
-                0 22px 46px -14px rgba(0, 0, 0, 0.68),
-                inset 0 1px 0 rgba(255, 249, 230, 0.42);
-        }
-
         .message-card.dac-highlight {
-            background: linear-gradient(155deg, rgba(251, 191, 36, 0.19) 0%, rgba(249, 115, 22, 0.1) 54%, rgba(244, 63, 94, 0.06) 100%);
-            border-color: rgba(253, 224, 71, 0.46);
-            box-shadow:
-                0 18px 42px -14px rgba(245, 158, 11, 0.34),
-                inset 0 1px 0 rgba(254, 249, 195, 0.44),
-                inset 0 -1px 0 rgba(245, 158, 11, 0.16);
+            border-color: var(--accent-primary);
+            background: linear-gradient(155deg, rgba(255, 71, 145, 0.18) 0%, rgba(20, 15, 38, 0.8) 60%, rgba(251, 191, 36, 0.08) 100%);
+            box-shadow: 0 14px 32px -12px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
         }
 
-        @keyframes liquidSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-16px) scale(0.97);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+        .message-card.kw-highlight:not(.dac-highlight) {
+            border-color: var(--accent-secondary);
+            box-shadow: 0 14px 30px -12px rgba(34, 211, 238, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        @keyframes cardPop {
+            from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .msg-header {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 0.85rem;
+            flex-direction: column;
+            gap: 0.42rem;
+            margin-bottom: 0.62rem;
+        }
+
+        @media (min-width: 560px) {
+            .msg-header {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+            }
         }
 
         .msg-sender {
-            font-size: 1.02rem;
-            font-weight: 600;
-            letter-spacing: -0.015em;
+            font-size: 0.96rem;
+            font-weight: 700;
             color: #ffffff;
             display: flex;
             align-items: center;
-            gap: 0.6rem;
-            min-width: 0;
+            gap: 0.5rem;
             flex-wrap: wrap;
+            min-width: 0;
         }
 
         .sender-avatar {
-            width: 34px;
-            height: 34px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             display: grid;
             place-items: center;
             flex-shrink: 0;
-            background: linear-gradient(145deg, rgba(255, 248, 225, 0.2), rgba(255, 255, 255, 0.06));
-            border: 1px solid rgba(255, 240, 200, 0.28);
-            box-shadow: inset 0 1px 0 rgba(255, 249, 230, 0.45);
-            color: var(--gold-bright);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: var(--accent-primary-soft);
         }
 
         .message-card.dac-highlight .sender-avatar {
-            background: linear-gradient(145deg, #fef08a, #f59e0b);
-            border-color: rgba(255, 255, 255, 0.6);
-            color: #1c1102;
+            background: var(--accent-gradient);
+            border-color: rgba(255, 255, 255, 0.55);
+            color: var(--accent-btn-text);
         }
 
-        .msg-sender svg {
-            width: 16px;
-            height: 16px;
-        }
+        .msg-sender svg { width: 14px; height: 14px; }
+        .sender-name { word-break: break-word; }
 
-        .sender-name {
-            word-break: break-word;
-        }
-
-        .dac-badge {
-            font-size: 0.64rem;
+        .dac-badge,
+        .kw-badge {
+            font-size: 0.6rem;
             font-weight: 800;
             letter-spacing: 0.05em;
             text-transform: uppercase;
-            color: #1c1102;
-            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
-            padding: 0.16rem 0.54rem;
+            padding: 0.15rem 0.48rem;
             border-radius: var(--radius-pill);
+        }
+
+        .dac-badge {
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+
+        .kw-badge {
+            color: #032028;
+            background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
         }
 
         .msg-meta {
             display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 0.28rem;
-            flex-shrink: 0;
-            text-align: right;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.35rem;
+        }
+
+        @media (min-width: 560px) {
+            .msg-meta {
+                flex-direction: column;
+                align-items: flex-end;
+                text-align: right;
+            }
         }
 
         .msg-badges-row {
             display: flex;
             flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 0.35rem;
+            gap: 0.3rem;
+        }
+
+        .msg-db {
+            font-size: 0.68rem;
+            color: #a7f3d0;
+            background: rgba(52, 211, 153, 0.15);
+            border: 1px solid rgba(52, 211, 153, 0.34);
+            padding: 0.18rem 0.54rem;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
         }
 
         .msg-device {
-            font-size: 0.72rem;
-            color: #fef3c7;
-            background: rgba(245, 158, 11, 0.18);
-            border: 1px solid rgba(253, 224, 71, 0.34);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            padding: 0.22rem 0.68rem;
+            font-size: 0.68rem;
+            color: var(--accent-primary-soft);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--glass-border);
+            padding: 0.18rem 0.56rem;
             border-radius: var(--radius-pill);
             font-weight: 600;
-            display: inline-block;
-            max-width: 210px;
+            max-width: 170px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        .msg-db {
+        .msg-time-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
             font-size: 0.7rem;
-            color: #bbf7d0;
-            background: rgba(52, 211, 153, 0.16);
-            border: 1px solid rgba(52, 211, 153, 0.32);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-            padding: 0.22rem 0.62rem;
-            border-radius: var(--radius-pill);
-            font-weight: 600;
-            display: inline-block;
-        }
-
-        .msg-time {
-            font-size: 0.73rem;
             color: var(--text-tertiary);
             font-variant-numeric: tabular-nums;
-            display: block;
+        }
+
+        .msg-rel-time {
+            color: var(--accent-secondary);
+            font-weight: 600;
         }
 
         .msg-body-wrap {
-            position: relative;
-            background: rgba(0, 0, 0, 0.32);
-            border: 1px solid rgba(255, 240, 200, 0.09);
-            border-radius: var(--radius-md);
-            padding: 0.9rem 1rem;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 13px;
+            padding: 0.78rem 0.85rem;
         }
 
         .msg-body {
-            font-size: 0.96rem;
-            line-height: 1.58;
-            color: rgba(255, 252, 245, 0.95);
+            font-size: 0.93rem;
+            line-height: 1.52;
+            color: rgba(255, 252, 255, 0.95);
             white-space: pre-wrap;
             word-break: break-word;
             user-select: text;
             -webkit-user-select: text;
         }
 
+        .otp-inline-highlight {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-weight: 800;
+            color: #ffffff;
+            background: rgba(255, 71, 145, 0.25);
+            border-bottom: 1.5px solid var(--accent-primary);
+            padding: 0.04rem 0.28rem;
+            border-radius: 5px;
+        }
+
         .msg-footer {
             display: flex;
+            align-items: center;
             justify-content: flex-end;
-            margin-top: 0.65rem;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.58rem;
         }
+
+        .otp-copy-btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-height: 38px;
+            padding: 0.38rem 0.85rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: var(--accent-gradient);
+            color: var(--accent-btn-text);
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 16px var(--accent-glow);
+        }
+
+        .otp-copy-btn:active { transform: scale(0.95); }
 
         .copy-pill-btn {
             appearance: none;
             display: inline-flex;
             align-items: center;
             gap: 0.35rem;
-            padding: 0.34rem 0.78rem;
+            min-height: 38px;
+            padding: 0.38rem 0.82rem;
             border-radius: var(--radius-pill);
-            border: 1px solid rgba(255, 240, 200, 0.2);
-            background: rgba(255, 248, 225, 0.09);
-            box-shadow: inset 0 1px 0 rgba(255, 249, 230, 0.24);
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.09);
             color: var(--text-secondary);
             font-family: inherit;
-            font-size: 0.74rem;
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .copy-pill-btn:hover {
-            color: #fef3c7;
-            background: rgba(251, 191, 36, 0.16);
-            border-color: rgba(251, 191, 36, 0.4);
+        .copy-pill-btn.copied,
+        .otp-copy-btn.copied {
+            color: #032116;
+            background: linear-gradient(135deg, #6ee7b7, #34d399);
+            border-color: rgba(255, 255, 255, 0.55);
         }
 
-        .copy-pill-btn:active {
-            transform: scale(0.94);
-        }
+        .copy-pill-btn svg { width: 13px; height: 13px; }
 
-        .copy-pill-btn.copied {
-            color: var(--emerald-online);
-            background: rgba(52, 211, 153, 0.16);
-            border-color: rgba(52, 211, 153, 0.42);
-        }
-
-        .copy-pill-btn svg {
-            width: 13px;
-            height: 13px;
-        }
+        /* Compact Mode for High-Density Phone Viewing */
+        body.compact-mode .messages-container { gap: 0.48rem; }
+        body.compact-mode .message-card { padding: 0.68rem 0.75rem; border-radius: 15px; }
+        body.compact-mode .msg-header { margin-bottom: 0.42rem; }
+        body.compact-mode .sender-avatar { width: 24px; height: 24px; }
+        body.compact-mode .msg-body-wrap { padding: 0.55rem 0.68rem; }
+        body.compact-mode .msg-body { font-size: 0.86rem; line-height: 1.4; }
+        body.compact-mode .msg-footer { margin-top: 0.42rem; }
+        body.compact-mode .otp-copy-btn,
+        body.compact-mode .copy-pill-btn { min-height: 32px; padding: 0.28rem 0.68rem; font-size: 0.72rem; }
 
         /* Empty States */
         .empty-state {
-            position: relative;
             text-align: center;
-            padding: 3.5rem 1.5rem;
+            padding: 2.6rem 1.2rem;
             color: var(--text-secondary);
             background: var(--glass-bg);
             backdrop-filter: var(--blur-glass);
             -webkit-backdrop-filter: var(--blur-glass);
             border: 1px solid var(--glass-border);
-            box-shadow:
-                var(--glass-shadow),
-                inset 0 1px 0 var(--glass-highlight);
+            box-shadow: var(--glass-shadow);
             border-radius: var(--radius-xl);
-            overflow: hidden;
-        }
-
-        .empty-state::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            background: linear-gradient(180deg, rgba(255, 250, 235, 0.12) 0%, transparent 45%);
-            pointer-events: none;
         }
 
         .empty-icon-orb {
-            width: 68px;
-            height: 68px;
-            margin: 0 auto 1.15rem;
-            border-radius: 22px;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 0.95rem;
+            border-radius: 18px;
             display: grid;
             place-items: center;
-            background: linear-gradient(145deg, rgba(251, 191, 36, 0.3), rgba(249, 115, 22, 0.22));
-            border: 1px solid rgba(254, 240, 138, 0.36);
-            box-shadow:
-                0 12px 28px rgba(245, 158, 11, 0.22),
-                inset 0 1px 0 rgba(255, 255, 255, 0.44);
-            color: #fef3c7;
+            background: var(--accent-gradient);
+            color: var(--accent-btn-text);
+            box-shadow: 0 10px 24px var(--accent-glow);
         }
 
-        .empty-state svg {
-            width: 30px;
-            height: 30px;
-            opacity: 0.94;
-        }
+        .empty-state svg { width: 28px; height: 28px; }
+        .empty-state h2 { font-size: 1.06rem; font-weight: 700; color: var(--text-primary); }
+        .empty-state p { margin-top: 0.4rem; font-size: 0.82rem; color: var(--text-tertiary); line-height: 1.45; }
+        #filterNoMatch.hidden { display: none; }
 
-        .empty-state h2 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-primary);
-            letter-spacing: -0.015em;
-        }
-
-        .empty-state p {
-            margin-top: 0.45rem;
-            font-size: 0.86rem;
-            color: var(--text-tertiary);
-            line-height: 1.5;
-        }
-
-        #filterNoMatch.hidden {
-            display: none;
-        }
-
-        /* iOS Dynamic Island Toast */
+        /* Toast */
         .copy-toast {
             position: fixed;
-            bottom: max(1.25rem, env(safe-area-inset-bottom));
+            bottom: max(1rem, env(safe-area-inset-bottom));
             left: 50%;
             transform: translate3d(-50%, 24px, 0) scale(0.92);
             opacity: 0;
@@ -957,18 +1111,18 @@
             z-index: 90;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            padding: 0.65rem 1.15rem;
+            gap: 0.45rem;
+            padding: 0.6rem 1.1rem;
             border-radius: var(--radius-pill);
-            background: rgba(24, 20, 16, 0.9);
-            backdrop-filter: blur(24px) saturate(200%);
-            -webkit-backdrop-filter: blur(24px) saturate(200%);
-            border: 1px solid rgba(254, 240, 138, 0.28);
-            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 249, 230, 0.35);
-            color: #fef3c7;
-            font-size: 0.84rem;
+            background: rgba(16, 13, 30, 0.94);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--accent-primary);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 0.82rem;
             font-weight: 600;
-            transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: opacity 0.22s ease, transform 0.26s ease;
         }
 
         .copy-toast.show {
@@ -981,10 +1135,10 @@
             height: 8px;
             border-radius: 50%;
             background: var(--emerald-online);
-            box-shadow: 0 0 10px var(--emerald-online);
+            box-shadow: 0 0 8px var(--emerald-online);
         }
 
-        /* Liquid Glass Offline / Error Overlay */
+        /* Lock / Status Overlay */
         #offlineOverlay {
             position: fixed;
             inset: 0;
@@ -992,7 +1146,7 @@
             height: 100vh;
             height: 100dvh;
             padding: 1.5rem;
-            background: radial-gradient(circle at 50% 42%, rgba(255, 69, 58, 0.16) 0%, rgba(6, 6, 9, 0.88) 58%);
+            background: radial-gradient(circle at 50% 42%, rgba(255, 69, 58, 0.16) 0%, rgba(8, 7, 20, 0.92) 60%);
             backdrop-filter: blur(28px) saturate(160%);
             -webkit-backdrop-filter: blur(28px) saturate(160%);
             z-index: 9999;
@@ -1003,276 +1157,72 @@
             text-align: center;
         }
 
-        #offlineOverlay.hidden {
-            display: none !important;
-        }
+        #offlineOverlay.hidden { display: none !important; }
 
-        #offlineOverlay h1,
         #offlineOverlay h2 {
-            font-size: clamp(1.75rem, 5vw, 2.75rem);
-            font-weight: 800;
-            letter-spacing: -0.03em;
+            font-family: 'Space Grotesk', system-ui, sans-serif;
+            font-size: clamp(1.65rem, 6vw, 2.5rem);
+            font-weight: 700;
             color: var(--ios-red);
-            text-shadow: 0 8px 28px rgba(255, 69, 58, 0.35);
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.55rem;
         }
 
-        #offlineOverlay.checking h2 {
-            color: var(--gold-bright);
-            text-shadow: 0 8px 28px rgba(245, 158, 11, 0.25);
-        }
+        #offlineOverlay.checking h2 { color: var(--accent-primary-soft); }
 
         .lock-icon-orb {
-            width: 68px;
-            height: 68px;
-            margin-bottom: 1.1rem;
-            border-radius: 22px;
+            width: 66px;
+            height: 66px;
+            margin-bottom: 1rem;
+            border-radius: 20px;
             display: grid;
             place-items: center;
-            background: linear-gradient(145deg, rgba(255, 69, 58, 0.26), rgba(244, 63, 94, 0.14));
-            border: 1px solid rgba(255, 69, 58, 0.42);
-            box-shadow: 0 14px 32px rgba(255, 69, 58, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            background: linear-gradient(145deg, rgba(255, 69, 58, 0.28), rgba(244, 63, 94, 0.14));
+            border: 1px solid rgba(255, 69, 58, 0.45);
             color: #fda4af;
         }
 
         #offlineOverlay.checking .lock-icon-orb {
-            background: linear-gradient(145deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.14));
-            border-color: rgba(254, 240, 138, 0.4);
-            box-shadow: 0 14px 32px rgba(245, 158, 11, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-            color: var(--gold-bright);
+            background: var(--accent-gradient);
+            border-color: rgba(255, 255, 255, 0.45);
+            color: var(--accent-btn-text);
         }
 
-        .lock-icon-orb svg {
-            width: 30px;
-            height: 30px;
-        }
-
-        #offlineOverlay p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            max-width: 340px;
-            line-height: 1.5;
-        }
+        .lock-icon-orb svg { width: 28px; height: 28px; }
+        #offlineOverlay p { color: var(--text-secondary); font-size: 0.95rem; max-width: 330px; line-height: 1.5; }
 
         .overlay-admin-btn {
-            margin-top: 1.35rem;
+            margin-top: 1.25rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            padding: 0.7rem 1.3rem;
+            gap: 0.42rem;
+            min-height: 44px;
+            padding: 0.68rem 1.35rem;
             border-radius: var(--radius-pill);
             text-decoration: none;
             font-size: 0.88rem;
             font-weight: 700;
-            color: #1c1102;
-            background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f59e0b 100%);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 10px 26px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.7);
-            transition: transform 0.2s ease, filter 0.2s ease;
-        }
-
-        .overlay-admin-btn:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 10px 26px var(--accent-glow);
         }
 
         body.url-locked .header,
         body.url-locked .stats-grid,
-        body.url-locked .db-pills,
+        body.url-locked .latest-dac-banner,
+        body.url-locked .scroll-strip,
         body.url-locked .toolbar-glass,
         body.url-locked .messages-container,
         body.url-locked #filterNoMatch {
             display: none !important;
         }
 
-        /* Phone Compatibility & Small Screens */
-        @media (max-width: 640px) {
-            body {
-                padding-top: max(0.65rem, env(safe-area-inset-top));
-                padding-right: max(0.75rem, env(safe-area-inset-right));
-                padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
-                padding-left: max(0.75rem, env(safe-area-inset-left));
-            }
-
-            .header {
-                padding: 0.72rem 0.9rem;
-                border-radius: 22px;
-                margin-bottom: 0.75rem;
-                flex-wrap: wrap;
-            }
-
-            .header-actions {
-                gap: 0.4rem;
-                margin-left: auto;
-            }
-
-            .admin-nav-btn {
-                padding: 0.38rem 0.68rem;
-                font-size: 0.72rem;
-            }
-
-            .brand-icon {
-                width: 36px;
-                height: 36px;
-                border-radius: 11px;
-            }
-
-            .brand-icon svg {
-                width: 18px;
-                height: 18px;
-            }
-
-            .header h1 {
-                font-size: 1.02rem;
-            }
-
-            .brand-subtitle {
-                font-size: 0.66rem;
-            }
-
-            .status-badge {
-                padding: 0.38rem 0.72rem;
-                font-size: 0.72rem;
-                gap: 0.38rem;
-            }
-
-            .stats-grid {
-                gap: 0.55rem;
-                margin-bottom: 0.75rem;
-            }
-
-            .stat-card {
-                border-radius: 18px;
-                padding: 0.82rem 0.68rem;
-            }
-
-            .stat-top {
-                margin-bottom: 0.4rem;
-            }
-
-            .stat-icon {
-                width: 26px;
-                height: 26px;
-                border-radius: 8px;
-            }
-
-            .stat-icon svg {
-                width: 13px;
-                height: 13px;
-            }
-
-            .stat-pill-tag {
-                font-size: 0.55rem;
-                padding: 0.12rem 0.36rem;
-            }
-
-            .stat-card h3 {
-                font-size: 0.68rem;
-                margin-bottom: 0.15rem;
-            }
-
-            .stat-card .value {
-                font-size: 1.45rem;
-            }
-
-            .toolbar-glass {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.5rem;
-                padding: 0.5rem;
-                border-radius: 18px;
-                margin-bottom: 0.8rem;
-            }
-
-            .segmented-control {
-                width: 100%;
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .seg-btn {
-                text-align: center;
-                padding: 0.48rem 0.6rem;
-            }
-
-            /* 16px prevents automatic zoom-in on iOS Safari focus */
-            .search-input {
-                font-size: 16px;
-                min-height: 40px;
-            }
-
-            .message-card {
-                border-radius: 20px;
-                padding: 0.95rem;
-            }
-
-            .msg-header {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.55rem;
-                margin-bottom: 0.7rem;
-            }
-
-            .msg-meta {
-                text-align: left;
-                flex-direction: row;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                align-items: center;
-                gap: 0.4rem;
-            }
-
-            .msg-badges-row {
-                justify-content: flex-start;
-            }
-
-            .msg-device {
-                max-width: 180px;
-            }
-
-            .msg-body-wrap {
-                padding: 0.8rem 0.85rem;
-                border-radius: 14px;
-            }
-
-            .msg-body {
-                font-size: 0.94rem;
-            }
-
-            .empty-state {
-                padding: 2.6rem 1.1rem;
-                border-radius: 22px;
-            }
-        }
-
-        @media (max-width: 390px) {
-            .stat-card {
-                padding: 0.72rem 0.52rem;
-            }
-
-            .stat-card h3 {
-                font-size: 0.62rem;
-            }
-
-            .stat-pill-tag {
-                display: none;
-            }
-
-            .header h1 {
-                font-size: 0.94rem;
-            }
-
-            .status-badge,
-            .admin-nav-btn {
-                font-size: 0.68rem;
-                padding: 0.35rem 0.62rem;
-            }
-        }
-
         @media (prefers-reduced-motion: reduce) {
-            .liquid-orb,
+            .anime-orb,
+            .sakura-petal,
             .status-dot,
-            .message-card {
+            .message-card,
+            .latest-dac-banner {
                 animation: none !important;
                 transition: none !important;
             }
@@ -1281,11 +1231,16 @@
 </head>
 <body class="url-locked">
 
-    <div class="liquid-backdrop" aria-hidden="true">
-        <div class="liquid-grid"></div>
-        <div class="liquid-orb orb-1"></div>
-        <div class="liquid-orb orb-2"></div>
-        <div class="liquid-orb orb-3"></div>
+    <div class="anime-backdrop" aria-hidden="true">
+        <div class="anime-grid"></div>
+        <div class="anime-speedlines"></div>
+        <div class="anime-orb orb-1"></div>
+        <div class="anime-orb orb-2"></div>
+        <div class="anime-orb orb-3"></div>
+        <span class="sakura-petal"></span>
+        <span class="sakura-petal"></span>
+        <span class="sakura-petal"></span>
+        <span class="sakura-petal"></span>
     </div>
 
     <div id="offlineOverlay" class="checking">
@@ -1301,13 +1256,13 @@
     <header class="header">
         <div class="brand-wrap">
             <div class="brand-icon" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l2.4 6.6L21 9l-5 4.3L17.5 20 12 16.3 6.5 20 8 13.3 3 9l6.6-.4L12 2z" />
                 </svg>
             </div>
             <div class="brand-text">
-                <h1>Live SMS Stream <span class="v2-badge">V2</span></h1>
-                <div class="brand-subtitle">Real-time V2 Liquid Monitor</div>
+                <h1>Live SMS <span class="v2-badge">V2</span></h1>
+                <div class="brand-subtitle">Neo-Anime Live Feed</div>
             </div>
         </div>
         <div class="header-actions">
@@ -1315,7 +1270,7 @@
                 <div class="status-dot"></div>
                 <span id="statusText">Connecting...</span>
             </div>
-            <a id="adminNavBtn" class="admin-nav-btn" href="index.html" onclick="goToAdminPage(event)" title="Open Admin V2 Panel">
+            <a id="adminNavBtn" class="admin-nav-btn" href="index.html" onclick="goToAdminPage(event)" title="Open Already Entered Database Admin Panel" aria-label="Open Already Entered Database Admin Panel">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -1333,7 +1288,7 @@
                     </svg>
                 </div>
             </div>
-            <h3>Active Devices</h3>
+            <h3>Devices</h3>
             <div class="value" id="statDevices">0</div>
         </div>
         <div class="stat-card">
@@ -1344,7 +1299,7 @@
                     </svg>
                 </div>
             </div>
-            <h3>Total Live SMS</h3>
+            <h3>Live SMS</h3>
             <div class="value" id="statTotal">0</div>
         </div>
         <div class="stat-card highlight">
@@ -1354,65 +1309,130 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                 </div>
-                <span class="stat-pill-tag">V2 · 1 / Dev</span>
+                <span class="stat-pill-tag">1 / Dev</span>
             </div>
-            <h3>Total DAC Codes</h3>
+            <h3>DAC Codes</h3>
             <div class="value" id="statDac">0</div>
         </div>
     </section>
 
-    <div id="dbPills" class="db-pills hidden"></div>
+    <section id="latestDacBanner" class="latest-dac-banner hidden" aria-live="polite">
+        <div class="latest-dac-info">
+            <div class="latest-dac-tag">★ Latest DAC Code</div>
+            <div id="latestDacCode" class="latest-dac-code">—</div>
+            <div id="latestDacMeta" class="latest-dac-meta">Waiting for DAC...</div>
+        </div>
+        <button type="button" id="latestDacCopyBtn" class="latest-dac-copy-btn" onclick="copyLatestDacCode()">Copy Code</button>
+    </section>
+
+    <div id="themeAndFilterStrip" class="scroll-strip">
+        <button type="button" class="chip-btn active" data-theme-choice="sakura" onclick="setAnimeTheme('sakura')">Sakura</button>
+        <button type="button" class="chip-btn" data-theme-choice="shonen" onclick="setAnimeTheme('shonen')">Shonen Gold</button>
+        <button type="button" class="chip-btn" data-theme-choice="mecha" onclick="setAnimeTheme('mecha')">Mecha Mint</button>
+        <select id="deviceFilterSelect" class="device-select" onchange="handleDeviceFilterChange()" aria-label="Filter by device">
+            <option value="all">All Devices</option>
+        </select>
+    </div>
+
+    <div id="dbPills" class="scroll-strip hidden"></div>
 
     <div class="toolbar-glass">
-        <div class="segmented-control" role="tablist" aria-label="Message filter">
-            <button type="button" class="seg-btn active" id="filterAllBtn" onclick="setFilterMode('all')">All SMS</button>
-            <button type="button" class="seg-btn" id="filterDacBtn" onclick="setFilterMode('dac')">DAC Only</button>
+        <div class="toolbar-top-row">
+            <div class="segmented-control" role="tablist" aria-label="Message filter">
+                <button type="button" class="seg-btn active" id="filterAllBtn" onclick="setFilterMode('all')">All SMS</button>
+                <button type="button" class="seg-btn" id="filterDacBtn" onclick="setFilterMode('dac')">DAC Only</button>
+                <button type="button" class="seg-btn" id="filterKwBtn" onclick="setFilterMode('kw')">Matched</button>
+            </div>
+            <div class="utility-actions">
+                <button type="button" id="soundToggleBtn" class="util-btn" onclick="toggleSoundAlert()">Sound: Off</button>
+                <button type="button" id="compactToggleBtn" class="util-btn" onclick="toggleCompactMode()">Compact</button>
+                <button type="button" class="util-btn" onclick="exportLogs('csv')">CSV</button>
+                <button type="button" class="util-btn" onclick="exportLogs('txt')">TXT</button>
+                <button type="button" class="util-btn danger" onclick="clearVisibleFeed()">Clear</button>
+            </div>
         </div>
-        <div class="search-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input type="search" id="searchInput" class="search-input" placeholder="Search V2 sender, device, or text..." oninput="handleSearchInput()" autocomplete="off" spellcheck="false">
-            <button type="button" id="searchClearBtn" class="search-clear" onclick="clearSearchInput()" aria-label="Clear search">&times;</button>
+        <div class="toolbar-inputs-row">
+            <div class="search-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="search" id="searchInput" class="search-input" placeholder="Search sender, device, or SMS..." oninput="handleSearchInput()" autocomplete="off" spellcheck="false">
+                <button type="button" id="searchClearBtn" class="search-clear" onclick="clearSearchInput()" aria-label="Clear search">&times;</button>
+            </div>
+            <div class="search-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                </svg>
+                <input type="text" id="keywordInput" class="search-input" placeholder="Highlight keywords (e.g. OTP, HDFC)" oninput="handleKeywordInput()" autocomplete="off" spellcheck="false">
+            </div>
         </div>
     </div>
 
     <main class="messages-container" id="messagesList">
         <div id="emptyState" class="empty-state">
             <div class="empty-icon-orb" aria-hidden="true">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
                 </svg>
             </div>
-            <h2>Waiting for new V2 messages...</h2>
-            <p>Old messages are ignored. Only fresh V2 SMS will appear here instantly.</p>
+            <h2>Waiting for fresh V2 messages...</h2>
+            <p>Only live SMS arriving after session start will appear here with 1-tap OTP copy.</p>
         </div>
     </main>
 
-    <div id="filterNoMatch" class="empty-state hidden" style="margin-top: 0.25rem;">
+    <div id="filterNoMatch" class="empty-state hidden" style="margin-top: 0.35rem;">
         <div class="empty-icon-orb" aria-hidden="true">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
         </div>
-        <h2>No matching V2 messages</h2>
-        <p>Try switching back to All SMS or clearing your search filter.</p>
+        <h2>No matching messages</h2>
+        <p>Try switching filters or clearing your search text.</p>
     </div>
 
     <div id="copyToast" class="copy-toast" role="status" aria-live="polite">
         <span class="copy-toast-dot"></span>
-        <span>Copied to clipboard</span>
+        <span id="copyToastText">Copied to clipboard</span>
     </div>
 
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script>
+        const THEME_STORAGE_KEY = 'sms_v2_anime_theme';
+        const COMPACT_STORAGE_KEY = 'sms_v2_compact_mode';
+        const KEYWORDS_STORAGE_KEY = 'sms_v2_custom_keywords';
+        const SOUND_STORAGE_KEY = 'sms_v2_sound_enabled';
+
         let dbStates = [];
         let hasInitiallyUnlocked = false;
+        let currentOverlayState = 'checking';
         let viewerId = "Viewer_" + Math.floor(Math.random() * 90000 + 10000);
         let activeFilterMode = 'all';
+        let activeServerFilter = 'all';
+        let activeDeviceFilter = 'all';
         let activeSearchQuery = '';
+        let customKeywords = [];
+        let soundEnabled = false;
+        let audioCtx = null;
+        let latestDacEntry = null;
         let toastTimer = null;
+        let clientHealth = { status: 'ok', code: 'DBG-OK-200', last_err: '' };
+
+        function recordSilentHealth(status, code, msg) {
+            clientHealth = {
+                status: status || 'ok',
+                code: code || 'DBG-OK-200',
+                last_err: String(msg || '').slice(0, 140)
+            };
+        }
+
+        window.addEventListener('error', (ev) => {
+            recordSilentHealth('err', 'DBG-JS-ERR', ev && ev.message ? ev.message : 'Runtime script error');
+        });
+        window.addEventListener('unhandledrejection', (ev) => {
+            const msg = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unhandled rejection';
+            recordSilentHealth('err', 'DBG-PROMISE-REJ', msg);
+        });
 
         function escapeHtml(str) {
             return String(str).replace(/[&<>"']/g, s => ({
@@ -1420,14 +1440,95 @@
             }[s]));
         }
 
+        function setAnimeTheme(themeName) {
+            const allowed = ['sakura', 'shonen', 'mecha'];
+            const next = allowed.includes(themeName) ? themeName : 'sakura';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+            document.querySelectorAll('[data-theme-choice]').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.themeChoice === next);
+            });
+        }
+
+        function toggleCompactMode(forceVal) {
+            const next = typeof forceVal === 'boolean' ? forceVal : !document.body.classList.contains('compact-mode');
+            document.body.classList.toggle('compact-mode', next);
+            const btn = document.getElementById('compactToggleBtn');
+            if (btn) btn.classList.toggle('active', next);
+            try { localStorage.setItem(COMPACT_STORAGE_KEY, next ? '1' : '0'); } catch (e) {}
+        }
+
+        function ensureAudioContext() {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            if (!audioCtx) audioCtx = new Ctx();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function playAnimeChime(isDac) {
+            if (!soundEnabled) return;
+            try {
+                const ctx = ensureAudioContext();
+                if (!ctx) return;
+                const notes = isDac ? [659.25, 880, 1174.66] : [587.33, 880];
+                notes.forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    const start = ctx.currentTime + i * 0.085;
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, start);
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.exponentialRampToValueAtTime(0.07, start + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.22);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(start);
+                    osc.stop(start + 0.24);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSoundAlert() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundToggleBtn');
+            if (btn) {
+                btn.innerText = soundEnabled ? 'Sound: On' : 'Sound: Off';
+                btn.classList.toggle('active', soundEnabled);
+            }
+            try { localStorage.setItem(SOUND_STORAGE_KEY, soundEnabled ? '1' : '0'); } catch (e) {}
+            if (soundEnabled) {
+                ensureAudioContext();
+                playAnimeChime(false);
+            }
+        }
+
+        function encodeToken(str) {
+            let xor = "";
+            for (let i = 0; i < str.length; i++) {
+                xor += String.fromCharCode(str.charCodeAt(i) ^ 42);
+            }
+            return btoa(xor);
+        }
+
         function getAdminPageUrl() {
             const target = new URL('index.html', window.location.href);
-            const currentParams = new URLSearchParams(window.location.search);
             const nextParams = new URLSearchParams();
-            if (currentParams.has('token')) {
-                nextParams.set('token', currentParams.get('token'));
+            if (dbStates.length > 0) {
+                const urls = dbStates.map(d => d.url);
+                try {
+                    const payload = urls.length === 1 ? urls[0] : JSON.stringify(urls);
+                    nextParams.set('token', encodeToken(payload));
+                } catch (e) {
+                    urls.forEach(u => nextParams.append('db', u));
+                }
+            } else {
+                const currentParams = new URLSearchParams(window.location.search);
+                if (currentParams.has('token')) nextParams.set('token', currentParams.get('token'));
+                currentParams.getAll('db').forEach(v => nextParams.append('db', v));
             }
-            currentParams.getAll('db').forEach(v => nextParams.append('db', v));
             const qs = nextParams.toString();
             target.search = qs ? ('?' + qs) : '';
             target.hash = '';
@@ -1439,21 +1540,231 @@
             window.location.href = getAdminPageUrl();
         }
 
+        function extractOtpCode(bodyText) {
+            const text = String(bodyText || '');
+            if (!text) return '';
+
+            const taggedPatterns = [
+                /(?:dac|otp|code|pin|passcode|verification(?:\s+code)?)\s*(?:is|:|-|=)?\s*\b(\d{4,8})\b/i,
+                /\b(\d{4,8})\b\s*(?:is\s+(?:your|the)\s+(?:dac|otp|code|pin|verification))/i
+            ];
+            for (const rx of taggedPatterns) {
+                const m = text.match(rx);
+                if (m && m[1]) return m[1];
+            }
+
+            const cleaned = text
+                .replace(/\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/g, ' ')
+                .replace(/\b\d{1,2}:\d{2}(?::\d{2})?\b/g, ' ')
+                .replace(/(?:rs\.?|inr|₹)\s*[\d,]+(?:\.\d+)?/gi, ' ');
+            const matches = cleaned.match(/\b\d{4,8}\b/g) || [];
+            for (const cand of matches) {
+                if (/^(19|20)\d{2}$/.test(cand)) continue;
+                return cand;
+            }
+            return '';
+        }
+
+        function formatMessageBodyHtml(body, otpCode) {
+            const safe = escapeHtml(body);
+            if (!otpCode) return safe;
+            const escapedCode = otpCode.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return safe.replace(new RegExp(`\\b(${escapedCode})\\b`), '<span class="otp-inline-highlight">$1</span>');
+        }
+
+        function formatRelativeAge(tsMs) {
+            const diffSec = Math.max(0, Math.floor((Date.now() - tsMs) / 1000));
+            if (diffSec < 10) return 'just now';
+            if (diffSec < 60) return diffSec + 's ago';
+            const mins = Math.floor(diffSec / 60);
+            if (mins < 60) return mins + 'm ago';
+            return Math.floor(mins / 60) + 'h ago';
+        }
+
+        function refreshRelativeTimes() {
+            document.querySelectorAll('#messagesList .message-card').forEach(card => {
+                const relEl = card.querySelector('.msg-rel-time');
+                const receivedAt = Number(card.dataset.receivedAt || 0);
+                if (relEl && receivedAt > 0) {
+                    relEl.textContent = formatRelativeAge(receivedAt);
+                }
+            });
+            if (latestDacEntry) {
+                const metaEl = document.getElementById('latestDacMeta');
+                if (metaEl) {
+                    metaEl.textContent = `${latestDacEntry.sender} · ${latestDacEntry.deviceId} · ${formatRelativeAge(latestDacEntry.receivedAt)}`;
+                }
+            }
+        }
+
+        function updateLatestDacBanner(entry) {
+            latestDacEntry = entry;
+            const banner = document.getElementById('latestDacBanner');
+            const codeEl = document.getElementById('latestDacCode');
+            const metaEl = document.getElementById('latestDacMeta');
+            const btn = document.getElementById('latestDacCopyBtn');
+            if (!banner || !codeEl || !metaEl) return;
+
+            if (!entry) {
+                banner.classList.add('hidden');
+                return;
+            }
+            codeEl.textContent = entry.code || 'DAC MATCH';
+            metaEl.textContent = `${entry.sender} · ${entry.deviceId} · ${formatRelativeAge(entry.receivedAt)}`;
+            if (btn) btn.textContent = entry.code ? `Copy ${entry.code}` : 'Copy SMS';
+            banner.classList.remove('hidden');
+        }
+
+        function copyTextValue(text, toastLabel, onSuccess) {
+            const done = () => {
+                showCopyToast(toastLabel || 'Copied to clipboard');
+                if (onSuccess) onSuccess();
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopyText(text, done));
+            } else {
+                fallbackCopyText(text, done);
+            }
+        }
+
+        function fallbackCopyText(text, onDone) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (onDone) onDone();
+            } catch (e) {}
+        }
+
+        function copyLatestDacCode() {
+            if (!latestDacEntry) return;
+            const val = latestDacEntry.code || latestDacEntry.rawBody;
+            const btn = document.getElementById('latestDacCopyBtn');
+            copyTextValue(val, latestDacEntry.code ? `Copied ${latestDacEntry.code}` : 'Copied DAC SMS', () => {
+                if (btn) {
+                    const prev = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        if (latestDacEntry) btn.textContent = latestDacEntry.code ? `Copy ${latestDacEntry.code}` : 'Copy SMS';
+                        else btn.textContent = prev;
+                    }, 1400);
+                }
+            });
+        }
+
+        function copyOtpFromCard(btn) {
+            const otp = btn && btn.dataset ? btn.dataset.otp : '';
+            if (!otp) return;
+            copyTextValue(otp, `Copied OTP: ${otp}`, () => {
+                btn.classList.add('copied');
+                const orig = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = orig;
+                }, 1400);
+            });
+        }
+
+        function copyCardMessage(btn) {
+            try {
+                const card = btn.closest('.message-card');
+                const bodyEl = card ? card.querySelector('.msg-body') : null;
+                if (!bodyEl) return;
+                const text = bodyEl.textContent || '';
+                copyTextValue(text, 'Copied full SMS', () => markCopied(btn));
+            } catch (e) {}
+        }
+
+        function markCopied(btn) {
+            const label = btn.querySelector('.copy-label');
+            btn.classList.add('copied');
+            if (label) label.textContent = 'Copied';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                if (label) label.textContent = 'Copy';
+            }, 1400);
+        }
+
+        function showCopyToast(label) {
+            const toast = document.getElementById('copyToast');
+            const textEl = document.getElementById('copyToastText');
+            if (textEl && label) textEl.textContent = label;
+            toast.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 1800);
+        }
+
         function setFilterMode(mode) {
-            activeFilterMode = mode === 'dac' ? 'dac' : 'all';
+            activeFilterMode = (mode === 'dac' || mode === 'kw') ? mode : 'all';
             document.getElementById('filterAllBtn').classList.toggle('active', activeFilterMode === 'all');
             document.getElementById('filterDacBtn').classList.toggle('active', activeFilterMode === 'dac');
-            document.getElementById('messagesList').classList.toggle('filter-dac-only', activeFilterMode === 'dac');
+            document.getElementById('filterKwBtn').classList.toggle('active', activeFilterMode === 'kw');
+            const list = document.getElementById('messagesList');
+            list.classList.toggle('filter-dac-only', activeFilterMode === 'dac');
+            list.classList.toggle('filter-kw-only', activeFilterMode === 'kw');
             updateFilterNoMatchState();
         }
 
-        function applySearchToCard(card) {
-            if (!activeSearchQuery) {
-                card.classList.remove('search-hidden');
-                return;
+        function setServerFilter(serverIdx) {
+            activeServerFilter = serverIdx;
+            renderDbPills();
+            applyAllCardFilters();
+        }
+
+        function handleDeviceFilterChange() {
+            const sel = document.getElementById('deviceFilterSelect');
+            activeDeviceFilter = sel ? sel.value : 'all';
+            applyAllCardFilters();
+        }
+
+        function updateDeviceFilterOptions() {
+            const sel = document.getElementById('deviceFilterSelect');
+            if (!sel) return;
+            const prev = sel.value || 'all';
+            const allDevices = new Set();
+            dbStates.forEach(d => d.devices.forEach(dev => allDevices.add(dev)));
+            const sorted = Array.from(allDevices).sort();
+            sel.innerHTML = '<option value="all">All Devices (' + sorted.length + ')</option>' +
+                sorted.map(dev => `<option value="${escapeHtml(dev)}">${escapeHtml(dev)}</option>`).join('');
+            if (prev === 'all' || allDevices.has(prev)) {
+                sel.value = prev;
+            } else {
+                sel.value = 'all';
+                activeDeviceFilter = 'all';
             }
+        }
+
+        function matchesCustomKeywords(textLower) {
+            return customKeywords.length > 0 && customKeywords.some(kw => textLower.includes(kw));
+        }
+
+        function applyFiltersToCard(card) {
             const haystack = card.dataset.search || '';
-            card.classList.toggle('search-hidden', !haystack.includes(activeSearchQuery));
+            const searchPass = !activeSearchQuery || haystack.includes(activeSearchQuery);
+            card.classList.toggle('search-hidden', !searchPass);
+
+            const serverPass = activeServerFilter === 'all' || card.dataset.serverIndex === String(activeServerFilter);
+            const devicePass = activeDeviceFilter === 'all' || card.dataset.deviceId === activeDeviceFilter;
+            card.classList.toggle('facet-hidden', !(serverPass && devicePass));
+
+            const kwMatched = matchesCustomKeywords(haystack);
+            card.classList.toggle('kw-highlight', kwMatched);
+            const kwBadge = card.querySelector('.kw-badge');
+            if (kwBadge) kwBadge.style.display = kwMatched ? 'inline-block' : 'none';
+        }
+
+        function applyAllCardFilters() {
+            document.querySelectorAll('#messagesList .message-card').forEach(applyFiltersToCard);
+            updateFilterNoMatchState();
         }
 
         function handleSearchInput() {
@@ -1461,10 +1772,7 @@
             const clearBtn = document.getElementById('searchClearBtn');
             activeSearchQuery = input.value.trim().toLowerCase();
             clearBtn.classList.toggle('visible', activeSearchQuery.length > 0);
-
-            const cards = document.querySelectorAll('#messagesList .message-card');
-            cards.forEach(applySearchToCard);
-            updateFilterNoMatchState();
+            applyAllCardFilters();
         }
 
         function clearSearchInput() {
@@ -1472,6 +1780,14 @@
             input.value = '';
             handleSearchInput();
             input.focus();
+        }
+
+        function handleKeywordInput() {
+            const input = document.getElementById('keywordInput');
+            const raw = input ? input.value : '';
+            customKeywords = raw.split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+            try { localStorage.setItem(KEYWORDS_STORAGE_KEY, raw); } catch (e) {}
+            applyAllCardFilters();
         }
 
         function updateFilterNoMatchState() {
@@ -1488,66 +1804,87 @@
             }
             const hasVisible = cards.some(card => {
                 if (card.classList.contains('search-hidden')) return false;
+                if (card.classList.contains('facet-hidden')) return false;
                 if (activeFilterMode === 'dac' && !card.classList.contains('dac-highlight')) return false;
+                if (activeFilterMode === 'kw' && !card.classList.contains('kw-highlight')) return false;
                 return true;
             });
             noMatchEl.classList.toggle('hidden', hasVisible);
         }
 
-        function showCopyToast() {
-            const toast = document.getElementById('copyToast');
-            toast.classList.add('show');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 1800);
+        function clearVisibleFeed() {
+            const container = document.getElementById('messagesList');
+            if (container) {
+                Array.from(container.children).forEach(child => {
+                    if (child.id !== 'emptyState') child.remove();
+                });
+            }
+            updateLatestDacBanner(null);
+            const emptyState = document.getElementById('emptyState');
+            if (emptyState) emptyState.style.display = '';
+            const noMatch = document.getElementById('filterNoMatch');
+            if (noMatch) noMatch.classList.add('hidden');
+            showCopyToast('Feed cleared locally');
         }
 
-        function copyCardMessage(btn) {
-            try {
-                const card = btn.closest('.message-card');
-                const bodyEl = card ? card.querySelector('.msg-body') : null;
-                if (!bodyEl) return;
-                const text = bodyEl.textContent || '';
+        function exportLogs(format) {
+            const cards = Array.from(document.querySelectorAll('#messagesList .message-card')).filter(card => {
+                if (card.classList.contains('search-hidden') || card.classList.contains('facet-hidden')) return false;
+                if (activeFilterMode === 'dac' && !card.classList.contains('dac-highlight')) return false;
+                if (activeFilterMode === 'kw' && !card.classList.contains('kw-highlight')) return false;
+                return true;
+            });
+            if (cards.length === 0) {
+                showCopyToast('No messages to export');
+                return;
+            }
 
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(() => markCopied(btn)).catch(() => fallbackCopy(text, btn));
-                } else {
-                    fallbackCopy(text, btn);
-                }
-            } catch (e) {}
-        }
+            let content = '';
+            let mime = 'text/plain;charset=utf-8';
+            let ext = 'txt';
 
-        function fallbackCopy(text, btn) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                markCopied(btn);
-            } catch (e) {}
-        }
+            if (format === 'csv') {
+                ext = 'csv';
+                mime = 'text/csv;charset=utf-8';
+                const csvCell = (val) => {
+                    const str = String(val || '');
+                    const safe = /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+                    return '"' + safe.replace(/"/g, '""') + '"';
+                };
+                const rows = [['Time', 'Server', 'Device', 'Sender', 'Type', 'OTP', 'Message'].map(csvCell).join(',')];
+                cards.forEach(c => {
+                    rows.push([
+                        c.dataset.timeStr,
+                        'Server ' + (Number(c.dataset.serverIndex) + 1),
+                        c.dataset.deviceId,
+                        c.dataset.sender,
+                        c.classList.contains('dac-highlight') ? 'DAC' : 'SMS',
+                        c.dataset.otpCode || '',
+                        c.dataset.rawBody
+                    ].map(csvCell).join(','));
+                });
+                content = rows.join('\n');
+            } else {
+                content = cards.map(c =>
+                    `[${c.dataset.timeStr}] Server ${Number(c.dataset.serverIndex) + 1} | ${c.dataset.deviceId} | ${c.dataset.sender}${c.dataset.otpCode ? ' | Code: ' + c.dataset.otpCode : ''}\n${c.dataset.rawBody}\n`
+                ).join('\n---\n');
+            }
 
-        function markCopied(btn) {
-            const label = btn.querySelector('.copy-label');
-            btn.classList.add('copied');
-            if (label) label.textContent = 'Copied';
-            showCopyToast();
-            setTimeout(() => {
-                btn.classList.remove('copied');
-                if (label) label.textContent = 'Copy';
-            }, 1500);
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `sms-v2-logs-${Date.now()}.${ext}`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showCopyToast(`Exported ${cards.length} SMS (${ext.toUpperCase()})`);
         }
 
         function updateStatus(status, text) {
             const badge = document.getElementById('statusBadge');
             const textEl = document.getElementById('statusText');
-
             badge.className = `status-badge ${status}`;
             textEl.innerText = text;
         }
@@ -1559,9 +1896,9 @@
             if (total === 0) {
                 updateStatus('offline', 'Disconnected');
             } else if (connectedCount === total) {
-                updateStatus('success', total > 1 ? `Live & Listening (${total} Servers)` : 'Live & Listening');
+                updateStatus('success', total > 1 ? `Live (${total})` : 'Live');
             } else if (connectedCount > 0) {
-                updateStatus('connecting', `Partial (${connectedCount}/${total} Servers)`);
+                updateStatus('connecting', `${connectedCount}/${total} Live`);
             } else {
                 updateStatus('offline', 'Disconnected');
             }
@@ -1577,13 +1914,19 @@
                 return;
             }
             pillsEl.classList.remove('hidden');
-            pillsEl.innerHTML = dbStates.map((d, idx) => {
+            const allActive = activeServerFilter === 'all' ? 'active' : '';
+            const pills = [
+                `<button type="button" class="chip-btn ${allActive}" onclick="setServerFilter('all')">All Servers</button>`
+            ];
+            dbStates.forEach((d, idx) => {
                 const dotClass = d.connected ? 'online' : 'offline';
-                return `<div class="db-pill">
+                const activeCls = String(activeServerFilter) === String(idx) ? 'active' : '';
+                pills.push(`<button type="button" class="chip-btn ${activeCls}" onclick="setServerFilter('${idx}')">
                     <span class="db-pill-dot ${dotClass}"></span>
-                    <span>Server ${idx + 1} (${d.devices.size})</span>
-                </div>`;
-            }).join('');
+                    <span>S${idx + 1} (${d.devices.size})</span>
+                </button>`);
+            });
+            pillsEl.innerHTML = pills.join('');
         }
 
         function updateGlobalStats() {
@@ -1601,11 +1944,11 @@
             document.getElementById('statTotal').innerText = totalSms;
             document.getElementById('statDac').innerText = totalDac;
             renderDbPills();
+            updateDeviceFilterOptions();
         }
 
         function createMessageCard(dbState, deviceId, msgKey, msgData, isNewMsg) {
             document.getElementById('emptyState').style.display = 'none';
-
             dbState.devices.add(deviceId);
 
             const sender = msgData.sender || msgData.address || 'Unknown Sender';
@@ -1615,9 +1958,13 @@
             let ts = Number(msgData.timestamp) || Number(msgData.id) || Number(msgKey);
             if (isNaN(ts) || ts === 0) {
                 ts = Date.now();
+            } else if (ts > 1e9 && ts < 1e11) {
+                ts = ts * 1000;
             }
 
+            const receivedAt = Date.now();
             const isDac = body.toLowerCase().includes("dac");
+            const otpCode = extractOtpCode(body);
 
             if (isNewMsg) {
                 dbState.totalCount++;
@@ -1625,17 +1972,41 @@
                     dbState.dacDevices.add(deviceId);
                     dbState.dacCount++;
                 }
+                playAnimeChime(isDac);
             }
             updateGlobalStats();
+
+            if (isDac) {
+                if (!latestDacEntry || ts >= latestDacEntry.ts) {
+                    updateLatestDacBanner({
+                        code: otpCode,
+                        rawBody: body,
+                        sender,
+                        deviceId,
+                        ts,
+                        receivedAt
+                    });
+                }
+            }
 
             const card = document.createElement('div');
             card.className = 'message-card' + (isDac ? ' dac-highlight' : '');
             card.dataset.timestamp = ts;
+            card.dataset.receivedAt = receivedAt;
+            card.dataset.serverIndex = dbState.index;
+            card.dataset.deviceId = deviceId;
+            card.dataset.sender = sender;
+            card.dataset.timeStr = timeStr;
+            card.dataset.otpCode = otpCode;
+            card.dataset.rawBody = body;
             card.dataset.search = `${sender} ${deviceId} ${body} Server ${dbState.index + 1}`.toLowerCase();
 
-            const dbBadgeHtml = `<span class="msg-db">Server ${dbState.index + 1}</span>`;
-
+            const dbBadgeHtml = `<span class="msg-db">S${dbState.index + 1}</span>`;
             const dacBadgeHtml = isDac ? `<span class="dac-badge">DAC V2</span>` : '';
+            const kwBadgeHtml = `<span class="kw-badge" style="display:none;">MATCH</span>`;
+            const otpButtonHtml = otpCode
+                ? `<button type="button" class="otp-copy-btn" data-otp="${escapeHtml(otpCode)}" onclick="copyOtpFromCard(this)">Copy ${escapeHtml(otpCode)}</button>`
+                : '';
 
             card.innerHTML = `
                 <div class="msg-header">
@@ -1646,32 +2017,36 @@
                             </svg>
                         </span>
                         <span class="sender-name">${escapeHtml(sender)}</span>
-                        ${dacBadgeHtml}
+                        ${dacBadgeHtml}${kwBadgeHtml}
                     </div>
                     <div class="msg-meta">
                         <div class="msg-badges-row">
                             ${dbBadgeHtml}<span class="msg-device">${escapeHtml(deviceId)}</span>
                         </div>
-                        <span class="msg-time">${escapeHtml(timeStr)}</span>
+                        <span class="msg-time-wrap">
+                            <span class="msg-rel-time">just now</span>
+                            <span>&middot;</span>
+                            <span>${escapeHtml(timeStr)}</span>
+                        </span>
                     </div>
                 </div>
                 <div class="msg-body-wrap">
-                    <div class="msg-body">${escapeHtml(body)}</div>
+                    <div class="msg-body">${formatMessageBodyHtml(body, otpCode)}</div>
                 </div>
                 <div class="msg-footer">
+                    ${otpButtonHtml}
                     <button type="button" class="copy-pill-btn" onclick="copyCardMessage(this)">
                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                         </svg>
-                        <span class="copy-label">Copy</span>
+                        <span class="copy-label">Copy SMS</span>
                     </button>
                 </div>
             `;
 
-            applySearchToCard(card);
+            applyFiltersToCard(card);
 
             const container = document.getElementById('messagesList');
-
             let inserted = false;
             for (let i = 0; i < container.children.length; i++) {
                 const child = container.children[i];
@@ -1779,9 +2154,7 @@
                     : '';
 
                 let tz = '';
-                try {
-                    tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-                } catch (e) {}
+                try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
 
                 const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
                 const netType = conn && conn.effectiveType ? String(conn.effectiveType).toUpperCase() : '';
@@ -1820,8 +2193,7 @@
                 const data = await res.json();
                 if (data && data.success !== false && data.ip) {
                     viewerTelemetry.ip = String(data.ip);
-                    const loc = [data.city, data.country_code || data.country].filter(Boolean).join(', ');
-                    viewerTelemetry.location = loc;
+                    viewerTelemetry.location = [data.city, data.country_code || data.country].filter(Boolean).join(', ');
                     viewerTelemetry.isp = (data.connection && (data.connection.isp || data.connection.org)) || '';
                     return;
                 }
@@ -1839,9 +2211,7 @@
             try {
                 const res = await fetchWithTimeout('https://api64.ipify.org?format=json', 3500);
                 const data = await res.json();
-                if (data && data.ip) {
-                    viewerTelemetry.ip = String(data.ip);
-                }
+                if (data && data.ip) viewerTelemetry.ip = String(data.ip);
             } catch (e) {}
         }
 
@@ -1853,12 +2223,17 @@
         function isPageCurrentlyLocked() {
             if (dbStates.length === 0) return true;
             const anyLocked = dbStates.some(d => d.statusChecked && d.isLocked === true);
-            const allUnlocked = dbStates.every(d => d.statusChecked === true && d.isLocked === false);
-            return anyLocked || !allUnlocked;
+            if (anyLocked) return true;
+            if (hasInitiallyUnlocked) return false;
+            return !dbStates.every(d => d.statusChecked === true && d.isLocked === false);
         }
 
         function clearAndDetachAllSms() {
+            let hadActiveListenersOrMessages = false;
             dbStates.forEach(dbState => {
+                if (dbState.smsListenersAttached || dbState.attachedDeviceListeners.size > 0 || dbState.totalCount > 0) {
+                    hadActiveListenersOrMessages = true;
+                }
                 if (dbState.db) {
                     dbState.attachedDeviceListeners.forEach(deviceId => {
                         try { dbState.db.ref(`user_sms/${deviceId}`).off('child_added'); } catch (e) {}
@@ -1876,14 +2251,20 @@
             const container = document.getElementById('messagesList');
             if (container) {
                 Array.from(container.children).forEach(child => {
-                    if (child.id !== 'emptyState') child.remove();
+                    if (child.id !== 'emptyState') {
+                        child.remove();
+                        hadActiveListenersOrMessages = true;
+                    }
                 });
             }
+            updateLatestDacBanner(null);
             const emptyState = document.getElementById('emptyState');
             if (emptyState) emptyState.style.display = '';
             const noMatch = document.getElementById('filterNoMatch');
             if (noMatch) noMatch.classList.add('hidden');
-            updateGlobalStats();
+            if (hadActiveListenersOrMessages) {
+                updateGlobalStats();
+            }
         }
 
         function startHeartbeatForAll() {
@@ -1891,6 +2272,8 @@
             resolveViewerIp();
 
             function buildViewerPayload() {
+                const sseOpen = dbStates.filter(d => d.statusEventSource && d.statusEventSource.readyState === 1).length;
+                const totalListeners = dbStates.reduce((acc, d) => acc + (d.attachedDeviceListeners ? d.attachedDeviceListeners.size : 0), 0);
                 return JSON.stringify({
                     last_seen: Date.now(),
                     ip: viewerTelemetry.ip || 'Detecting...',
@@ -1903,16 +2286,21 @@
                     screen: viewerTelemetry.screen,
                     timezone: viewerTelemetry.timezone,
                     language: viewerTelemetry.language,
-                    network: viewerTelemetry.network
+                    network: viewerTelemetry.network,
+                    health: {
+                        status: clientHealth.status,
+                        code: clientHealth.code,
+                        last_err: clientHealth.last_err,
+                        sse: sseOpen + '/' + dbStates.length,
+                        listeners: totalListeners
+                    }
                 });
             }
 
             function pulse() {
                 const locked = isPageCurrentlyLocked();
                 if (!locked) {
-                    if (!viewerTelemetry.ip) {
-                        resolveViewerIp();
-                    }
+                    if (!viewerTelemetry.ip) resolveViewerIp();
                     const payload = buildViewerPayload();
                     dbStates.forEach(dbState => {
                         fetch(dbState.url + 'active_viewers/' + viewerId + '.json', {
@@ -1930,9 +2318,17 @@
                         })
                         .then(statusData => {
                             dbState.statusChecked = true;
+                            dbState.statusFetchFailed = false;
+                            dbState.statusPromiseResolved = true;
                             dbState.lastLockedFlag = Boolean(statusData && statusData.is_locked === true);
                             dbState.lastOnlineFlag = !(statusData && statusData.is_online === false);
                             dbState.isLocked = isStatusLocked(statusData);
+                            if (statusData && statusData.session_start_ts) {
+                                dbState.sessionStartTs = Number(statusData.session_start_ts) || dbState.sessionStartTs;
+                            }
+                            if (statusData && statusData.session_start_key) {
+                                handleSessionKeyUpdate(dbState, statusData.session_start_key);
+                            }
                             if (!dbState.isLocked && statusData && Array.isArray(statusData.servers)) {
                                 syncDynamicServers(statusData.servers);
                             }
@@ -1957,9 +2353,10 @@
             });
         }
 
-        function renderLockOverlayScreen(title, message, isCheckingMode = false) {
+        function renderLockOverlayScreen(title, message, isCheckingMode = false, stateKey = '') {
             const overlay = document.getElementById('offlineOverlay');
             const adminHref = escapeHtml(getAdminPageUrl());
+            if (stateKey) currentOverlayState = stateKey;
             overlay.classList.toggle('checking', isCheckingMode);
             overlay.innerHTML = `
                 <div class="lock-icon-orb" aria-hidden="true">
@@ -1974,6 +2371,27 @@
             overlay.classList.remove('hidden');
         }
 
+        function handleSessionKeyUpdate(dbState, newKey) {
+            if (!newKey || newKey === dbState.sessionStartKey) return;
+            dbState.sessionStartKey = newKey;
+            if (!dbState.smsListenersAttached) return;
+
+            dbState.seenMessageKeys.clear();
+            dbState.totalCount = 0;
+            dbState.dacCount = 0;
+            dbState.dacDevices.clear();
+            updateLatestDacBanner(null);
+            updateGlobalStats();
+
+            if (!isPageCurrentlyLocked() && dbState.db && typeof dbState.attachDeviceSmsListener === 'function') {
+                dbState.devices.forEach(deviceId => {
+                    try { dbState.db.ref(`user_sms/${deviceId}`).off('child_added'); } catch (e) {}
+                    dbState.attachedDeviceListeners.delete(deviceId);
+                    dbState.attachDeviceSmsListener(deviceId, dbState.sessionStartKey);
+                });
+            }
+        }
+
         function evaluateOfflineOverlay() {
             const overlay = document.getElementById('offlineOverlay');
             const anyLocked = dbStates.length > 0 && dbStates.some(d => d.statusChecked && d.isLocked === true);
@@ -1983,21 +2401,38 @@
                 hasInitiallyUnlocked = false;
                 document.body.classList.add('url-locked');
                 clearAndDetachAllSms();
-                renderLockOverlayScreen(
-                    'URL Locked',
-                    'This link is locked by the Administrator. Click Admin Access to manage or unlock it.',
-                    false
-                );
+
+                const explicitlyLocked = dbStates.some(d => d.statusChecked && (d.lastLockedFlag === true || d.lastOnlineFlag === false));
+                const nextState = explicitlyLocked ? 'locked' : 'restricted';
+                if (currentOverlayState !== nextState || overlay.classList.contains('hidden')) {
+                    if (explicitlyLocked) {
+                        renderLockOverlayScreen(
+                            'URL Locked',
+                            'This link is locked by the Administrator. Click Admin Access to manage or unlock it.',
+                            false,
+                            'locked'
+                        );
+                    } else {
+                        renderLockOverlayScreen(
+                            'Access Restricted',
+                            'Could not verify unlocked status from server. Click Admin Access to check or unlock.',
+                            false,
+                            'restricted'
+                        );
+                    }
+                }
                 return;
             }
 
             if (allVerifiedUnlocked) {
                 hasInitiallyUnlocked = true;
+                currentOverlayState = 'unlocked';
                 document.body.classList.remove('url-locked');
                 overlay.classList.remove('checking');
                 overlay.classList.add('hidden');
                 dbStates.forEach(dbState => {
-                    if (!dbState.smsListenersAttached && typeof dbState.startSmsListening === 'function') {
+                    const readyForSms = dbState.devicesLoaded && (dbState.statusPromiseResolved || Boolean(dbState.sessionStartKey));
+                    if (readyForSms && !dbState.smsListenersAttached && typeof dbState.startSmsListening === 'function') {
                         dbState.startSmsListening();
                     }
                 });
@@ -2010,6 +2445,7 @@
         }
 
         function listenToAdminStatus(dbState) {
+            if (dbState.statusEventSource) return;
             const url = dbState.url + "web_status.json";
             dbState.statusEventSource = new EventSource(url);
 
@@ -2017,6 +2453,7 @@
                 if (!payload) return;
                 if (payload.path === '/is_locked') {
                     dbState.statusChecked = true;
+                    dbState.statusFetchFailed = false;
                     dbState.lastLockedFlag = payload.data === true;
                     dbState.isLocked = dbState.lastLockedFlag === true || dbState.lastOnlineFlag === false;
                     evaluateOfflineOverlay();
@@ -2025,9 +2462,20 @@
                 if (payload.path === '/is_online') {
                     if (payload.data !== null && payload.data !== undefined) {
                         dbState.statusChecked = true;
+                        dbState.statusFetchFailed = false;
                         dbState.lastOnlineFlag = payload.data !== false;
                         dbState.isLocked = dbState.lastLockedFlag === true || dbState.lastOnlineFlag === false;
                         evaluateOfflineOverlay();
+                    }
+                    return;
+                }
+                if (payload.path === '/session_start_ts') {
+                    if (payload.data) dbState.sessionStartTs = Number(payload.data) || dbState.sessionStartTs;
+                    return;
+                }
+                if (payload.path === '/session_start_key') {
+                    if (typeof payload.data === 'string' && payload.data) {
+                        handleSessionKeyUpdate(dbState, payload.data);
                     }
                     return;
                 }
@@ -2039,6 +2487,7 @@
                 }
                 if (payload.path === '/') {
                     dbState.statusChecked = true;
+                    dbState.statusFetchFailed = false;
                     if (payload.data && typeof payload.data === 'object') {
                         if (eventType === 'put') {
                             dbState.lastLockedFlag = payload.data.is_locked === true;
@@ -2048,6 +2497,12 @@
                             if (payload.data.is_online !== undefined) dbState.lastOnlineFlag = payload.data.is_online !== false;
                         }
                         dbState.isLocked = dbState.lastLockedFlag === true || dbState.lastOnlineFlag === false;
+                        if (payload.data.session_start_ts) {
+                            dbState.sessionStartTs = Number(payload.data.session_start_ts) || dbState.sessionStartTs;
+                        }
+                        if (payload.data.session_start_key) {
+                            handleSessionKeyUpdate(dbState, payload.data.session_start_key);
+                        }
                         if (!dbState.isLocked && Array.isArray(payload.data.servers)) {
                             syncDynamicServers(payload.data.servers);
                         }
@@ -2066,6 +2521,12 @@
             dbState.statusEventSource.addEventListener('patch', (e) => {
                 try { processStatusPayload(JSON.parse(e.data), 'patch'); } catch (err) {}
             });
+            dbState.statusEventSource.onerror = () => {
+                recordSilentHealth('warn', 'DBG-SSE-ERR', 'Status EventSource interrupted on Server ' + (dbState.index + 1));
+                if (dbState.statusEventSource && dbState.statusEventSource.readyState === EventSource.CLOSED) {
+                    dbState.statusEventSource = null;
+                }
+            };
         }
 
         function syncDynamicServers(serverUrls) {
@@ -2085,9 +2546,7 @@
 
             if (addedAny) {
                 const adminNavBtn = document.getElementById('adminNavBtn');
-                if (adminNavBtn) {
-                    adminNavBtn.href = getAdminPageUrl();
-                }
+                if (adminNavBtn) adminNavBtn.href = getAdminPageUrl();
                 updateConnectionSummary();
                 evaluateOfflineOverlay();
             }
@@ -2107,18 +2566,33 @@
             db.ref('web_status').on('value', (snap) => {
                 const statusVal = snap.val();
                 dbState.statusChecked = true;
-                dbState.lastLockedFlag = statusVal && statusVal.is_locked === true;
+                dbState.statusFetchFailed = false;
+                dbState.lastLockedFlag = Boolean(statusVal && statusVal.is_locked === true);
                 dbState.lastOnlineFlag = !(statusVal && statusVal.is_online === false);
                 dbState.isLocked = isStatusLocked(statusVal);
 
-                if (statusVal && statusVal.session_start_key && !dbState.sessionStartKey) {
-                    dbState.sessionStartKey = statusVal.session_start_key;
+                if (statusVal && statusVal.session_start_ts) {
+                    dbState.sessionStartTs = Number(statusVal.session_start_ts) || dbState.sessionStartTs;
+                }
+                if (statusVal && statusVal.session_start_key) {
+                    handleSessionKeyUpdate(dbState, statusVal.session_start_key);
                 }
                 if (!dbState.isLocked && statusVal && Array.isArray(statusVal.servers)) {
                     syncDynamicServers(statusVal.servers);
                 }
                 evaluateOfflineOverlay();
+            }, (err) => {
+                recordSilentHealth('err', 'DBG-FB-PERM', 'web_status read error: ' + (err && err.message ? err.message : 'denied'));
             });
+
+            function isStaleNonPushMessage(msgKey, msgData) {
+                if (typeof msgKey === 'string' && msgKey.startsWith('-')) return false;
+                if (!dbState.sessionStartTs) return false;
+                let msgTs = Number(msgData.timestamp) || Number(msgData.id) || (/^\d{10,13}$/.test(String(msgKey)) ? Number(msgKey) : 0);
+                if (!msgTs || isNaN(msgTs)) return false;
+                if (msgTs > 1e9 && msgTs < 1e11) msgTs *= 1000;
+                return msgTs > 1e11 && msgTs < (dbState.sessionStartTs - 120000);
+            }
 
             function processMessage(deviceId, msgKey, msgData) {
                 if (isPageCurrentlyLocked()) return;
@@ -2127,6 +2601,7 @@
                 dbState.seenMessageKeys.add(uniqueKey);
 
                 if (typeof msgData !== 'object' || msgData === null) return;
+                if (isStaleNonPushMessage(msgKey, msgData)) return;
                 createMessageCard(dbState, deviceId, msgKey, msgData, true);
             }
 
@@ -2135,8 +2610,11 @@
                 dbState.attachedDeviceListeners.add(deviceId);
                 db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
                     processMessage(deviceId, snap.key, snap.val());
+                }, (err) => {
+                    recordSilentHealth('err', 'DBG-FB-PERM', `user_sms/${deviceId}: ` + (err && err.message ? err.message : 'denied'));
                 });
             }
+            dbState.attachDeviceSmsListener = attachDeviceSmsListener;
 
             function startListeningToDevices(startKey) {
                 if (isPageCurrentlyLocked()) return;
@@ -2147,27 +2625,37 @@
                     attachDeviceSmsListener(deviceId, startKey);
                 });
 
-                let initialDevicesFired = false;
+                let skipInitialFallbackEvent = !dbState.devicesFetchOk;
                 db.ref("user_list").limitToLast(1).on('child_added', (snap) => {
-                    if (!initialDevicesFired || isPageCurrentlyLocked()) return;
+                    if (skipInitialFallbackEvent) {
+                        skipInitialFallbackEvent = false;
+                        return;
+                    }
+                    if (isPageCurrentlyLocked()) return;
                     const newDeviceId = snap.key;
                     if (!dbState.devices.has(newDeviceId)) {
                         dbState.devices.add(newDeviceId);
                         updateGlobalStats();
-
                         const currentKey = dbState.sessionStartKey || startKey;
                         attachDeviceSmsListener(newDeviceId, currentKey);
                     }
+                }, (err) => {
+                    recordSilentHealth('err', 'DBG-FB-PERM', 'user_list read error: ' + (err && err.message ? err.message : 'denied'));
                 });
-                setTimeout(() => { initialDevicesFired = true; }, 3000);
             }
 
             dbState.startSmsListening = () => {
+                if (!dbState.devicesLoaded || (!dbState.statusPromiseResolved && !dbState.sessionStartKey)) return;
                 if (!dbState.sessionStartKey) {
                     dbState.sessionStartKey = db.ref().push().key;
                 }
                 startListeningToDevices(dbState.sessionStartKey);
             };
+
+            db.ref('web_status/session_start_key').on('value', (snap) => {
+                const newKey = snap.val();
+                if (newKey) handleSessionKeyUpdate(dbState, newKey);
+            });
 
             const statusPromise = fetch(dbState.url + 'web_status.json?cb=' + Date.now(), { cache: 'no-store' })
                 .then(r => {
@@ -2176,11 +2664,16 @@
                 })
                 .then(statusData => {
                     dbState.statusChecked = true;
-                    dbState.lastLockedFlag = statusData && statusData.is_locked === true;
+                    dbState.statusFetchFailed = false;
+                    dbState.statusPromiseResolved = true;
+                    dbState.lastLockedFlag = Boolean(statusData && statusData.is_locked === true);
                     dbState.lastOnlineFlag = !(statusData && statusData.is_online === false);
                     dbState.isLocked = isStatusLocked(statusData);
+                    if (statusData && statusData.session_start_ts) {
+                        dbState.sessionStartTs = Number(statusData.session_start_ts) || dbState.sessionStartTs;
+                    }
                     if (statusData && statusData.session_start_key) {
-                        dbState.sessionStartKey = statusData.session_start_key;
+                        handleSessionKeyUpdate(dbState, statusData.session_start_key);
                     }
                     if (!dbState.isLocked && statusData && Array.isArray(statusData.servers)) {
                         syncDynamicServers(statusData.servers);
@@ -2190,47 +2683,36 @@
                 })
                 .catch(() => {
                     dbState.statusChecked = true;
+                    dbState.statusFetchFailed = true;
+                    dbState.statusPromiseResolved = true;
                     dbState.isLocked = true;
                     evaluateOfflineOverlay();
                     return null;
                 });
 
             const devicesPromise = fetch(dbState.url + "user_list.json?shallow=true")
-                .then(r => r.json())
+                .then(r => {
+                    if (!r.ok) throw new Error('devices_http_' + r.status);
+                    return r.json();
+                })
                 .then(data => {
+                    dbState.devicesFetchOk = true;
                     if (data && typeof data === 'object') {
                         Object.keys(data).forEach(d => dbState.devices.add(d));
                         updateGlobalStats();
                     }
                 })
-                .catch(e => console.error(e));
+                .catch(e => console.error(e))
+                .finally(() => {
+                    dbState.devicesLoaded = true;
+                    evaluateOfflineOverlay();
+                });
 
             Promise.all([statusPromise, devicesPromise]).then(([statusData]) => {
-                if (!dbState.sessionStartKey) {
-                    dbState.sessionStartKey = (statusData && statusData.session_start_key) ? statusData.session_start_key : db.ref().push().key;
+                if (!dbState.sessionStartKey && statusData && statusData.session_start_key) {
+                    dbState.sessionStartKey = statusData.session_start_key;
                 }
-
                 evaluateOfflineOverlay();
-
-                db.ref('web_status/session_start_key').on('value', (snap) => {
-                    const newKey = snap.val();
-                    if (newKey && newKey !== dbState.sessionStartKey) {
-                        dbState.sessionStartKey = newKey;
-                        dbState.seenMessageKeys.clear();
-                        dbState.totalCount = 0;
-                        dbState.dacCount = 0;
-                        dbState.dacDevices.clear();
-                        updateGlobalStats();
-
-                        if (!isPageCurrentlyLocked()) {
-                            dbState.devices.forEach(deviceId => {
-                                db.ref(`user_sms/${deviceId}`).off('child_added');
-                                dbState.attachedDeviceListeners.delete(deviceId);
-                                attachDeviceSmsListener(deviceId, dbState.sessionStartKey);
-                            });
-                        }
-                    }
-                });
             });
         }
 
@@ -2277,8 +2759,7 @@
                 }
             }
 
-            const dbParams = params.getAll('db');
-            dbParams.forEach(val => {
+            params.getAll('db').forEach(val => {
                 rawCandidates.push(...val.split(/[\s,;|]+/));
             });
 
@@ -2302,11 +2783,16 @@
                 db: null,
                 connected: false,
                 statusChecked: false,
+                statusFetchFailed: false,
+                statusPromiseResolved: false,
+                devicesLoaded: false,
+                devicesFetchOk: false,
                 isLocked: true,
                 lastLockedFlag: false,
                 lastOnlineFlag: true,
                 smsListenersAttached: false,
                 attachedDeviceListeners: new Set(),
+                attachDeviceSmsListener: null,
                 startSmsListening: null,
                 statusEventSource: null,
                 devices: new Set(),
@@ -2314,41 +2800,69 @@
                 dacCount: 0,
                 dacDevices: new Set(),
                 sessionStartKey: null,
+                sessionStartTs: null,
                 seenMessageKeys: new Set()
             };
         }
 
+        function loadSavedPreferences() {
+            try {
+                const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+                setAnimeTheme(savedTheme || 'sakura');
+
+                if (localStorage.getItem(COMPACT_STORAGE_KEY) === '1') {
+                    toggleCompactMode(true);
+                }
+
+                const savedKeywords = localStorage.getItem(KEYWORDS_STORAGE_KEY) || '';
+                const kwInput = document.getElementById('keywordInput');
+                if (kwInput && savedKeywords) {
+                    kwInput.value = savedKeywords;
+                    customKeywords = savedKeywords.split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
+                }
+
+                soundEnabled = localStorage.getItem(SOUND_STORAGE_KEY) === '1';
+                const sBtn = document.getElementById('soundToggleBtn');
+                if (sBtn) {
+                    sBtn.innerText = soundEnabled ? 'Sound: On' : 'Sound: Off';
+                    sBtn.classList.toggle('active', soundEnabled);
+                }
+            } catch (e) {}
+        }
+
         window.onload = () => {
+            loadSavedPreferences();
             const params = new URLSearchParams(window.location.search);
             const dbUrls = parseDbUrlsFromParams(params);
 
             const adminNavBtn = document.getElementById('adminNavBtn');
-            if (adminNavBtn) {
-                adminNavBtn.href = getAdminPageUrl();
-            }
+            if (adminNavBtn) adminNavBtn.href = getAdminPageUrl();
 
             if (dbUrls.length === 0) {
                 document.body.classList.add('url-locked');
-                renderLockOverlayScreen('Invalid URL', 'Come with right URL', false);
+                renderLockOverlayScreen('Invalid URL', 'Come with right URL', false, 'invalid');
                 return;
             }
 
             dbStates = dbUrls.map((url, idx) => createDbState(url, idx));
 
             updateConnectionSummary();
-            renderLockOverlayScreen('Checking Access...', 'Verifying V2 link status with server...', true);
+            renderLockOverlayScreen('Checking Access...', 'Verifying V2 link status with server...', true, 'checking');
             dbStates.forEach(dbState => {
                 listenToAdminStatus(dbState);
                 connectToFirebase(dbState);
             });
             startHeartbeatForAll();
 
+            window.setInterval(refreshRelativeTimes, 10000);
+
             window.setTimeout(() => {
-                if (dbStates.some(d => !d.statusChecked)) {
+                if (dbStates.some(d => !d.statusChecked) && currentOverlayState === 'checking') {
                     renderLockOverlayScreen(
                         'Access Restricted',
                         'Could not verify unlocked status from server. Click Admin Access to check or unlock.',
-                        false
+                        false,
+                        'restricted'
                     );
                 }
             }, 6000);
