@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#080714">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Enter Database Admin Panel — V2</title>
+    <title>Database Setup Portal — V2</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -1238,7 +1238,7 @@
                         <path d="M12 2l2.4 6.6L21 9l-5 4.3L17.5 20 12 16.3 6.5 20 8 13.3 3 9l6.6-.4L12 2z" />
                     </svg>
                 </div>
-                <h1 id="loginHeading">Enter Database Admin Panel <span class="v2-badge">V2</span></h1>
+                <h1 id="loginHeading">Database Setup Portal <span class="v2-badge">V2</span></h1>
             </div>
             <span id="loginModePill" class="v2-edition-pill"><span class="v2-edition-dot"></span>Anime HUD</span>
         </div>
@@ -1263,11 +1263,11 @@
                         <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
                     </svg>
                 </div>
-                <h1 id="adminHeading">Enter Database Admin Panel <span class="v2-badge">V2</span></h1>
+                <h1 id="adminHeading">Database Setup Portal <span class="v2-badge">V2</span></h1>
             </div>
             <div class="admin-header-right">
                 <button type="button" id="debugModeToggleBtn" class="debug-toggle-btn" onclick="toggleAdminDebugMode()">Debug: Off</button>
-                <span id="adminModePill" class="v2-edition-pill"><span class="v2-edition-dot"></span>Enter Database</span>
+                <span id="adminModePill" class="v2-edition-pill"><span class="v2-edition-dot"></span>Setup Portal</span>
             </div>
         </div>
         <p id="adminSubtitle" class="subtitle">Enter Firebase database URLs or load a saved preset to start your live session.</p>
@@ -1473,7 +1473,8 @@
                 'DBG-JS-ERR': 'Uncaught JS error in Admin UI; check message & line details.',
                 'DBG-PROMISE-REJ': 'Unhandled async rejection; check network or Firebase response.',
                 'DBG-CLIENT-WARN': 'A connected client reported a stream/SSE or Firebase issue.',
-                'DBG-STALE-SKIP': 'Old non-push SMS older than session_start_ts was skipped cleanly.'
+                'DBG-STALE-SKIP': 'Old non-push SMS older than session_start_ts was skipped cleanly.',
+                'DBG-SPAM-SKIP': 'Pinned, future-dated, or broadcast spam SMS was filtered out.'
             };
             return hints[code] || '';
         }
@@ -1978,31 +1979,31 @@
             const loginModePill = document.getElementById('loginModePill');
 
             if (mode === 'live') {
-                document.title = 'Already Entered Database Admin Panel — V2';
-                if (adminHeading) adminHeading.innerHTML = 'Already Entered Database Admin Panel <span class="v2-badge">V2</span>';
-                if (adminSubtitle) adminSubtitle.innerText = 'Managing already entered database(s) — live stats, viewer logs, URL lock, and debug diagnostics.';
-                if (adminModePill) adminModePill.innerHTML = '<span class="v2-edition-dot"></span>Live DB Active';
+                document.title = 'Live Monitoring Dashboard — V2';
+                if (adminHeading) adminHeading.innerHTML = 'Live Monitoring Dashboard <span class="v2-badge">V2</span>';
+                if (adminSubtitle) adminSubtitle.innerText = 'Connected database live stats, viewer logs, URL lock, and admin debug diagnostics.';
+                if (adminModePill) adminModePill.innerHTML = '<span class="v2-edition-dot"></span>Live Monitor';
                 return;
             }
 
             if (mode === 'enter') {
-                document.title = 'Enter Database Admin Panel — V2';
-                if (adminHeading) adminHeading.innerHTML = 'Enter Database Admin Panel <span class="v2-badge">V2</span>';
-                if (adminSubtitle) adminSubtitle.innerText = 'Enter Firebase database URLs or load a saved preset to start your live session.';
-                if (adminModePill) adminModePill.innerHTML = '<span class="v2-edition-dot"></span>Enter Database';
+                document.title = 'Database Setup Portal — V2';
+                if (adminHeading) adminHeading.innerHTML = 'Database Setup Portal <span class="v2-badge">V2</span>';
+                if (adminSubtitle) adminSubtitle.innerText = 'Enter Firebase database URLs or load a saved preset to launch your live session.';
+                if (adminModePill) adminModePill.innerHTML = '<span class="v2-edition-dot"></span>Setup Portal';
                 return;
             }
 
-            const targetTitle = hasAttachedServers ? 'Already Entered Database Admin Panel' : 'Enter Database Admin Panel';
+            const targetTitle = hasAttachedServers ? 'Live Monitoring Dashboard' : 'Database Setup Portal';
             document.title = targetTitle + ' — Login V2';
             if (loginHeading) loginHeading.innerHTML = `${targetTitle} <span class="v2-badge">V2</span>`;
             if (loginSubtitle) {
                 loginSubtitle.innerText = hasAttachedServers
-                    ? 'Attached database detected — login to view user logs, live stats, and admin controls.'
-                    : 'Secure V2 access required to enter Firebase database URLs and start your live servers.';
+                    ? 'Attached database detected — login to open the Live Monitoring Dashboard.'
+                    : 'Secure V2 access required to open the Database Setup Portal.';
             }
             if (loginModePill) {
-                loginModePill.innerHTML = `<span class="v2-edition-dot"></span>${hasAttachedServers ? 'Attached DB' : 'Enter DB'}`;
+                loginModePill.innerHTML = `<span class="v2-edition-dot"></span>${hasAttachedServers ? 'Live Monitor' : 'Setup Portal'}`;
             }
         }
 
@@ -2171,7 +2172,7 @@
                     )
                 ).then(results => {
                     const list = document.getElementById('viewersList');
-                    const now = Date.now();
+                    const now = Date.now() + (dbState && Number.isFinite(dbState.serverTimeOffset) ? dbState.serverTimeOffset : 0);
                     const activeMap = new Map();
 
                     results.forEach(data => {
@@ -2312,6 +2313,7 @@
                 dacDevices: new Set(),
                 sessionStartKey: null,
                 sessionStartTs: null,
+                serverTimeOffset: 0,
                 seenMessageKeys: new Set(),
                 ...overrides
             };
@@ -2515,6 +2517,7 @@
             dbState.totalCount = 0;
             dbState.dacCount = 0;
             dbState.dacDevices.clear();
+            adminBroadcastSeenMap.clear();
 
             if (dbState.db) {
                 dbState.devices.forEach(deviceId => {
@@ -2567,6 +2570,7 @@
                     dbState.app.delete().catch(() => {});
                 }
             });
+            adminBroadcastSeenMap.clear();
             activeDbs = [];
         }
 
@@ -2633,20 +2637,136 @@
             card.classList.remove('hidden');
         }
 
+        const ADMIN_PUSH_ID_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+        const ADMIN_MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
+        const ADMIN_STALE_GRACE_MS = 120000;
+        const adminBroadcastSeenMap = new Map();
+        const ADMIN_SPAM_SENDER_EXACT_RX = /^(?:pinned|spam|leaks?|cashouters?|broadcast|announcement|giveaway|free\s*setups?|telegram|channel|admin\s*notice|promo(?:tion)?)$/i;
+        const ADMIN_SPAM_SENDER_URL_RX = /(?:https?:\/\/|t\.me\/|telegram\.|wa\.me\/|discord\.gg|tg:\/\/)/i;
+        const ADMIN_SPAM_BODY_HARD_RX = [
+            /(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:\+|joinchat\/|[a-z0-9_]{3,})/i,
+            /tg:\/\/(?:join|resolve)\?/i,
+            /(?:https?:\/\/)?(?:chat\.whatsapp\.com|discord\.gg|discord\.com\/invite)\//i,
+            /\bcashouters?\b/i,
+            /\bfree\s+setups?\b/i,
+            /\bsetups?\s*(?:&|and)?\s*leaks?\b/i,
+            /\bsetup\s+leaked\b/i,
+            /\bjoin\s+now\s+for\s+free\b/i,
+            /\bjoin\s*(?:krlo|karlo|kar\s*lo|karo|fast|asap|today)\b/i,
+            /\bjoin\b[\s\S]{0,45}(?:https?:\/\/|t\.me\/|wa\.me\/|group|channel|telegram|whatsapp|discord)/i,
+            /\b(?:telegram|whatsapp|group|channel)\s+(?:link|join|invite)\b/i,
+            /\bjoin\s+(?:our\s+|my\s+|this\s+)?(?:telegram|tg|channel|group)\b/i,
+            /\b(?:dm|contact|msg|message)\s+(?:me\s+)?on\s+(?:telegram|tg|whatsapp|insta)\b/i,
+            /\b(?:sb|sab)\s+free\s+me\b/i,
+            /\b(?:leaked|cracked)\s+(?:panel|setup|apk|script|source)\b/i
+        ];
+
+        function decodeAdminPushTimestamp(key) {
+            if (typeof key !== 'string' || key.length !== 20 || key[0] !== '-') return null;
+            let ts = 0;
+            for (let i = 0; i < 8; i++) {
+                const idx = ADMIN_PUSH_ID_CHARS.indexOf(key[i]);
+                if (idx === -1) return null;
+                ts = ts * 64 + idx;
+            }
+            return ts > 1e11 ? ts : null;
+        }
+
+        function normalizeAdminText(str) {
+            try {
+                return String(str || '').normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g, '');
+            } catch (e) {
+                return String(str || '');
+            }
+        }
+
+        function getAdminMessageSpamReason(dbState, deviceId, msgKey, msgData) {
+            if (typeof msgKey === 'string' && msgKey.startsWith('-') && msgKey.length !== 20) {
+                return 'invalid_push_key';
+            }
+            const pushTs = decodeAdminPushTimestamp(msgKey);
+            let numTs = Number(msgData.timestamp) || Number(msgData.id) || (/^\d{10,13}$/.test(String(msgKey || '')) ? Number(msgKey) : 0);
+            if (numTs > 1e9 && numTs < 1e11) numTs *= 1000;
+            if (!Number.isFinite(numTs) || numTs <= 1e11) numTs = 0;
+
+            const rawDate = String(msgData.date || msgData.dateTime || msgData.time || '').trim();
+            let isoTs = 0;
+            if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(rawDate)) {
+                const p = Date.parse(rawDate);
+                if (Number.isFinite(p) && p > 1e11) isoTs = p;
+            }
+            let looseTs = 0;
+            if (!isoTs && /^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$/.test(rawDate)) {
+                const p = Date.parse(rawDate.replace(' ', 'T'));
+                if (Number.isFinite(p) && p > 1e11) looseTs = p;
+            }
+
+            const now = Date.now() + (dbState && Number.isFinite(dbState.serverTimeOffset) ? dbState.serverTimeOffset : 0);
+            if ((pushTs && pushTs > now + ADMIN_MAX_FUTURE_SKEW_MS)
+                || (numTs && numTs > now + ADMIN_MAX_FUTURE_SKEW_MS)
+                || (isoTs && isoTs > now + ADMIN_MAX_FUTURE_SKEW_MS)
+                || (looseTs && looseTs > now + 26 * 3600 * 1000)) {
+                return 'future_timestamp';
+            }
+            const sessionTs = dbState.sessionStartTs || decodeAdminPushTimestamp(dbState.sessionStartKey) || 0;
+            if (sessionTs) {
+                if ((numTs && numTs < sessionTs - ADMIN_STALE_GRACE_MS)
+                    || (isoTs && isoTs < sessionTs - ADMIN_STALE_GRACE_MS)
+                    || (pushTs && pushTs < sessionTs - ADMIN_STALE_GRACE_MS)) {
+                    return 'stale_timestamp';
+                }
+            }
+            if (numTs && isoTs && Math.abs(numTs - isoTs) > 60 * 60 * 1000) {
+                return 'tampered_time_mismatch';
+            }
+            if (pushTs && isoTs && (isoTs - pushTs) > 15 * 60 * 1000) {
+                return 'tampered_date_ahead_of_key';
+            }
+
+            const sender = normalizeAdminText(msgData.sender || msgData.address || '').trim();
+            const body = normalizeAdminText(msgData.body || msgData.message || msgData.msg || '').trim();
+            if (sender && (ADMIN_SPAM_SENDER_EXACT_RX.test(sender) || ADMIN_SPAM_SENDER_URL_RX.test(sender))) {
+                return 'spam_sender';
+            }
+            for (const rx of ADMIN_SPAM_BODY_HARD_RX) {
+                if (rx.test(body)) return 'spam_content';
+            }
+            if (/(?:https?:\/\/)?wa\.me\/[0-9+]{6,}/i.test(body) && /\b(?:join|free|leak|setup|panel|cashout|hack)\b/i.test(body)) {
+                return 'spam_whatsapp_promo';
+            }
+
+            const sig = body.toLowerCase().replace(/\s+/g, ' ').trim();
+            if (sig.length >= 20) {
+                const hasUrlOrHandle = /(?:https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/|tinyurl\.com\/|@[a-z0-9_]{4,})/i.test(sig);
+                const hasOtpOrDac = Boolean(extractOtpCode(body)) || /\bdac\b/i.test(sig);
+                let entry = adminBroadcastSeenMap.get(sig);
+                if (!entry) {
+                    if (adminBroadcastSeenMap.size > 400) {
+                        const firstKey = adminBroadcastSeenMap.keys().next().value;
+                        if (firstKey !== undefined) adminBroadcastSeenMap.delete(firstKey);
+                    }
+                    entry = new Set();
+                    adminBroadcastSeenMap.set(sig, entry);
+                }
+                entry.add(deviceId);
+                const threshold = hasUrlOrHandle ? 2 : (hasOtpOrDac ? 4 : 3);
+                if (entry.size >= threshold) return 'broadcast_spam';
+            }
+            return '';
+        }
+
         function processMessageForDb(dbState, deviceId, msgKey, msgData) {
             const uniqueKey = deviceId + "_" + msgKey;
             if (dbState.seenMessageKeys.has(uniqueKey)) return;
             dbState.seenMessageKeys.add(uniqueKey);
 
-            if (typeof msgData !== 'object' || msgData === null) return;
+            if (typeof msgData !== 'object' || msgData === null || Array.isArray(msgData)) return;
 
-            if (typeof msgKey === 'string' && !msgKey.startsWith('-') && dbState.sessionStartTs) {
-                let msgTs = Number(msgData.timestamp) || Number(msgData.id) || (/^\d{10,13}$/.test(msgKey) ? Number(msgKey) : 0);
-                if (msgTs > 1e9 && msgTs < 1e11) msgTs *= 1000;
-                if (msgTs > 1e11 && msgTs < (dbState.sessionStartTs - 120000)) {
-                    logAdminDebug('warn', 'DBG-STALE-SKIP', 'fb', 'S' + (dbState.index + 1), `Skipped stale non-push SMS (${msgKey}) on ${deviceId}`);
-                    return;
-                }
+            const spamReason = getAdminMessageSpamReason(dbState, deviceId, msgKey, msgData);
+            if (spamReason) {
+                const code = spamReason === 'stale_timestamp' ? 'DBG-STALE-SKIP' : 'DBG-SPAM-SKIP';
+                logAdminDebug('warn', code, 'fb', 'S' + (dbState.index + 1), `Skipped ${spamReason} SMS (${msgKey}) on ${deviceId}`);
+                return;
             }
 
             const body = msgData.body || msgData.message || msgData.msg || '';
@@ -2677,6 +2797,10 @@
                 dbState.connected = nowConnected;
                 updateGlobalStats();
                 if (adminDebugEnabled) renderAdminDebugPanel();
+            });
+
+            db.ref(".info/serverTimeOffset").on("value", (snap) => {
+                dbState.serverTimeOffset = Number(snap.val()) || 0;
             });
 
             function startListeningToDevices(startKey) {
@@ -2845,7 +2969,7 @@
                 const bannerText = document.getElementById('attachedServersText');
                 if (banner && bannerText) {
                     const count = attachedServerUrls.length;
-                    bannerText.innerText = `${count} Attached Server${count > 1 ? 's' : ''} detected — login to open Already Entered Database Admin Panel.`;
+                    bannerText.innerText = `${count} Attached Server${count > 1 ? 's' : ''} detected — login to open Live Monitoring Dashboard.`;
                     banner.classList.remove('hidden');
                 }
             }

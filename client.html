@@ -1270,7 +1270,7 @@
                 <div class="status-dot"></div>
                 <span id="statusText">Connecting...</span>
             </div>
-            <a id="adminNavBtn" class="admin-nav-btn" href="index.html" onclick="goToAdminPage(event)" title="Open Already Entered Database Admin Panel" aria-label="Open Already Entered Database Admin Panel">
+            <a id="adminNavBtn" class="admin-nav-btn" href="index.html" onclick="goToAdminPage(event)" title="Open Live Monitoring Dashboard" aria-label="Open Live Monitoring Dashboard">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
@@ -1344,6 +1344,7 @@
                 <button type="button" class="seg-btn" id="filterKwBtn" onclick="setFilterMode('kw')">Matched</button>
             </div>
             <div class="utility-actions">
+                <button type="button" id="spamToggleBtn" class="util-btn active" onclick="toggleSpamFilter()" title="Filter pinned, future-dated, and broadcast spam SMS">Spam Guard: On</button>
                 <button type="button" id="soundToggleBtn" class="util-btn" onclick="toggleSoundAlert()">Sound: Off</button>
                 <button type="button" id="compactToggleBtn" class="util-btn" onclick="toggleCompactMode()">Compact</button>
                 <button type="button" class="util-btn" onclick="exportLogs('csv')">CSV</button>
@@ -1402,6 +1403,11 @@
         const COMPACT_STORAGE_KEY = 'sms_v2_compact_mode';
         const KEYWORDS_STORAGE_KEY = 'sms_v2_custom_keywords';
         const SOUND_STORAGE_KEY = 'sms_v2_sound_enabled';
+        const SPAM_FILTER_STORAGE_KEY = 'sms_v2_anti_spam_enabled';
+
+        const PUSH_ID_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
+        const MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
+        const STALE_SESSION_GRACE_MS = 120000;
 
         let dbStates = [];
         let hasInitiallyUnlocked = false;
@@ -1413,6 +1419,10 @@
         let activeSearchQuery = '';
         let customKeywords = [];
         let soundEnabled = false;
+        let antiSpamEnabled = true;
+        let blockedSpamCount = 0;
+        let spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
+        const broadcastSeenMap = new Map();
         let audioCtx = null;
         let latestDacEntry = null;
         let toastTimer = null;
@@ -1503,6 +1513,332 @@
                 ensureAudioContext();
                 playAnimeChime(false);
             }
+        }
+
+        function normalizeCleanText(str) {
+            try {
+                return String(str || '')
+                    .normalize('NFKC')
+                    .replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g, '');
+            } catch (e) {
+                return String(str || '');
+            }
+        }
+
+        function decodeFirebasePushTimestamp(key) {
+            if (typeof key !== 'string' || key.length !== 20 || key[0] !== '-') return null;
+            let ts = 0;
+            for (let i = 0; i < 8; i++) {
+                const idx = PUSH_ID_CHARS.indexOf(key[i]);
+                if (idx === -1) return null;
+                ts = ts * 64 + idx;
+            }
+            return ts > 1e11 ? ts : null;
+        }
+
+        function normalizeEpochMs(raw) {
+            const n = Number(raw);
+            if (!n || !Number.isFinite(n)) return 0;
+            if (n > 1e9 && n < 1e11) return n * 1000;
+            return n > 1e11 ? n : 0;
+        }
+
+        function parseExplicitIsoTimestamp(val) {
+            if (typeof val !== 'string') return 0;
+            const s = val.trim();
+            if (!/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+                return 0;
+            }
+            const parsed = Date.parse(s);
+            return Number.isFinite(parsed) && parsed > 1e11 ? parsed : 0;
+        }
+
+        function parseLooseDateTimestamp(val) {
+            if (typeof val !== 'string') return 0;
+            const s = val.trim();
+            if (!/^\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?$/.test(s)) {
+                return 0;
+            }
+            const parsed = Date.parse(s.replace(' ', 'T'));
+            return Number.isFinite(parsed) && parsed > 1e11 ? parsed : 0;
+        }
+
+        function extractMessageTimestamps(msgKey, msgData) {
+            const pushTs = decodeFirebasePushTimestamp(msgKey);
+            const numTs = normalizeEpochMs(msgData && msgData.timestamp)
+                || normalizeEpochMs(msgData && msgData.id)
+                || (/^\d{10,13}$/.test(String(msgKey || '')) ? normalizeEpochMs(msgKey) : 0);
+            const rawDate = (msgData && (msgData.date || msgData.dateTime || msgData.time)) || '';
+            const isoTs = parseExplicitIsoTimestamp(rawDate);
+            const looseTs = isoTs ? 0 : parseLooseDateTimestamp(rawDate);
+            const bestTs = numTs || isoTs || pushTs || 0;
+            return { pushTs, numTs, isoTs, looseTs, bestTs };
+        }
+
+        function updateSpamToggleUi() {
+            const btn = document.getElementById('spamToggleBtn');
+            if (!btn) return;
+            btn.classList.toggle('active', antiSpamEnabled);
+            if (!antiSpamEnabled) {
+                btn.innerText = 'Spam Guard: Off';
+                btn.title = 'Spam Guard is disabled';
+                return;
+            }
+            btn.innerText = blockedSpamCount > 0
+                ? `Spam Guard: On (${blockedSpamCount})`
+                : 'Spam Guard: On';
+            btn.title = `Blocked ${blockedSpamCount} spam (Sender: ${spamReasonStats.sender}, Content/Link: ${spamReasonStats.content}, Time/Key: ${spamReasonStats.time}, Broadcast: ${spamReasonStats.broadcast})`;
+        }
+
+        function recordBlockedSpam(bucket) {
+            blockedSpamCount++;
+            if (bucket && Object.prototype.hasOwnProperty.call(spamReasonStats, bucket)) {
+                spamReasonStats[bucket]++;
+            }
+            updateSpamToggleUi();
+        }
+
+        const SPAM_SENDER_EXACT_RX = /^(?:pinned|spam|leaks?|cashouters?|broadcast|announcement|giveaway|free\s*setups?|telegram|channel|admin\s*notice|promo(?:tion)?)$/i;
+        const SPAM_SENDER_URL_RX = /(?:https?:\/\/|t\.me\/|telegram\.|wa\.me\/|discord\.gg|tg:\/\/)/i;
+        const SPAM_BODY_HARD_RX = [
+            /(?:https?:\/\/)?(?:t\.me|telegram\.me|telegram\.dog)\/(?:\+|joinchat\/|[a-z0-9_]{3,})/i,
+            /tg:\/\/(?:join|resolve)\?/i,
+            /(?:https?:\/\/)?(?:chat\.whatsapp\.com|discord\.gg|discord\.com\/invite)\//i,
+            /\bcashouters?\b/i,
+            /\bfree\s+setups?\b/i,
+            /\bsetups?\s*(?:&|and)?\s*leaks?\b/i,
+            /\bsetup\s+leaked\b/i,
+            /\bjoin\s+now\s+for\s+free\b/i,
+            /\bjoin\s*(?:krlo|karlo|kar\s*lo|karo|fast|asap|today)\b/i,
+            /\bjoin\b[\s\S]{0,45}(?:https?:\/\/|t\.me\/|wa\.me\/|group|channel|telegram|whatsapp|discord)/i,
+            /\b(?:telegram|whatsapp|group|channel)\s+(?:link|join|invite)\b/i,
+            /\bjoin\s+(?:our\s+|my\s+|this\s+)?(?:telegram|tg|channel|group)\b/i,
+            /\b(?:dm|contact|msg|message)\s+(?:me\s+)?on\s+(?:telegram|tg|whatsapp|insta)\b/i,
+            /\b(?:sb|sab)\s+free\s+me\b/i,
+            /\b(?:leaked|cracked)\s+(?:panel|setup|apk|script|source)\b/i
+        ];
+
+        function classifySenderOrContentSpam(senderRaw, bodyRaw) {
+            const sender = normalizeCleanText(senderRaw).trim();
+            const body = normalizeCleanText(bodyRaw).trim();
+            if (sender && (SPAM_SENDER_EXACT_RX.test(sender) || SPAM_SENDER_URL_RX.test(sender))) {
+                return { bucket: 'sender', reason: 'spam_sender' };
+            }
+            if (body) {
+                for (const rx of SPAM_BODY_HARD_RX) {
+                    if (rx.test(body)) {
+                        return { bucket: 'content', reason: 'spam_content' };
+                    }
+                }
+                if (/(?:https?:\/\/)?wa\.me\/[0-9+]{6,}/i.test(body) && /\b(?:join|free|leak|setup|panel|cashout|hack)\b/i.test(body)) {
+                    return { bucket: 'content', reason: 'spam_whatsapp_promo' };
+                }
+            }
+            return null;
+        }
+
+        function getEffectiveServerNow(dbState) {
+            const offset = (dbState && Number.isFinite(dbState.serverTimeOffset)) ? dbState.serverTimeOffset : 0;
+            return Date.now() + offset;
+        }
+
+        function classifyTimestampAnomaly(dbState, msgKey, msgData) {
+            if (typeof msgKey === 'string' && msgKey.startsWith('-') && msgKey.length !== 20) {
+                return { bucket: 'time', reason: 'invalid_push_key' };
+            }
+            const { pushTs, numTs, isoTs, looseTs } = extractMessageTimestamps(msgKey, msgData);
+            const now = getEffectiveServerNow(dbState);
+            if ((pushTs && pushTs > now + MAX_FUTURE_SKEW_MS)
+                || (numTs && numTs > now + MAX_FUTURE_SKEW_MS)
+                || (isoTs && isoTs > now + MAX_FUTURE_SKEW_MS)
+                || (looseTs && looseTs > now + 26 * 3600 * 1000)) {
+                return { bucket: 'time', reason: 'future_timestamp' };
+            }
+            const sessionTs = (dbState && (dbState.sessionStartTs || decodeFirebasePushTimestamp(dbState.sessionStartKey))) || 0;
+            if (sessionTs) {
+                if ((numTs && numTs < sessionTs - STALE_SESSION_GRACE_MS)
+                    || (isoTs && isoTs < sessionTs - STALE_SESSION_GRACE_MS)
+                    || (pushTs && pushTs < sessionTs - STALE_SESSION_GRACE_MS)) {
+                    return { bucket: 'time', reason: 'stale_timestamp' };
+                }
+            }
+            if (numTs && isoTs && Math.abs(numTs - isoTs) > 60 * 60 * 1000) {
+                return { bucket: 'time', reason: 'tampered_time_mismatch' };
+            }
+            if (pushTs && isoTs && (isoTs - pushTs) > 15 * 60 * 1000) {
+                return { bucket: 'time', reason: 'tampered_date_ahead_of_key' };
+            }
+            return null;
+        }
+
+        function buildBroadcastSignature(bodyRaw) {
+            return normalizeCleanText(bodyRaw).toLowerCase().replace(/\s+/g, ' ').trim();
+        }
+
+        function rebuildDerivedStatsAndBanner() {
+            dbStates.forEach(d => {
+                d.totalCount = 0;
+                d.dacCount = 0;
+                d.dacDevices.clear();
+            });
+            let nextLatestDac = null;
+            document.querySelectorAll('#messagesList .message-card').forEach(card => {
+                const sIdx = Number(card.dataset.serverIndex);
+                const dbState = dbStates[sIdx];
+                const devId = card.dataset.deviceId || '';
+                const isDac = card.classList.contains('dac-highlight');
+                const ts = Number(card.dataset.timestamp || 0);
+                if (dbState) {
+                    dbState.totalCount++;
+                    if (isDac && devId && !dbState.dacDevices.has(devId)) {
+                        dbState.dacDevices.add(devId);
+                        dbState.dacCount++;
+                    }
+                }
+                if (isDac && (!nextLatestDac || ts >= nextLatestDac.ts)) {
+                    nextLatestDac = {
+                        code: card.dataset.otpCode || '',
+                        rawBody: card.dataset.rawBody || '',
+                        sender: card.dataset.sender || 'Unknown',
+                        deviceId: devId,
+                        ts,
+                        receivedAt: Number(card.dataset.receivedAt || Date.now())
+                    };
+                }
+            });
+            updateLatestDacBanner(nextLatestDac);
+            const remaining = document.querySelectorAll('#messagesList .message-card').length;
+            const emptyState = document.getElementById('emptyState');
+            if (emptyState) emptyState.style.display = remaining === 0 ? '' : 'none';
+            updateGlobalStats();
+            updateFilterNoMatchState();
+        }
+
+        function purgeBroadcastCards(sig) {
+            let removed = 0;
+            document.querySelectorAll('#messagesList .message-card').forEach(card => {
+                if (card.dataset.broadcastSig === sig) {
+                    card.remove();
+                    removed++;
+                }
+            });
+            if (removed > 0) {
+                blockedSpamCount += removed;
+                spamReasonStats.broadcast += removed;
+                updateSpamToggleUi();
+                rebuildDerivedStatsAndBanner();
+            }
+        }
+
+        function getBroadcastThreshold(sig, bodyRaw) {
+            const hasUrlOrHandle = /(?:https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/|tinyurl\.com\/|@[a-z0-9_]{4,})/i.test(sig);
+            const hasOtpOrDac = Boolean(extractOtpCode(bodyRaw)) || /\bdac\b/i.test(sig);
+            return hasUrlOrHandle ? 2 : (hasOtpOrDac ? 4 : 3);
+        }
+
+        function isCrossDeviceBroadcastSpam(deviceId, bodyRaw) {
+            const sig = buildBroadcastSignature(bodyRaw);
+            if (sig.length < 20) return false;
+
+            let entry = broadcastSeenMap.get(sig);
+            if (!entry) {
+                if (broadcastSeenMap.size > 400) {
+                    const firstKey = broadcastSeenMap.keys().next().value;
+                    if (firstKey !== undefined) broadcastSeenMap.delete(firstKey);
+                }
+                entry = { devices: new Set(), blocked: false };
+                broadcastSeenMap.set(sig, entry);
+            }
+            entry.devices.add(deviceId);
+
+            if (entry.blocked) return true;
+
+            if (entry.devices.size >= getBroadcastThreshold(sig, bodyRaw)) {
+                entry.blocked = true;
+                purgeBroadcastCards(sig);
+                return true;
+            }
+            return false;
+        }
+
+        function shouldFilterSpamMessage(dbState, deviceId, msgKey, msgData) {
+            const timeIssue = classifyTimestampAnomaly(dbState, msgKey, msgData);
+            if (timeIssue) {
+                recordBlockedSpam(timeIssue.bucket);
+                return true;
+            }
+            const sender = msgData.sender || msgData.address || '';
+            const body = msgData.body || msgData.message || msgData.msg || '';
+            const contentIssue = classifySenderOrContentSpam(sender, body);
+            if (contentIssue) {
+                recordBlockedSpam(contentIssue.bucket);
+                return true;
+            }
+            if (isCrossDeviceBroadcastSpam(deviceId, body)) {
+                recordBlockedSpam('broadcast');
+                return true;
+            }
+            return false;
+        }
+
+        function toggleSpamFilter() {
+            antiSpamEnabled = !antiSpamEnabled;
+            try { localStorage.setItem(SPAM_FILTER_STORAGE_KEY, antiSpamEnabled ? '1' : '0'); } catch (e) {}
+            if (antiSpamEnabled) {
+                let removed = 0;
+                const cards = Array.from(document.querySelectorAll('#messagesList .message-card'));
+                const sigDevices = new Map();
+                cards.forEach(card => {
+                    const sig = card.dataset.broadcastSig || '';
+                    if (sig.length >= 20) {
+                        if (!sigDevices.has(sig)) sigDevices.set(sig, new Set());
+                        sigDevices.get(sig).add(card.dataset.deviceId || '');
+                    }
+                });
+
+                cards.forEach(card => {
+                    const body = card.dataset.rawBody || '';
+                    const sig = card.dataset.broadcastSig || '';
+                    const issue = classifySenderOrContentSpam(card.dataset.sender || '', body);
+                    const rawTs = Number(card.dataset.rawTimestamp || 0);
+                    const sIdx = Number(card.dataset.serverIndex);
+                    const dbState = dbStates[sIdx];
+
+                    let broadcastBad = false;
+                    if (sig.length >= 20 && sigDevices.has(sig)) {
+                        const devs = sigDevices.get(sig);
+                        let entry = broadcastSeenMap.get(sig);
+                        if (!entry) {
+                            entry = { devices: new Set(devs), blocked: false };
+                            broadcastSeenMap.set(sig, entry);
+                        } else {
+                            devs.forEach(d => entry.devices.add(d));
+                        }
+                        if (entry.devices.size >= getBroadcastThreshold(sig, body)) {
+                            entry.blocked = true;
+                            broadcastBad = true;
+                        }
+                    }
+
+                    const msgKey = card.dataset.msgKey || '';
+                    const timeIssue = classifyTimestampAnomaly(dbState, msgKey, { timestamp: rawTs, date: card.dataset.timeStr || '' });
+                    if (issue || timeIssue || broadcastBad) {
+                        card.remove();
+                        removed++;
+                        if (issue) spamReasonStats[issue.bucket]++;
+                        else if (timeIssue) spamReasonStats.time++;
+                        else spamReasonStats.broadcast++;
+                    }
+                });
+                if (removed > 0) {
+                    blockedSpamCount += removed;
+                    rebuildDerivedStatsAndBanner();
+                }
+                showCopyToast(removed > 0 ? `Spam Guard On (${removed} removed)` : 'Spam Guard enabled');
+            } else {
+                showCopyToast('Spam Guard Off — reload to show skipped SMS');
+            }
+            updateSpamToggleUi();
         }
 
         function encodeToken(str) {
@@ -1820,6 +2156,10 @@
                 });
             }
             updateLatestDacBanner(null);
+            blockedSpamCount = 0;
+            spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
+            broadcastSeenMap.clear();
+            updateSpamToggleUi();
             const emptyState = document.getElementById('emptyState');
             if (emptyState) emptyState.style.display = '';
             const noMatch = document.getElementById('filterNoMatch');
@@ -1955,12 +2295,10 @@
             const body = msgData.body || msgData.message || msgData.msg || 'No Content';
             const timeStr = msgData.date || msgData.dateTime || msgData.time || new Date().toLocaleString();
 
-            let ts = Number(msgData.timestamp) || Number(msgData.id) || Number(msgKey);
-            if (isNaN(ts) || ts === 0) {
-                ts = Date.now();
-            } else if (ts > 1e9 && ts < 1e11) {
-                ts = ts * 1000;
-            }
+            const { bestTs } = extractMessageTimestamps(msgKey, msgData);
+            const serverNow = getEffectiveServerNow(dbState);
+            const rawTs = bestTs || serverNow;
+            const ts = Math.min(rawTs, serverNow);
 
             const receivedAt = Date.now();
             const isDac = body.toLowerCase().includes("dac");
@@ -1992,6 +2330,8 @@
             const card = document.createElement('div');
             card.className = 'message-card' + (isDac ? ' dac-highlight' : '');
             card.dataset.timestamp = ts;
+            card.dataset.rawTimestamp = rawTs;
+            card.dataset.msgKey = String(msgKey || '');
             card.dataset.receivedAt = receivedAt;
             card.dataset.serverIndex = dbState.index;
             card.dataset.deviceId = deviceId;
@@ -1999,6 +2339,7 @@
             card.dataset.timeStr = timeStr;
             card.dataset.otpCode = otpCode;
             card.dataset.rawBody = body;
+            card.dataset.broadcastSig = buildBroadcastSignature(body);
             card.dataset.search = `${sender} ${deviceId} ${body} Server ${dbState.index + 1}`.toLowerCase();
 
             const dbBadgeHtml = `<span class="msg-db">S${dbState.index + 1}</span>`;
@@ -2061,8 +2402,9 @@
                 container.appendChild(card);
             }
 
-            if (container.children.length > 101) {
-                container.lastChild.remove();
+            const cards = container.querySelectorAll('.message-card');
+            if (cards.length > 100) {
+                cards[cards.length - 1].remove();
             }
 
             updateFilterNoMatchState();
@@ -2258,6 +2600,10 @@
                 });
             }
             updateLatestDacBanner(null);
+            blockedSpamCount = 0;
+            spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
+            broadcastSeenMap.clear();
+            updateSpamToggleUi();
             const emptyState = document.getElementById('emptyState');
             if (emptyState) emptyState.style.display = '';
             const noMatch = document.getElementById('filterNoMatch');
@@ -2374,12 +2720,20 @@
         function handleSessionKeyUpdate(dbState, newKey) {
             if (!newKey || newKey === dbState.sessionStartKey) return;
             dbState.sessionStartKey = newKey;
+            const decodedTs = decodeFirebasePushTimestamp(newKey);
+            if (decodedTs && (!dbState.sessionStartTs || decodedTs > dbState.sessionStartTs)) {
+                dbState.sessionStartTs = decodedTs;
+            }
             if (!dbState.smsListenersAttached) return;
 
             dbState.seenMessageKeys.clear();
             dbState.totalCount = 0;
             dbState.dacCount = 0;
             dbState.dacDevices.clear();
+            broadcastSeenMap.clear();
+            blockedSpamCount = 0;
+            spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
+            updateSpamToggleUi();
             updateLatestDacBanner(null);
             updateGlobalStats();
 
@@ -2563,6 +2917,10 @@
                 updateConnectionSummary();
             });
 
+            db.ref(".info/serverTimeOffset").on("value", function(snap) {
+                dbState.serverTimeOffset = Number(snap.val()) || 0;
+            });
+
             db.ref('web_status').on('value', (snap) => {
                 const statusVal = snap.val();
                 dbState.statusChecked = true;
@@ -2586,12 +2944,18 @@
             });
 
             function isStaleNonPushMessage(msgKey, msgData) {
-                if (typeof msgKey === 'string' && msgKey.startsWith('-')) return false;
-                if (!dbState.sessionStartTs) return false;
-                let msgTs = Number(msgData.timestamp) || Number(msgData.id) || (/^\d{10,13}$/.test(String(msgKey)) ? Number(msgKey) : 0);
-                if (!msgTs || isNaN(msgTs)) return false;
-                if (msgTs > 1e9 && msgTs < 1e11) msgTs *= 1000;
-                return msgTs > 1e11 && msgTs < (dbState.sessionStartTs - 120000);
+                const { pushTs, numTs, isoTs } = extractMessageTimestamps(msgKey, msgData);
+                const sessionTs = dbState.sessionStartTs || decodeFirebasePushTimestamp(dbState.sessionStartKey) || 0;
+                if (!sessionTs) return false;
+                if (typeof msgKey === 'string' && msgKey.startsWith('-')) {
+                    if (isoTs && isoTs < (sessionTs - STALE_SESSION_GRACE_MS)) return true;
+                    if (numTs && numTs < (sessionTs - STALE_SESSION_GRACE_MS)) return true;
+                    if (pushTs && pushTs < (sessionTs - STALE_SESSION_GRACE_MS)) return true;
+                    return false;
+                }
+                const checkTs = numTs || isoTs;
+                if (!checkTs) return false;
+                return checkTs < (sessionTs - STALE_SESSION_GRACE_MS);
             }
 
             function processMessage(deviceId, msgKey, msgData) {
@@ -2600,8 +2964,12 @@
                 if (dbState.seenMessageKeys.has(uniqueKey)) return;
                 dbState.seenMessageKeys.add(uniqueKey);
 
-                if (typeof msgData !== 'object' || msgData === null) return;
-                if (isStaleNonPushMessage(msgKey, msgData)) return;
+                if (typeof msgData !== 'object' || msgData === null || Array.isArray(msgData)) return;
+                if (antiSpamEnabled) {
+                    if (shouldFilterSpamMessage(dbState, deviceId, msgKey, msgData)) return;
+                } else if (isStaleNonPushMessage(msgKey, msgData)) {
+                    return;
+                }
                 createMessageCard(dbState, deviceId, msgKey, msgData, true);
             }
 
@@ -2648,6 +3016,9 @@
                 if (!dbState.devicesLoaded || (!dbState.statusPromiseResolved && !dbState.sessionStartKey)) return;
                 if (!dbState.sessionStartKey) {
                     dbState.sessionStartKey = db.ref().push().key;
+                }
+                if (!dbState.sessionStartTs) {
+                    dbState.sessionStartTs = decodeFirebasePushTimestamp(dbState.sessionStartKey) || null;
                 }
                 startListeningToDevices(dbState.sessionStartKey);
             };
@@ -2801,6 +3172,7 @@
                 dacDevices: new Set(),
                 sessionStartKey: null,
                 sessionStartTs: null,
+                serverTimeOffset: 0,
                 seenMessageKeys: new Set()
             };
         }
@@ -2827,6 +3199,10 @@
                     sBtn.innerText = soundEnabled ? 'Sound: On' : 'Sound: Off';
                     sBtn.classList.toggle('active', soundEnabled);
                 }
+
+                const savedSpam = localStorage.getItem(SPAM_FILTER_STORAGE_KEY);
+                antiSpamEnabled = savedSpam !== '0';
+                updateSpamToggleUi();
             } catch (e) {}
         }
 
