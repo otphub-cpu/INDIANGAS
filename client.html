@@ -1,97 +1,56 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="sakura">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=cb25b6a6-6b89-43a9-a935-d3c0753d5f39
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#080714">
+    <meta name="theme-color" content="#060813">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Live SMS Stream V2 — Anime Edition</title>
+    <title>Live SMS Stream V2 — 3D Cyber Glass</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-canvas: #080714;
-            --bg-aura-1: rgba(255, 71, 145, 0.28);
-            --bg-aura-2: rgba(34, 211, 238, 0.22);
-            --bg-aura-3: rgba(168, 85, 247, 0.22);
-            --bg-radial-top: #1a102b;
+            --bg-canvas: #060813;
+            --bg-radial-top: #0f1730;
+            --bg-aura-1: rgba(56, 189, 248, 0.22);
+            --bg-aura-2: rgba(139, 92, 246, 0.22);
 
-            --accent-primary: #ff4791;
-            --accent-primary-soft: #ff85b3;
-            --accent-secondary: #22d3ee;
-            --accent-gold: #fde047;
-            --accent-gradient: linear-gradient(135deg, #ff79b0 0%, #ff4791 52%, #a855f7 100%);
+            --accent-primary: #38bdf8;
+            --accent-primary-soft: #bae6fd;
+            --accent-secondary: #818cf8;
+            --accent-dac: #f43f5e;
+            --accent-dac-soft: #fda4af;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
+            --dac-gradient: linear-gradient(135deg, #fb7185 0%, #f43f5e 52%, #f59e0b 100%);
             --accent-btn-text: #ffffff;
-            --accent-glow: rgba(255, 71, 145, 0.36);
+            --accent-glow: rgba(99, 102, 241, 0.36);
+            --dac-glow: rgba(244, 63, 94, 0.34);
 
-            --glass-bg: linear-gradient(155deg, rgba(255, 115, 179, 0.11) 0%, rgba(18, 16, 36, 0.72) 52%, rgba(34, 211, 238, 0.06) 100%);
-            --glass-header: linear-gradient(155deg, rgba(29, 19, 48, 0.84) 0%, rgba(12, 11, 26, 0.74) 100%);
-            --glass-border: rgba(255, 130, 190, 0.26);
-            --glass-border-soft: rgba(255, 255, 255, 0.12);
-            --glass-highlight: rgba(255, 220, 240, 0.28);
-            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(255, 71, 145, 0.24);
+            --surface-3d: linear-gradient(162deg, rgba(24, 32, 62, 0.9) 0%, rgba(11, 15, 30, 0.95) 100%);
+            --surface-3d-dac: linear-gradient(162deg, rgba(58, 20, 44, 0.9) 0%, rgba(16, 12, 28, 0.96) 100%);
+            --glass-header: linear-gradient(160deg, rgba(19, 27, 52, 0.92) 0%, rgba(9, 13, 27, 0.88) 100%);
+            --glass-border: rgba(125, 211, 252, 0.22);
+            --glass-border-soft: rgba(255, 255, 255, 0.11);
+            --glass-highlight: rgba(224, 242, 254, 0.24);
+            --shadow-3d-card: 0 14px 28px -12px rgba(0, 0, 0, 0.78), 0 4px 0 rgba(5, 8, 20, 0.88), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            --shadow-3d-btn: 0 4px 0 rgba(30, 27, 75, 0.88), 0 10px 20px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 
             --emerald-online: #34d399;
-            --ios-red: #ff453a;
+            --ios-red: #ff4d6d;
 
-            --text-primary: rgba(255, 250, 255, 0.96);
-            --text-secondary: rgba(226, 220, 245, 0.74);
-            --text-tertiary: rgba(205, 195, 235, 0.5);
+            --text-primary: rgba(248, 250, 255, 0.97);
+            --text-secondary: rgba(203, 213, 225, 0.78);
+            --text-tertiary: rgba(148, 163, 184, 0.58);
 
-            --radius-xl: 24px;
-            --radius-lg: 20px;
-            --radius-md: 15px;
+            --radius-xl: 22px;
+            --radius-lg: 18px;
+            --radius-md: 14px;
             --radius-pill: 999px;
-            --blur-glass: blur(26px) saturate(185%);
-        }
-
-        html[data-theme="shonen"] {
-            --bg-canvas: #090609;
-            --bg-aura-1: rgba(251, 191, 36, 0.3);
-            --bg-aura-2: rgba(244, 63, 94, 0.24);
-            --bg-aura-3: rgba(249, 115, 22, 0.2);
-            --bg-radial-top: #1c120b;
-
-            --accent-primary: #fbbf24;
-            --accent-primary-soft: #fef08a;
-            --accent-secondary: #fb7185;
-            --accent-gold: #fef08a;
-            --accent-gradient: linear-gradient(135deg, #fef08a 0%, #fbbf24 52%, #f97316 100%);
-            --accent-btn-text: #1c1102;
-            --accent-glow: rgba(251, 191, 36, 0.38);
-
-            --glass-bg: linear-gradient(155deg, rgba(251, 191, 36, 0.11) 0%, rgba(20, 14, 14, 0.74) 55%, rgba(244, 63, 94, 0.06) 100%);
-            --glass-header: linear-gradient(155deg, rgba(32, 22, 16, 0.86) 0%, rgba(15, 12, 14, 0.76) 100%);
-            --glass-border: rgba(251, 191, 36, 0.28);
-            --glass-highlight: rgba(254, 243, 199, 0.28);
-            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(245, 158, 11, 0.24);
-        }
-
-        html[data-theme="mecha"] {
-            --bg-canvas: #050a0e;
-            --bg-aura-1: rgba(52, 211, 153, 0.26);
-            --bg-aura-2: rgba(167, 139, 250, 0.26);
-            --bg-aura-3: rgba(34, 211, 238, 0.18);
-            --bg-radial-top: #0b191d;
-
-            --accent-primary: #34d399;
-            --accent-primary-soft: #a7f3d0;
-            --accent-secondary: #a78bfa;
-            --accent-gold: #6ee7b7;
-            --accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #34d399 50%, #8b5cf6 100%);
-            --accent-btn-text: #041d15;
-            --accent-glow: rgba(52, 211, 153, 0.34);
-
-            --glass-bg: linear-gradient(155deg, rgba(52, 211, 153, 0.1) 0%, rgba(11, 18, 24, 0.75) 55%, rgba(167, 139, 250, 0.08) 100%);
-            --glass-header: linear-gradient(155deg, rgba(14, 28, 30, 0.86) 0%, rgba(10, 14, 20, 0.78) 100%);
-            --glass-border: rgba(52, 211, 153, 0.28);
-            --glass-highlight: rgba(167, 243, 208, 0.25);
-            --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(52, 211, 153, 0.22);
         }
 
         * {
@@ -125,107 +84,62 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* Anime Cyber-Sakura Backdrop */
-        .anime-backdrop {
+        /* Lightweight 3D Cyber Backdrop */
+        .cyber-backdrop {
             position: fixed;
             inset: 0;
             z-index: -1;
             overflow: hidden;
             pointer-events: none;
-            background: radial-gradient(125% 95% at 50% 0%, var(--bg-radial-top) 0%, var(--bg-canvas) 62%, #04030a 100%);
+            background: radial-gradient(120% 90% at 50% 0%, var(--bg-radial-top) 0%, var(--bg-canvas) 62%, #03040b 100%);
         }
 
-        .anime-grid {
+        .cyber-grid-3d {
             position: absolute;
-            inset: 0;
+            inset: -10% -20% 0;
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 36px 36px;
-            mask-image: radial-gradient(circle at 50% 28%, rgba(0, 0, 0, 0.85), transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at 50% 28%, rgba(0, 0, 0, 0.85), transparent 80%);
+                linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(640px) rotateX(48deg) translateY(-10%);
+            transform-origin: 50% 0%;
+            mask-image: radial-gradient(ellipse at 50% 25%, rgba(0, 0, 0, 0.85), transparent 76%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 25%, rgba(0, 0, 0, 0.85), transparent 76%);
         }
 
-        .anime-speedlines {
-            position: absolute;
-            inset: -20%;
-            opacity: 0.14;
-            background: repeating-conic-gradient(from 0deg at 50% 18%, transparent 0deg 6deg, rgba(255, 255, 255, 0.08) 6deg 6.5deg, transparent 6.5deg 18deg);
-            mask-image: radial-gradient(circle at 50% 18%, transparent 18%, rgba(0, 0, 0, 0.85) 75%);
-            -webkit-mask-image: radial-gradient(circle at 50% 18%, transparent 18%, rgba(0, 0, 0, 0.85) 75%);
-        }
-
-        .anime-orb {
+        .cyber-orb {
             position: absolute;
             border-radius: 50%;
             will-change: transform;
-            opacity: 0.82;
+            opacity: 0.72;
         }
 
-        .anime-orb.orb-1 {
-            width: min(82vw, 520px);
-            height: min(82vw, 520px);
-            top: -16%;
-            left: -18%;
+        .cyber-orb.orb-1 {
+            width: min(74vw, 480px);
+            height: min(74vw, 480px);
+            top: -18%;
+            left: -14%;
             background: radial-gradient(circle, var(--bg-aura-1) 0%, transparent 70%);
-            animation: floatOrb1 18s ease-in-out infinite alternate;
+            animation: floatOrb1 16s ease-in-out infinite alternate;
         }
 
-        .anime-orb.orb-2 {
-            width: min(76vw, 480px);
-            height: min(76vw, 480px);
-            top: 12%;
-            right: -20%;
+        .cyber-orb.orb-2 {
+            width: min(70vw, 440px);
+            height: min(70vw, 440px);
+            bottom: -18%;
+            right: -14%;
             background: radial-gradient(circle, var(--bg-aura-2) 0%, transparent 70%);
-            animation: floatOrb2 22s ease-in-out infinite alternate;
-        }
-
-        .anime-orb.orb-3 {
-            width: min(84vw, 560px);
-            height: min(84vw, 560px);
-            bottom: -20%;
-            left: 12%;
-            background: radial-gradient(circle, var(--bg-aura-3) 0%, transparent 72%);
-            animation: floatOrb3 26s ease-in-out infinite alternate;
-        }
-
-        .sakura-petal {
-            position: absolute;
-            top: -10%;
-            width: 11px;
-            height: 8px;
-            border-radius: 80% 15% 80% 15%;
-            background: linear-gradient(135deg, var(--accent-primary-soft), var(--accent-primary));
-            opacity: 0.36;
-            filter: blur(0.3px);
-            animation: petalFall linear infinite;
-        }
-
-        .sakura-petal:nth-child(5) { left: 12%; animation-duration: 13s; animation-delay: -2s; }
-        .sakura-petal:nth-child(6) { left: 36%; width: 9px; height: 7px; animation-duration: 16s; animation-delay: -7s; }
-        .sakura-petal:nth-child(7) { left: 68%; animation-duration: 14s; animation-delay: -4s; }
-        .sakura-petal:nth-child(8) { left: 86%; width: 8px; height: 6px; animation-duration: 18s; animation-delay: -10s; }
-
-        @keyframes petalFall {
-            0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.42; }
-            85% { opacity: 0.32; }
-            100% { transform: translate3d(-40px, 110vh, 0) rotate(320deg); opacity: 0; }
+            animation: floatOrb2 20s ease-in-out infinite alternate;
         }
 
         @keyframes floatOrb1 {
             0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(6%, 8%, 0) scale(1.08); }
+            100% { transform: translate3d(5%, 7%, 0) scale(1.07); }
         }
 
         @keyframes floatOrb2 {
             0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(-7%, 8%, 0) scale(1.06); }
-        }
-
-        @keyframes floatOrb3 {
-            0% { transform: translate3d(0, 0, 0) scale(1); }
-            100% { transform: translate3d(5%, -8%, 0) scale(1.09); }
+            100% { transform: translate3d(-6%, -6%, 0) scale(1.06); }
         }
 
         /* Mobile-first App Width */
@@ -234,13 +148,14 @@
         .latest-dac-banner,
         .scroll-strip,
         .toolbar-glass,
+        .pagination-bar,
         .messages-container,
         #filterNoMatch {
             width: 100%;
             max-width: 760px;
         }
 
-        /* Sticky Anime HUD Header */
+        /* Sticky 3D Cyber HUD Header */
         .header {
             position: sticky;
             top: max(0.45rem, env(safe-area-inset-top));
@@ -249,48 +164,43 @@
             justify-content: space-between;
             align-items: center;
             gap: 0.6rem;
-            padding: 0.7rem 0.85rem;
-            margin-bottom: 0.7rem;
+            padding: 0.72rem 0.9rem;
+            margin-bottom: 0.75rem;
             border-radius: 20px;
             background: var(--glass-header);
-            backdrop-filter: blur(30px) saturate(195%);
-            -webkit-backdrop-filter: blur(30px) saturate(195%);
-            border: 1.5px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-3d-card);
         }
 
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.65rem;
             min-width: 0;
         }
 
         .brand-icon {
-            width: 38px;
-            height: 38px;
+            width: 39px;
+            height: 39px;
             flex-shrink: 0;
-            border-radius: 12px;
+            border-radius: 13px;
             display: grid;
             place-items: center;
             background: var(--accent-gradient);
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            box-shadow: 0 6px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow: 0 4px 0 rgba(30, 27, 75, 0.8), 0 8px 18px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
             color: var(--accent-btn-text);
+            transform: perspective(300px) rotateX(6deg);
         }
 
-        .brand-icon svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        .brand-text {
-            min-width: 0;
-        }
+        .brand-icon svg { width: 20px; height: 20px; }
+        .brand-text { min-width: 0; }
 
         .header h1 {
             font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             font-weight: 700;
             letter-spacing: -0.02em;
             line-height: 1.15;
@@ -307,7 +217,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 0.16rem 0.46rem;
+            padding: 0.16rem 0.48rem;
             border-radius: var(--radius-pill);
             font-size: 0.6rem;
             font-weight: 800;
@@ -316,16 +226,16 @@
             color: var(--accent-btn-text);
             background: var(--accent-gradient);
             border: 1px solid rgba(255, 255, 255, 0.5);
-            box-shadow: 0 4px 12px var(--accent-glow);
+            box-shadow: 0 3px 10px var(--accent-glow);
             line-height: 1;
             flex-shrink: 0;
         }
 
         .brand-subtitle {
-            font-size: 0.67rem;
-            font-weight: 600;
-            color: var(--accent-secondary);
-            letter-spacing: 0.04em;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            letter-spacing: 0.06em;
             text-transform: uppercase;
             margin-top: 2px;
         }
@@ -333,7 +243,7 @@
         .header-actions {
             display: flex;
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.42rem;
             flex-shrink: 0;
         }
 
@@ -342,7 +252,7 @@
             align-items: center;
             gap: 0.32rem;
             min-height: 36px;
-            padding: 0.4rem 0.78rem;
+            padding: 0.4rem 0.82rem;
             border-radius: var(--radius-pill);
             font-size: 0.74rem;
             font-weight: 700;
@@ -350,13 +260,16 @@
             color: var(--accent-btn-text);
             background: var(--accent-gradient);
             border: 1px solid rgba(255, 255, 255, 0.45);
-            box-shadow: 0 5px 14px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+            box-shadow: var(--shadow-3d-btn);
             white-space: nowrap;
             cursor: pointer;
-            transition: transform 0.18s ease, filter 0.18s ease;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
-        .admin-nav-btn:active { transform: scale(0.95); }
+        .admin-nav-btn:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 2px 0 rgba(30, 27, 75, 0.85), 0 4px 10px var(--accent-glow);
+        }
         .admin-nav-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
         .status-badge {
@@ -401,24 +314,43 @@
             50% { opacity: 0.45; transform: scale(1.25); }
         }
 
-        /* Compact 3-Column Bento Stats for Phones */
+        /* 3D Bento Stats */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 0.55rem;
-            margin-bottom: 0.65rem;
+            gap: 0.6rem;
+            margin-bottom: 0.72rem;
+            perspective: 900px;
         }
 
         .stat-card {
             position: relative;
-            border-radius: 17px;
-            padding: 0.78rem 0.68rem;
-            background: var(--glass-bg);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
+            border-radius: 18px;
+            padding: 0.82rem 0.72rem;
+            background: var(--surface-3d);
             border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: var(--shadow-3d-card);
             overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        @media (hover: hover) {
+            .stat-card:hover {
+                transform: translateY(-3px) rotateX(2.5deg);
+                border-color: rgba(125, 211, 252, 0.42);
+            }
+        }
+
+        .stat-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 14%;
+            right: 14%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            opacity: 0.72;
         }
 
         .stat-top {
@@ -430,20 +362,22 @@
         }
 
         .stat-icon {
-            width: 26px;
-            height: 26px;
-            border-radius: 8px;
+            width: 28px;
+            height: 28px;
+            border-radius: 9px;
             display: grid;
             place-items: center;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(56, 189, 248, 0.12);
             border: 1px solid var(--glass-border);
-            color: var(--accent-secondary);
+            color: var(--accent-primary);
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
 
         .stat-card.highlight .stat-icon {
-            color: var(--accent-btn-text);
-            background: var(--accent-gradient);
-            border-color: rgba(255, 255, 255, 0.5);
+            color: #ffffff;
+            background: var(--dac-gradient);
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 4px 12px var(--dac-glow);
         }
 
         .stat-icon svg { width: 13px; height: 13px; }
@@ -451,16 +385,16 @@
         .stat-pill-tag {
             font-size: 0.56rem;
             font-weight: 800;
-            color: var(--accent-primary-soft);
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid var(--glass-border);
-            padding: 0.12rem 0.38rem;
+            color: var(--accent-dac-soft);
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            padding: 0.12rem 0.4rem;
             border-radius: var(--radius-pill);
             white-space: nowrap;
         }
 
         .stat-card h3 {
-            font-size: 0.66rem;
+            font-size: 0.67rem;
             font-weight: 600;
             color: var(--text-secondary);
             margin-bottom: 0.14rem;
@@ -471,39 +405,61 @@
 
         .stat-card .value {
             font-family: 'Space Grotesk', system-ui, sans-serif;
-            font-size: clamp(1.35rem, 4.5vw, 1.95rem);
+            font-size: clamp(1.38rem, 4.5vw, 1.98rem);
             font-weight: 700;
             line-height: 1.05;
             color: #ffffff;
             font-variant-numeric: tabular-nums;
+            text-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
         }
 
         .stat-card.highlight {
-            border-color: var(--accent-primary);
-            box-shadow: 0 12px 28px -12px var(--accent-glow), inset 0 1px 0 var(--glass-highlight);
+            background: var(--surface-3d-dac);
+            border-color: rgba(244, 63, 94, 0.48);
+            box-shadow: 0 14px 30px -12px var(--dac-glow), 0 4px 0 rgba(18, 6, 16, 0.9), inset 0 1px 0 rgba(255, 210, 225, 0.24);
+        }
+
+        .stat-card.highlight::before {
+            background: linear-gradient(90deg, transparent, var(--accent-dac), transparent);
         }
 
         .stat-card.highlight .value {
-            background: var(--accent-gradient);
+            background: var(--dac-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        /* Latest DAC Hero Banner */
+        /* 3D Holographic Latest DAC Hero Banner */
         .latest-dac-banner {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 0.75rem;
-            padding: 0.78rem 0.9rem;
-            margin-bottom: 0.65rem;
+            padding: 0.82rem 0.95rem;
+            margin-bottom: 0.7rem;
             border-radius: 18px;
-            background: linear-gradient(135deg, rgba(255, 71, 145, 0.18) 0%, rgba(18, 16, 38, 0.85) 55%, rgba(34, 211, 238, 0.14) 100%);
-            border: 1.5px solid var(--accent-primary);
-            box-shadow: 0 12px 30px -10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
-            animation: cardPop 0.3s ease;
+            background: var(--surface-3d-dac);
+            border: 1.5px solid rgba(251, 113, 133, 0.56);
+            box-shadow: 0 14px 32px -12px var(--dac-glow), 0 4px 0 rgba(20, 6, 18, 0.9), inset 0 1px 0 rgba(255, 220, 232, 0.28);
+            animation: card3dIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .latest-dac-banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            width: 45%;
+            background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.08) 50%, transparent 80%);
+            transform: translateX(-140%);
+            animation: holoSweep 5.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes holoSweep {
+            0%, 60% { transform: translateX(-140%); }
+            100% { transform: translateX(320%); }
         }
 
         .latest-dac-banner.hidden { display: none; }
@@ -511,6 +467,8 @@
         .latest-dac-info {
             min-width: 0;
             flex: 1;
+            position: relative;
+            z-index: 1;
         }
 
         .latest-dac-tag {
@@ -520,18 +478,18 @@
             font-size: 0.62rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--accent-secondary);
+            letter-spacing: 0.07em;
+            color: var(--accent-dac-soft);
             margin-bottom: 0.18rem;
         }
 
         .latest-dac-code {
             font-family: 'JetBrains Mono', ui-monospace, monospace;
-            font-size: 1.32rem;
+            font-size: 1.35rem;
             font-weight: 800;
             letter-spacing: 0.08em;
             color: #ffffff;
-            text-shadow: 0 0 14px var(--accent-glow);
+            text-shadow: 0 2px 14px var(--dac-glow);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -547,21 +505,27 @@
         }
 
         .latest-dac-copy-btn {
+            position: relative;
+            z-index: 1;
             min-height: 42px;
-            padding: 0.55rem 1rem;
+            padding: 0.55rem 1.05rem;
             border-radius: var(--radius-pill);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            background: var(--accent-gradient);
-            color: var(--accent-btn-text);
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            background: var(--dac-gradient);
+            color: #ffffff;
             font-family: inherit;
             font-size: 0.8rem;
             font-weight: 800;
             cursor: pointer;
             flex-shrink: 0;
-            box-shadow: 0 6px 18px var(--accent-glow);
+            box-shadow: 0 4px 0 rgba(120, 12, 42, 0.85), 0 8px 18px var(--dac-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
-        .latest-dac-copy-btn:active { transform: scale(0.95); }
+        .latest-dac-copy-btn:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 2px 0 rgba(120, 12, 42, 0.85);
+        }
 
         /* Horizontal Scroll Chip Strips (Phone-friendly, zero wrapping clutter) */
         .scroll-strip {
@@ -584,18 +548,19 @@
             align-items: center;
             gap: 0.35rem;
             min-height: 34px;
-            padding: 0.32rem 0.72rem;
+            padding: 0.32rem 0.75rem;
             border-radius: var(--radius-pill);
             font-family: inherit;
             font-size: 0.73rem;
             font-weight: 600;
             color: var(--text-secondary);
-            background: var(--glass-bg);
+            background: var(--surface-3d);
             border: 1px solid var(--glass-border-soft);
+            box-shadow: 0 3px 0 rgba(5, 8, 20, 0.85);
             white-space: nowrap;
             flex-shrink: 0;
             cursor: pointer;
-            transition: all 0.18s ease;
+            transition: transform 0.15s ease, border-color 0.15s ease;
         }
 
         .chip-btn.active {
@@ -603,10 +568,10 @@
             background: var(--accent-gradient);
             border-color: rgba(255, 255, 255, 0.48);
             font-weight: 700;
-            box-shadow: 0 4px 12px var(--accent-glow);
+            box-shadow: 0 3px 0 rgba(30, 27, 75, 0.85), 0 6px 14px var(--accent-glow);
         }
 
-        .chip-btn:active { transform: scale(0.95); }
+        .chip-btn:active { transform: translateY(1px) scale(0.96); }
 
         .db-pill-dot {
             width: 7px;
@@ -621,33 +586,37 @@
 
         .device-select {
             appearance: none;
-            min-height: 34px;
-            padding: 0.32rem 0.75rem;
-            border-radius: var(--radius-pill);
+            width: 100%;
+            min-height: 42px;
+            padding: 0.5rem 0.85rem;
+            border-radius: 13px;
             font-family: inherit;
-            font-size: 0.73rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--text-primary);
-            background: rgba(10, 10, 20, 0.78);
+            background: rgba(6, 10, 22, 0.86);
             border: 1px solid var(--glass-border);
             outline: none;
-            flex-shrink: 0;
-            max-width: 170px;
+            cursor: pointer;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
         }
 
-        /* Mobile-First Toolbar */
+        .device-select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+        }
+
+        /* 3D Toolbar Control Deck */
         .toolbar-glass {
             display: flex;
             flex-direction: column;
-            gap: 0.5rem;
-            padding: 0.6rem;
-            margin-bottom: 0.75rem;
+            gap: 0.52rem;
+            padding: 0.65rem;
+            margin-bottom: 0.72rem;
             border-radius: 20px;
-            background: var(--glass-bg);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
+            background: var(--surface-3d);
             border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: var(--shadow-3d-card);
         }
 
         .toolbar-top-row {
@@ -663,8 +632,9 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             padding: 3px;
             border-radius: 13px;
-            background: rgba(0, 0, 0, 0.36);
+            background: rgba(4, 7, 17, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
             flex: 1 1 200px;
         }
 
@@ -681,14 +651,14 @@
             border-radius: 10px;
             cursor: pointer;
             white-space: nowrap;
-            transition: all 0.2s ease;
+            transition: transform 0.16s ease, background 0.16s ease;
         }
 
         .seg-btn.active {
             color: var(--accent-btn-text);
             background: var(--accent-gradient);
             font-weight: 700;
-            box-shadow: 0 3px 10px var(--accent-glow);
+            box-shadow: 0 3px 0 rgba(30, 27, 75, 0.75), 0 4px 12px var(--accent-glow);
         }
 
         .utility-actions {
@@ -707,30 +677,32 @@
             align-items: center;
             gap: 0.28rem;
             min-height: 38px;
-            padding: 0.38rem 0.68rem;
+            padding: 0.38rem 0.7rem;
             border-radius: 12px;
             border: 1px solid var(--glass-border-soft);
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text-secondary);
             font-family: inherit;
             font-size: 0.72rem;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
+            box-shadow: 0 3px 0 rgba(4, 7, 17, 0.8);
+            transition: transform 0.15s ease, border-color 0.15s ease;
         }
 
         .util-btn.active {
-            color: var(--accent-secondary);
-            border-color: var(--accent-secondary);
-            background: rgba(34, 211, 238, 0.14);
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+            background: rgba(56, 189, 248, 0.14);
         }
 
         .util-btn.danger:active {
             color: #fda4af;
-            border-color: rgba(255, 69, 58, 0.45);
+            border-color: rgba(255, 77, 109, 0.5);
         }
 
-        .util-btn:active { transform: scale(0.95); }
+        .util-btn:active { transform: translateY(1px) scale(0.96); }
 
         .toolbar-inputs-row {
             display: grid;
@@ -740,7 +712,7 @@
 
         @media (min-width: 640px) {
             .toolbar-inputs-row {
-                grid-template-columns: 1.4fr 1fr;
+                grid-template-columns: 1.25fr 1fr 0.85fr;
             }
         }
 
@@ -822,31 +794,37 @@
 
         .message-card {
             position: relative;
-            background: var(--glass-bg);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
+            background: var(--surface-3d);
             border: 1px solid var(--glass-border);
             border-radius: 19px;
-            padding: 0.92rem;
-            animation: cardPop 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            padding: 0.94rem;
+            animation: card3dIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: var(--shadow-3d-card);
             overflow: hidden;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        @media (hover: hover) {
+            .message-card:hover {
+                transform: perspective(900px) translateY(-2px) rotateX(1deg);
+                border-color: rgba(125, 211, 252, 0.4);
+            }
         }
 
         .message-card.dac-highlight {
-            border-color: var(--accent-primary);
-            background: linear-gradient(155deg, rgba(255, 71, 145, 0.18) 0%, rgba(20, 15, 38, 0.8) 60%, rgba(251, 191, 36, 0.08) 100%);
-            box-shadow: 0 14px 32px -12px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+            border-color: rgba(251, 113, 133, 0.56);
+            background: var(--surface-3d-dac);
+            box-shadow: 0 14px 30px -12px var(--dac-glow), 0 4px 0 rgba(20, 6, 18, 0.9), inset 0 1px 0 rgba(255, 215, 228, 0.24);
         }
 
         .message-card.kw-highlight:not(.dac-highlight) {
-            border-color: var(--accent-secondary);
-            box-shadow: 0 14px 30px -12px rgba(34, 211, 238, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+            border-color: var(--accent-primary);
+            box-shadow: 0 14px 28px -12px rgba(56, 189, 248, 0.28), 0 4px 0 rgba(5, 8, 20, 0.9), inset 0 1px 0 rgba(186, 230, 253, 0.25);
         }
 
-        @keyframes cardPop {
-            from { opacity: 0; transform: translateY(-10px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes card3dIn {
+            from { opacity: 0; transform: perspective(900px) rotateX(-7deg) translateY(12px) scale(0.975); }
+            to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0) scale(1); }
         }
 
         .msg-header {
@@ -888,9 +866,9 @@
         }
 
         .message-card.dac-highlight .sender-avatar {
-            background: var(--accent-gradient);
+            background: var(--dac-gradient);
             border-color: rgba(255, 255, 255, 0.55);
-            color: var(--accent-btn-text);
+            color: #ffffff;
         }
 
         .msg-sender svg { width: 14px; height: 14px; }
@@ -907,14 +885,14 @@
         }
 
         .dac-badge {
-            color: var(--accent-btn-text);
-            background: var(--accent-gradient);
-            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            background: var(--dac-gradient);
+            border: 1px solid rgba(255, 255, 255, 0.5);
         }
 
         .kw-badge {
             color: #032028;
-            background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
+            background: linear-gradient(135deg, #bae6fd 0%, #38bdf8 100%);
         }
 
         .msg-meta {
@@ -998,7 +976,7 @@
             font-family: 'JetBrains Mono', ui-monospace, monospace;
             font-weight: 800;
             color: #ffffff;
-            background: rgba(255, 71, 145, 0.25);
+            background: rgba(56, 189, 248, 0.22);
             border-bottom: 1.5px solid var(--accent-primary);
             padding: 0.04rem 0.28rem;
             border-radius: 5px;
@@ -1019,19 +997,28 @@
             align-items: center;
             gap: 0.35rem;
             min-height: 38px;
-            padding: 0.38rem 0.85rem;
+            padding: 0.38rem 0.9rem;
             border-radius: var(--radius-pill);
-            border: 1px solid rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.48);
             background: var(--accent-gradient);
             color: var(--accent-btn-text);
             font-family: 'JetBrains Mono', ui-monospace, monospace;
             font-size: 0.78rem;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 6px 16px var(--accent-glow);
+            box-shadow: var(--shadow-3d-btn);
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
         }
 
-        .otp-copy-btn:active { transform: scale(0.95); }
+        .message-card.dac-highlight .otp-copy-btn {
+            background: var(--dac-gradient);
+            box-shadow: 0 4px 0 rgba(120, 12, 42, 0.85), 0 8px 18px var(--dac-glow), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .otp-copy-btn:active {
+            transform: translateY(2px) scale(0.97);
+            box-shadow: 0 2px 0 rgba(30, 27, 75, 0.85);
+        }
 
         .copy-pill-btn {
             appearance: none;
@@ -1039,16 +1026,20 @@
             align-items: center;
             gap: 0.35rem;
             min-height: 38px;
-            padding: 0.38rem 0.82rem;
+            padding: 0.38rem 0.84rem;
             border-radius: var(--radius-pill);
             border: 1px solid var(--glass-border);
-            background: rgba(255, 255, 255, 0.09);
+            background: rgba(255, 255, 255, 0.08);
             color: var(--text-secondary);
             font-family: inherit;
             font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
+            box-shadow: 0 3px 0 rgba(4, 7, 17, 0.82);
+            transition: transform 0.14s ease;
         }
+
+        .copy-pill-btn:active { transform: translateY(1px) scale(0.97); }
 
         .copy-pill-btn.copied,
         .otp-copy-btn.copied {
@@ -1075,11 +1066,9 @@
             text-align: center;
             padding: 2.6rem 1.2rem;
             color: var(--text-secondary);
-            background: var(--glass-bg);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
+            background: var(--surface-3d);
             border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow);
+            box-shadow: var(--shadow-3d-card);
             border-radius: var(--radius-xl);
         }
 
@@ -1207,22 +1196,102 @@
             box-shadow: 0 10px 26px var(--accent-glow);
         }
 
+        /* Pagination Bar (50 SMS per page) */
+        .pagination-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.58rem 0.82rem;
+            border-radius: 18px;
+            background: var(--surface-3d);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow-3d-card);
+        }
+
+        #paginationTop { margin-bottom: 0.65rem; }
+        #paginationBottom { margin-top: 0.75rem; }
+        .pagination-bar.hidden { display: none; }
+
+        .pagination-info {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .pagination-info strong {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.32rem;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 34px;
+            min-width: 34px;
+            padding: 0.3rem 0.68rem;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--glass-border-soft);
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 3px 0 rgba(4, 7, 17, 0.82);
+            transition: transform 0.14s ease, background 0.14s ease;
+        }
+
+        .page-btn.active {
+            color: var(--accent-btn-text);
+            background: var(--accent-gradient);
+            border-color: rgba(255, 255, 255, 0.48);
+            box-shadow: 0 3px 0 rgba(30, 27, 75, 0.85), 0 6px 14px var(--accent-glow);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.38;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .page-btn:not(:disabled):active { transform: translateY(1px) scale(0.95); }
+
+        .page-ellipsis {
+            color: var(--text-tertiary);
+            font-size: 0.76rem;
+            padding: 0 0.2rem;
+            user-select: none;
+        }
+
         body.url-locked .header,
         body.url-locked .stats-grid,
         body.url-locked .latest-dac-banner,
         body.url-locked .scroll-strip,
         body.url-locked .toolbar-glass,
+        body.url-locked .pagination-bar,
         body.url-locked .messages-container,
         body.url-locked #filterNoMatch {
             display: none !important;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .anime-orb,
-            .sakura-petal,
+            .cyber-orb,
             .status-dot,
             .message-card,
-            .latest-dac-banner {
+            .latest-dac-banner,
+            .latest-dac-banner::after {
                 animation: none !important;
                 transition: none !important;
             }
@@ -1231,16 +1300,10 @@
 </head>
 <body class="url-locked">
 
-    <div class="anime-backdrop" aria-hidden="true">
-        <div class="anime-grid"></div>
-        <div class="anime-speedlines"></div>
-        <div class="anime-orb orb-1"></div>
-        <div class="anime-orb orb-2"></div>
-        <div class="anime-orb orb-3"></div>
-        <span class="sakura-petal"></span>
-        <span class="sakura-petal"></span>
-        <span class="sakura-petal"></span>
-        <span class="sakura-petal"></span>
+    <div class="cyber-backdrop" aria-hidden="true">
+        <div class="cyber-grid-3d"></div>
+        <div class="cyber-orb orb-1"></div>
+        <div class="cyber-orb orb-2"></div>
     </div>
 
     <div id="offlineOverlay" class="checking">
@@ -1262,7 +1325,7 @@
             </div>
             <div class="brand-text">
                 <h1>Live SMS <span class="v2-badge">V2</span></h1>
-                <div class="brand-subtitle">Neo-Anime Live Feed</div>
+                <div class="brand-subtitle">3D Cyber Live Feed</div>
             </div>
         </div>
         <div class="header-actions">
@@ -1325,15 +1388,6 @@
         <button type="button" id="latestDacCopyBtn" class="latest-dac-copy-btn" onclick="copyLatestDacCode()">Copy Code</button>
     </section>
 
-    <div id="themeAndFilterStrip" class="scroll-strip">
-        <button type="button" class="chip-btn active" data-theme-choice="sakura" onclick="setAnimeTheme('sakura')">Sakura</button>
-        <button type="button" class="chip-btn" data-theme-choice="shonen" onclick="setAnimeTheme('shonen')">Shonen Gold</button>
-        <button type="button" class="chip-btn" data-theme-choice="mecha" onclick="setAnimeTheme('mecha')">Mecha Mint</button>
-        <select id="deviceFilterSelect" class="device-select" onchange="handleDeviceFilterChange()" aria-label="Filter by device">
-            <option value="all">All Devices</option>
-        </select>
-    </div>
-
     <div id="dbPills" class="scroll-strip hidden"></div>
 
     <div class="toolbar-glass">
@@ -1366,8 +1420,13 @@
                 </svg>
                 <input type="text" id="keywordInput" class="search-input" placeholder="Highlight keywords (e.g. OTP, HDFC)" oninput="handleKeywordInput()" autocomplete="off" spellcheck="false">
             </div>
+            <select id="deviceFilterSelect" class="device-select" onchange="handleDeviceFilterChange()" aria-label="Filter by device">
+                <option value="all">All Devices</option>
+            </select>
         </div>
     </div>
+
+    <nav id="paginationTop" class="pagination-bar hidden" aria-label="SMS Pagination Top"></nav>
 
     <main class="messages-container" id="messagesList">
         <div id="emptyState" class="empty-state">
@@ -1380,6 +1439,8 @@
             <p>Only live SMS arriving after session start will appear here with 1-tap OTP copy.</p>
         </div>
     </main>
+
+    <nav id="paginationBottom" class="pagination-bar hidden" aria-label="SMS Pagination Bottom"></nav>
 
     <div id="filterNoMatch" class="empty-state hidden" style="margin-top: 0.35rem;">
         <div class="empty-icon-orb" aria-hidden="true">
@@ -1399,7 +1460,6 @@
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script>
-        const THEME_STORAGE_KEY = 'sms_v2_anime_theme';
         const COMPACT_STORAGE_KEY = 'sms_v2_compact_mode';
         const KEYWORDS_STORAGE_KEY = 'sms_v2_custom_keywords';
         const SOUND_STORAGE_KEY = 'sms_v2_sound_enabled';
@@ -1407,9 +1467,17 @@
 
         const PUSH_ID_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
         const MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
+        const MAX_DEVICE_FUTURE_SKEW_MS = 15 * 60 * 1000;
         const STALE_SESSION_GRACE_MS = 120000;
+        const PAGE_SIZE = 50;
+        const MAX_STORED_MESSAGES = 5000;
 
         let dbStates = [];
+        let allMessages = [];
+        let currentPage = 1;
+        let globalMsgSeq = 0;
+        let renderFeedTimer = null;
+        let deviceRefreshTimer = null;
         let hasInitiallyUnlocked = false;
         let currentOverlayState = 'checking';
         let viewerId = "Viewer_" + Math.floor(Math.random() * 90000 + 10000);
@@ -1448,16 +1516,6 @@
             return String(str).replace(/[&<>"']/g, s => ({
                 '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
             }[s]));
-        }
-
-        function setAnimeTheme(themeName) {
-            const allowed = ['sakura', 'shonen', 'mecha'];
-            const next = allowed.includes(themeName) ? themeName : 'sakura';
-            document.documentElement.setAttribute('data-theme', next);
-            try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
-            document.querySelectorAll('[data-theme-choice]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.themeChoice === next);
-            });
         }
 
         function toggleCompactMode(forceVal) {
@@ -1648,13 +1706,14 @@
             }
             const { pushTs, numTs, isoTs, looseTs } = extractMessageTimestamps(msgKey, msgData);
             const now = getEffectiveServerNow(dbState);
-            if ((pushTs && pushTs > now + MAX_FUTURE_SKEW_MS)
-                || (numTs && numTs > now + MAX_FUTURE_SKEW_MS)
-                || (isoTs && isoTs > now + MAX_FUTURE_SKEW_MS)
+            const pushSkewLimit = (dbState && dbState.serverTimeOffsetKnown) ? MAX_FUTURE_SKEW_MS : MAX_DEVICE_FUTURE_SKEW_MS;
+            if ((pushTs && pushTs > now + pushSkewLimit)
+                || (numTs && numTs > now + MAX_DEVICE_FUTURE_SKEW_MS)
+                || (isoTs && isoTs > now + MAX_DEVICE_FUTURE_SKEW_MS)
                 || (looseTs && looseTs > now + 26 * 3600 * 1000)) {
                 return { bucket: 'time', reason: 'future_timestamp' };
             }
-            const sessionTs = (dbState && (dbState.sessionStartTs || decodeFirebasePushTimestamp(dbState.sessionStartKey))) || 0;
+            const sessionTs = (dbState && (decodeFirebasePushTimestamp(dbState.sessionStartKey) || dbState.sessionStartTs)) || 0;
             if (sessionTs) {
                 if ((numTs && numTs < sessionTs - STALE_SESSION_GRACE_MS)
                     || (isoTs && isoTs < sessionTs - STALE_SESSION_GRACE_MS)
@@ -1680,48 +1739,48 @@
                 d.totalCount = 0;
                 d.dacCount = 0;
                 d.dacDevices.clear();
+                if (d.acceptedMessages && d.acceptedMessages.size > 0) {
+                    d.acceptedMessages.forEach(entry => {
+                        d.totalCount++;
+                        if (entry.isDac && entry.deviceId && !d.dacDevices.has(entry.deviceId)) {
+                            d.dacDevices.add(entry.deviceId);
+                            d.dacCount++;
+                        }
+                    });
+                }
             });
             let nextLatestDac = null;
-            document.querySelectorAll('#messagesList .message-card').forEach(card => {
-                const sIdx = Number(card.dataset.serverIndex);
-                const dbState = dbStates[sIdx];
-                const devId = card.dataset.deviceId || '';
-                const isDac = card.classList.contains('dac-highlight');
-                const ts = Number(card.dataset.timestamp || 0);
-                if (dbState) {
-                    dbState.totalCount++;
-                    if (isDac && devId && !dbState.dacDevices.has(devId)) {
-                        dbState.dacDevices.add(devId);
-                        dbState.dacCount++;
-                    }
-                }
-                if (isDac && (!nextLatestDac || ts >= nextLatestDac.ts)) {
+            allMessages.forEach(item => {
+                if (item.isDac && (!nextLatestDac || item.ts > nextLatestDac.ts || (item.ts === nextLatestDac.ts && item.seq > nextLatestDac.seq))) {
                     nextLatestDac = {
-                        code: card.dataset.otpCode || '',
-                        rawBody: card.dataset.rawBody || '',
-                        sender: card.dataset.sender || 'Unknown',
-                        deviceId: devId,
-                        ts,
-                        receivedAt: Number(card.dataset.receivedAt || Date.now())
+                        code: item.otpCode || '',
+                        rawBody: item.body || '',
+                        sender: item.sender || 'Unknown',
+                        deviceId: item.deviceId,
+                        ts: item.ts,
+                        receivedAt: item.receivedAt,
+                        seq: item.seq
                     };
                 }
             });
             updateLatestDacBanner(nextLatestDac);
-            const remaining = document.querySelectorAll('#messagesList .message-card').length;
-            const emptyState = document.getElementById('emptyState');
-            if (emptyState) emptyState.style.display = remaining === 0 ? '' : 'none';
             updateGlobalStats();
-            updateFilterNoMatchState();
+            renderCurrentPage();
         }
 
         function purgeBroadcastCards(sig) {
             let removed = 0;
-            document.querySelectorAll('#messagesList .message-card').forEach(card => {
-                if (card.dataset.broadcastSig === sig) {
-                    card.remove();
-                    removed++;
+            dbStates.forEach(d => {
+                if (!d.acceptedMessages) return;
+                for (const [k, entry] of d.acceptedMessages.entries()) {
+                    if (entry.broadcastSig === sig) {
+                        d.acceptedMessages.delete(k);
+                    }
                 }
             });
+            const beforeLen = allMessages.length;
+            allMessages = allMessages.filter(item => item.broadcastSig !== sig);
+            removed = beforeLen - allMessages.length;
             if (removed > 0) {
                 blockedSpamCount += removed;
                 spamReasonStats.broadcast += removed;
@@ -1732,8 +1791,10 @@
 
         function getBroadcastThreshold(sig, bodyRaw) {
             const hasUrlOrHandle = /(?:https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/|tinyurl\.com\/|@[a-z0-9_]{4,})/i.test(sig);
-            const hasOtpOrDac = Boolean(extractOtpCode(bodyRaw)) || /\bdac\b/i.test(sig);
-            return hasUrlOrHandle ? 2 : (hasOtpOrDac ? 4 : 3);
+            const hasDac = /\bdac\b/i.test(sig);
+            if (hasDac && !hasUrlOrHandle) return Infinity;
+            const hasOtp = Boolean(extractOtpCode(bodyRaw));
+            return hasUrlOrHandle ? 2 : (hasOtp ? 6 : 3);
         }
 
         function isCrossDeviceBroadcastSpam(deviceId, bodyRaw) {
@@ -1786,23 +1847,21 @@
             try { localStorage.setItem(SPAM_FILTER_STORAGE_KEY, antiSpamEnabled ? '1' : '0'); } catch (e) {}
             if (antiSpamEnabled) {
                 let removed = 0;
-                const cards = Array.from(document.querySelectorAll('#messagesList .message-card'));
                 const sigDevices = new Map();
-                cards.forEach(card => {
-                    const sig = card.dataset.broadcastSig || '';
+                allMessages.forEach(item => {
+                    const sig = item.broadcastSig || '';
                     if (sig.length >= 20) {
                         if (!sigDevices.has(sig)) sigDevices.set(sig, new Set());
-                        sigDevices.get(sig).add(card.dataset.deviceId || '');
+                        sigDevices.get(sig).add(item.deviceId || '');
                     }
                 });
 
-                cards.forEach(card => {
-                    const body = card.dataset.rawBody || '';
-                    const sig = card.dataset.broadcastSig || '';
-                    const issue = classifySenderOrContentSpam(card.dataset.sender || '', body);
-                    const rawTs = Number(card.dataset.rawTimestamp || 0);
-                    const sIdx = Number(card.dataset.serverIndex);
-                    const dbState = dbStates[sIdx];
+                const kept = [];
+                allMessages.forEach(item => {
+                    const body = item.body || '';
+                    const sig = item.broadcastSig || '';
+                    const issue = classifySenderOrContentSpam(item.sender || '', body);
+                    const dbState = dbStates[item.dbStateIndex];
 
                     let broadcastBad = false;
                     if (sig.length >= 20 && sigDevices.has(sig)) {
@@ -1820,19 +1879,25 @@
                         }
                     }
 
-                    const msgKey = card.dataset.msgKey || '';
-                    const timeIssue = classifyTimestampAnomaly(dbState, msgKey, { timestamp: rawTs, date: card.dataset.timeStr || '' });
+                    const timeIssue = classifyTimestampAnomaly(dbState, item.msgKey || '', { timestamp: item.rawTs, date: item.timeStr || '' });
                     if (issue || timeIssue || broadcastBad) {
-                        card.remove();
+                        if (dbState && dbState.acceptedMessages && item.acceptId) {
+                            dbState.acceptedMessages.delete(item.acceptId);
+                        }
                         removed++;
                         if (issue) spamReasonStats[issue.bucket]++;
                         else if (timeIssue) spamReasonStats.time++;
                         else spamReasonStats.broadcast++;
+                    } else {
+                        kept.push(item);
                     }
                 });
+                allMessages = kept;
                 if (removed > 0) {
                     blockedSpamCount += removed;
                     rebuildDerivedStatsAndBanner();
+                } else {
+                    renderCurrentPage();
                 }
                 showCopyToast(removed > 0 ? `Spam Guard On (${removed} removed)` : 'Spam Guard enabled');
             } else {
@@ -2024,7 +2089,7 @@
             if (label) label.textContent = 'Copied';
             setTimeout(() => {
                 btn.classList.remove('copied');
-                if (label) label.textContent = 'Copy';
+                if (label) label.textContent = 'Copy SMS';
             }, 1400);
         }
 
@@ -2045,21 +2110,26 @@
             document.getElementById('filterDacBtn').classList.toggle('active', activeFilterMode === 'dac');
             document.getElementById('filterKwBtn').classList.toggle('active', activeFilterMode === 'kw');
             const list = document.getElementById('messagesList');
-            list.classList.toggle('filter-dac-only', activeFilterMode === 'dac');
-            list.classList.toggle('filter-kw-only', activeFilterMode === 'kw');
-            updateFilterNoMatchState();
+            if (list) {
+                list.classList.toggle('filter-dac-only', activeFilterMode === 'dac');
+                list.classList.toggle('filter-kw-only', activeFilterMode === 'kw');
+            }
+            currentPage = 1;
+            renderCurrentPage();
         }
 
         function setServerFilter(serverIdx) {
             activeServerFilter = serverIdx;
+            currentPage = 1;
             renderDbPills();
-            applyAllCardFilters();
+            renderCurrentPage();
         }
 
         function handleDeviceFilterChange() {
             const sel = document.getElementById('deviceFilterSelect');
             activeDeviceFilter = sel ? sel.value : 'all';
-            applyAllCardFilters();
+            currentPage = 1;
+            renderCurrentPage();
         }
 
         function updateDeviceFilterOptions() {
@@ -2083,15 +2153,21 @@
             return customKeywords.length > 0 && customKeywords.some(kw => textLower.includes(kw));
         }
 
+        function isMessageMatchingFilters(item) {
+            if (activeSearchQuery && !(item.searchHaystack || '').includes(activeSearchQuery)) return false;
+            if (activeServerFilter !== 'all' && String(item.dbStateIndex) !== String(activeServerFilter)) return false;
+            if (activeDeviceFilter !== 'all' && item.deviceId !== activeDeviceFilter) return false;
+            if (activeFilterMode === 'dac' && !item.isDac) return false;
+            if (activeFilterMode === 'kw' && !matchesCustomKeywords(item.searchHaystack || '')) return false;
+            return true;
+        }
+
+        function getFilteredMessages() {
+            return allMessages.filter(isMessageMatchingFilters);
+        }
+
         function applyFiltersToCard(card) {
             const haystack = card.dataset.search || '';
-            const searchPass = !activeSearchQuery || haystack.includes(activeSearchQuery);
-            card.classList.toggle('search-hidden', !searchPass);
-
-            const serverPass = activeServerFilter === 'all' || card.dataset.serverIndex === String(activeServerFilter);
-            const devicePass = activeDeviceFilter === 'all' || card.dataset.deviceId === activeDeviceFilter;
-            card.classList.toggle('facet-hidden', !(serverPass && devicePass));
-
             const kwMatched = matchesCustomKeywords(haystack);
             card.classList.toggle('kw-highlight', kwMatched);
             const kwBadge = card.querySelector('.kw-badge');
@@ -2099,8 +2175,7 @@
         }
 
         function applyAllCardFilters() {
-            document.querySelectorAll('#messagesList .message-card').forEach(applyFiltersToCard);
-            updateFilterNoMatchState();
+            renderCurrentPage();
         }
 
         function handleSearchInput() {
@@ -2108,7 +2183,8 @@
             const clearBtn = document.getElementById('searchClearBtn');
             activeSearchQuery = input.value.trim().toLowerCase();
             clearBtn.classList.toggle('visible', activeSearchQuery.length > 0);
-            applyAllCardFilters();
+            currentPage = 1;
+            renderCurrentPage();
         }
 
         function clearSearchInput() {
@@ -2123,58 +2199,36 @@
             const raw = input ? input.value : '';
             customKeywords = raw.split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean);
             try { localStorage.setItem(KEYWORDS_STORAGE_KEY, raw); } catch (e) {}
-            applyAllCardFilters();
+            if (activeFilterMode === 'kw') currentPage = 1;
+            renderCurrentPage();
         }
 
         function updateFilterNoMatchState() {
-            const emptyState = document.getElementById('emptyState');
             const noMatchEl = document.getElementById('filterNoMatch');
-            if (emptyState.style.display !== 'none') {
+            if (!noMatchEl) return;
+            if (allMessages.length === 0) {
                 noMatchEl.classList.add('hidden');
                 return;
             }
-            const cards = Array.from(document.querySelectorAll('#messagesList .message-card'));
-            if (cards.length === 0) {
-                noMatchEl.classList.add('hidden');
-                return;
-            }
-            const hasVisible = cards.some(card => {
-                if (card.classList.contains('search-hidden')) return false;
-                if (card.classList.contains('facet-hidden')) return false;
-                if (activeFilterMode === 'dac' && !card.classList.contains('dac-highlight')) return false;
-                if (activeFilterMode === 'kw' && !card.classList.contains('kw-highlight')) return false;
-                return true;
-            });
+            const hasVisible = allMessages.some(isMessageMatchingFilters);
             noMatchEl.classList.toggle('hidden', hasVisible);
         }
 
         function clearVisibleFeed() {
-            const container = document.getElementById('messagesList');
-            if (container) {
-                Array.from(container.children).forEach(child => {
-                    if (child.id !== 'emptyState') child.remove();
-                });
-            }
+            allMessages = [];
+            currentPage = 1;
             updateLatestDacBanner(null);
             blockedSpamCount = 0;
             spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
             broadcastSeenMap.clear();
             updateSpamToggleUi();
-            const emptyState = document.getElementById('emptyState');
-            if (emptyState) emptyState.style.display = '';
-            const noMatch = document.getElementById('filterNoMatch');
-            if (noMatch) noMatch.classList.add('hidden');
+            renderCurrentPage();
             showCopyToast('Feed cleared locally');
         }
 
         function exportLogs(format) {
-            const cards = Array.from(document.querySelectorAll('#messagesList .message-card')).filter(card => {
-                if (card.classList.contains('search-hidden') || card.classList.contains('facet-hidden')) return false;
-                if (activeFilterMode === 'dac' && !card.classList.contains('dac-highlight')) return false;
-                if (activeFilterMode === 'kw' && !card.classList.contains('kw-highlight')) return false;
-                return true;
-            });
-            if (cards.length === 0) {
+            const items = getFilteredMessages();
+            if (items.length === 0) {
                 showCopyToast('No messages to export');
                 return;
             }
@@ -2192,21 +2246,21 @@
                     return '"' + safe.replace(/"/g, '""') + '"';
                 };
                 const rows = [['Time', 'Server', 'Device', 'Sender', 'Type', 'OTP', 'Message'].map(csvCell).join(',')];
-                cards.forEach(c => {
+                items.forEach(item => {
                     rows.push([
-                        c.dataset.timeStr,
-                        'Server ' + (Number(c.dataset.serverIndex) + 1),
-                        c.dataset.deviceId,
-                        c.dataset.sender,
-                        c.classList.contains('dac-highlight') ? 'DAC' : 'SMS',
-                        c.dataset.otpCode || '',
-                        c.dataset.rawBody
+                        item.timeStr,
+                        'Server ' + (item.dbStateIndex + 1),
+                        item.deviceId,
+                        item.sender,
+                        item.isDac ? 'DAC' : 'SMS',
+                        item.otpCode || '',
+                        item.body
                     ].map(csvCell).join(','));
                 });
                 content = rows.join('\n');
             } else {
-                content = cards.map(c =>
-                    `[${c.dataset.timeStr}] Server ${Number(c.dataset.serverIndex) + 1} | ${c.dataset.deviceId} | ${c.dataset.sender}${c.dataset.otpCode ? ' | Code: ' + c.dataset.otpCode : ''}\n${c.dataset.rawBody}\n`
+                content = items.map(item =>
+                    `[${item.timeStr}] Server ${item.dbStateIndex + 1} | ${item.deviceId} | ${item.sender}${item.otpCode ? ' | Code: ' + item.otpCode : ''}\n${item.body}\n`
                 ).join('\n---\n');
             }
 
@@ -2219,7 +2273,7 @@
             a.click();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showCopyToast(`Exported ${cards.length} SMS (${ext.toUpperCase()})`);
+            showCopyToast(`Exported ${items.length} SMS (${ext.toUpperCase()})`);
         }
 
         function updateStatus(status, text) {
@@ -2269,7 +2323,15 @@
             pillsEl.innerHTML = pills.join('');
         }
 
-        function updateGlobalStats() {
+        function scheduleDeviceFilterRefresh() {
+            if (deviceRefreshTimer) return;
+            deviceRefreshTimer = window.setTimeout(() => {
+                deviceRefreshTimer = null;
+                updateDeviceFilterOptions();
+            }, 40);
+        }
+
+        function updateGlobalStats(immediateDevices = false) {
             let totalDevices = 0;
             let totalSms = 0;
             let totalDac = 0;
@@ -2284,11 +2346,204 @@
             document.getElementById('statTotal').innerText = totalSms;
             document.getElementById('statDac').innerText = totalDac;
             renderDbPills();
-            updateDeviceFilterOptions();
+            if (immediateDevices) updateDeviceFilterOptions();
+            else scheduleDeviceFilterRefresh();
+        }
+
+        function buildMessageCardElement(item) {
+            const card = document.createElement('div');
+            card.className = 'message-card' + (item.isDac ? ' dac-highlight' : '');
+            card.dataset.timestamp = item.ts;
+            card.dataset.rawTimestamp = item.rawTs;
+            card.dataset.msgKey = item.msgKey;
+            if (item.acceptId) card.dataset.acceptId = item.acceptId;
+            card.dataset.receivedAt = item.receivedAt;
+            card.dataset.serverIndex = item.dbStateIndex;
+            card.dataset.deviceId = item.deviceId;
+            card.dataset.sender = item.sender;
+            card.dataset.timeStr = item.timeStr;
+            card.dataset.otpCode = item.otpCode;
+            card.dataset.rawBody = item.body;
+            card.dataset.broadcastSig = item.broadcastSig;
+            card.dataset.search = item.searchHaystack;
+
+            const dbBadgeHtml = `<span class="msg-db">S${item.dbStateIndex + 1}</span>`;
+            const dacBadgeHtml = item.isDac ? `<span class="dac-badge">DAC V2</span>` : '';
+            const kwBadgeHtml = `<span class="kw-badge" style="display:none;">MATCH</span>`;
+            const otpButtonHtml = item.otpCode
+                ? `<button type="button" class="otp-copy-btn" data-otp="${escapeHtml(item.otpCode)}" onclick="copyOtpFromCard(this)">Copy ${escapeHtml(item.otpCode)}</button>`
+                : '';
+
+            card.innerHTML = `
+                <div class="msg-header">
+                    <div class="msg-sender">
+                        <span class="sender-avatar" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
+                            </svg>
+                        </span>
+                        <span class="sender-name">${escapeHtml(item.sender)}</span>
+                        ${dacBadgeHtml}${kwBadgeHtml}
+                    </div>
+                    <div class="msg-meta">
+                        <div class="msg-badges-row">
+                            ${dbBadgeHtml}<span class="msg-device">${escapeHtml(item.deviceId)}</span>
+                        </div>
+                        <span class="msg-time-wrap">
+                            <span class="msg-rel-time">${escapeHtml(formatRelativeAge(item.receivedAt))}</span>
+                            <span>&middot;</span>
+                            <span>${escapeHtml(item.timeStr)}</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="msg-body-wrap">
+                    <div class="msg-body">${formatMessageBodyHtml(item.body, item.otpCode)}</div>
+                </div>
+                <div class="msg-footer">
+                    ${otpButtonHtml}
+                    <button type="button" class="copy-pill-btn" onclick="copyCardMessage(this)">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        <span class="copy-label">Copy SMS</span>
+                    </button>
+                </div>
+            `;
+            applyFiltersToCard(card);
+            return card;
+        }
+
+        function buildPageTokens(curr, total) {
+            if (total <= 5) {
+                return Array.from({ length: total }, (_, i) => i + 1);
+            }
+            const pages = new Set([1, total, curr - 1, curr, curr + 1]);
+            const sorted = Array.from(pages).filter(p => p >= 1 && p <= total).sort((a, b) => a - b);
+            const tokens = [];
+            for (let i = 0; i < sorted.length; i++) {
+                if (i > 0 && sorted[i] - sorted[i - 1] > 1) tokens.push('...');
+                tokens.push(sorted[i]);
+            }
+            return tokens;
+        }
+
+        function renderPaginationControls(totalItems, totalPages, startIdx, endIdx) {
+            const topEl = document.getElementById('paginationTop');
+            const botEl = document.getElementById('paginationBottom');
+            [topEl, botEl].forEach((bar, idx) => {
+                if (!bar) return;
+                if (totalItems === 0) {
+                    bar.classList.add('hidden');
+                    bar.innerHTML = '';
+                    return;
+                }
+                const scrollFlag = idx === 1 ? 'true' : 'false';
+                const infoHtml = `<span class="pagination-info">Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${totalItems}</strong>${totalPages > 1 ? ` &middot; Page <strong>${currentPage}/${totalPages}</strong>` : ''}</span>`;
+                let controlsHtml = '';
+                if (totalPages > 1) {
+                    const tokens = buildPageTokens(currentPage, totalPages);
+                    const prevDis = currentPage <= 1 ? 'disabled' : '';
+                    const nextDis = currentPage >= totalPages ? 'disabled' : '';
+                    const pageBtns = tokens.map(tok => {
+                        if (tok === '...') return '<span class="page-ellipsis">…</span>';
+                        const activeCls = tok === currentPage ? ' active' : '';
+                        return `<button type="button" class="page-btn${activeCls}" onclick="goToPage(${tok}, ${scrollFlag})">${tok}</button>`;
+                    }).join('');
+                    controlsHtml = `<div class="pagination-controls">
+                        <button type="button" class="page-btn" ${prevDis} onclick="goToPage(${currentPage - 1}, ${scrollFlag})">&lsaquo; Prev</button>
+                        ${pageBtns}
+                        <button type="button" class="page-btn" ${nextDis} onclick="goToPage(${currentPage + 1}, ${scrollFlag})">Next &rsaquo;</button>
+                    </div>`;
+                }
+                bar.innerHTML = infoHtml + controlsHtml;
+                bar.classList.remove('hidden');
+            });
+        }
+
+        function goToPage(pageNum, scrollToTop = false) {
+            const filtered = getFilteredMessages();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            currentPage = Math.max(1, Math.min(totalPages, Number(pageNum) || 1));
+            renderCurrentPage();
+            if (scrollToTop) {
+                const anchor = document.getElementById('paginationTop') || document.getElementById('messagesList');
+                if (anchor && typeof anchor.scrollIntoView === 'function') {
+                    anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        function renderCurrentPage() {
+            if (renderFeedTimer) {
+                clearTimeout(renderFeedTimer);
+                renderFeedTimer = null;
+            }
+            const container = document.getElementById('messagesList');
+            const emptyState = document.getElementById('emptyState');
+            const noMatchEl = document.getElementById('filterNoMatch');
+            if (!container) return;
+
+            Array.from(container.children).forEach(child => {
+                if (child.id !== 'emptyState') child.remove();
+            });
+
+            if (allMessages.length === 0) {
+                if (emptyState) emptyState.style.display = '';
+                if (noMatchEl) noMatchEl.classList.add('hidden');
+                renderPaginationControls(0, 1, 0, 0);
+                return;
+            }
+
+            if (emptyState) emptyState.style.display = 'none';
+            const filtered = getFilteredMessages();
+            if (filtered.length === 0) {
+                if (noMatchEl) noMatchEl.classList.remove('hidden');
+                renderPaginationControls(0, 1, 0, 0);
+                return;
+            }
+
+            if (noMatchEl) noMatchEl.classList.add('hidden');
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const startIdx = (currentPage - 1) * PAGE_SIZE;
+            const endIdx = Math.min(filtered.length, startIdx + PAGE_SIZE);
+            const pageItems = filtered.slice(startIdx, endIdx);
+
+            const frag = typeof document.createDocumentFragment === 'function' ? document.createDocumentFragment() : null;
+            pageItems.forEach(item => {
+                const cardEl = buildMessageCardElement(item);
+                if (frag) frag.appendChild(cardEl);
+                else container.appendChild(cardEl);
+            });
+            if (frag) container.appendChild(frag);
+
+            renderPaginationControls(filtered.length, totalPages, startIdx, endIdx);
+        }
+
+        function scheduleFeedRender() {
+            if (renderFeedTimer) return;
+            renderFeedTimer = window.setTimeout(() => {
+                renderFeedTimer = null;
+                renderCurrentPage();
+            }, 35);
+        }
+
+        function insertMessageSorted(item) {
+            let idx = 0;
+            while (idx < allMessages.length) {
+                const cur = allMessages[idx];
+                if (cur.ts < item.ts || (cur.ts === item.ts && cur.seq < item.seq)) break;
+                idx++;
+            }
+            allMessages.splice(idx, 0, item);
+            if (allMessages.length > MAX_STORED_MESSAGES) {
+                allMessages.length = MAX_STORED_MESSAGES;
+            }
         }
 
         function createMessageCard(dbState, deviceId, msgKey, msgData, isNewMsg) {
-            document.getElementById('emptyState').style.display = 'none';
             dbState.devices.add(deviceId);
 
             const sender = msgData.sender || msgData.address || 'Unknown Sender';
@@ -2304,18 +2559,27 @@
             const isDac = body.toLowerCase().includes("dac");
             const otpCode = extractOtpCode(body);
 
+            let acceptId = '';
             if (isNewMsg) {
                 dbState.totalCount++;
                 if (isDac && !dbState.dacDevices.has(deviceId)) {
                     dbState.dacDevices.add(deviceId);
                     dbState.dacCount++;
                 }
+                if (dbState.acceptedMessages) {
+                    acceptId = `${deviceId}_${msgKey}#${++dbState.acceptSeq}`;
+                    dbState.acceptedMessages.set(acceptId, {
+                        deviceId,
+                        isDac,
+                        broadcastSig: buildBroadcastSignature(body)
+                    });
+                }
                 playAnimeChime(isDac);
             }
             updateGlobalStats();
 
             if (isDac) {
-                if (!latestDacEntry || ts >= latestDacEntry.ts) {
+                if (!latestDacEntry || ts >= latestDacEntry.ts || (isNewMsg && (receivedAt - latestDacEntry.receivedAt > 1000))) {
                     updateLatestDacBanner({
                         code: otpCode,
                         rawBody: body,
@@ -2327,87 +2591,26 @@
                 }
             }
 
-            const card = document.createElement('div');
-            card.className = 'message-card' + (isDac ? ' dac-highlight' : '');
-            card.dataset.timestamp = ts;
-            card.dataset.rawTimestamp = rawTs;
-            card.dataset.msgKey = String(msgKey || '');
-            card.dataset.receivedAt = receivedAt;
-            card.dataset.serverIndex = dbState.index;
-            card.dataset.deviceId = deviceId;
-            card.dataset.sender = sender;
-            card.dataset.timeStr = timeStr;
-            card.dataset.otpCode = otpCode;
-            card.dataset.rawBody = body;
-            card.dataset.broadcastSig = buildBroadcastSignature(body);
-            card.dataset.search = `${sender} ${deviceId} ${body} Server ${dbState.index + 1}`.toLowerCase();
+            const item = {
+                acceptId,
+                dbStateIndex: dbState.index,
+                deviceId,
+                msgKey: String(msgKey || ''),
+                sender,
+                body,
+                timeStr,
+                ts,
+                rawTs,
+                receivedAt,
+                isDac,
+                otpCode,
+                broadcastSig: buildBroadcastSignature(body),
+                searchHaystack: `${sender} ${deviceId} ${body} Server ${dbState.index + 1}`.toLowerCase(),
+                seq: ++globalMsgSeq
+            };
 
-            const dbBadgeHtml = `<span class="msg-db">S${dbState.index + 1}</span>`;
-            const dacBadgeHtml = isDac ? `<span class="dac-badge">DAC V2</span>` : '';
-            const kwBadgeHtml = `<span class="kw-badge" style="display:none;">MATCH</span>`;
-            const otpButtonHtml = otpCode
-                ? `<button type="button" class="otp-copy-btn" data-otp="${escapeHtml(otpCode)}" onclick="copyOtpFromCard(this)">Copy ${escapeHtml(otpCode)}</button>`
-                : '';
-
-            card.innerHTML = `
-                <div class="msg-header">
-                    <div class="msg-sender">
-                        <span class="sender-avatar" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
-                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                            </svg>
-                        </span>
-                        <span class="sender-name">${escapeHtml(sender)}</span>
-                        ${dacBadgeHtml}${kwBadgeHtml}
-                    </div>
-                    <div class="msg-meta">
-                        <div class="msg-badges-row">
-                            ${dbBadgeHtml}<span class="msg-device">${escapeHtml(deviceId)}</span>
-                        </div>
-                        <span class="msg-time-wrap">
-                            <span class="msg-rel-time">just now</span>
-                            <span>&middot;</span>
-                            <span>${escapeHtml(timeStr)}</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="msg-body-wrap">
-                    <div class="msg-body">${formatMessageBodyHtml(body, otpCode)}</div>
-                </div>
-                <div class="msg-footer">
-                    ${otpButtonHtml}
-                    <button type="button" class="copy-pill-btn" onclick="copyCardMessage(this)">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                        <span class="copy-label">Copy SMS</span>
-                    </button>
-                </div>
-            `;
-
-            applyFiltersToCard(card);
-
-            const container = document.getElementById('messagesList');
-            let inserted = false;
-            for (let i = 0; i < container.children.length; i++) {
-                const child = container.children[i];
-                if (child.id === "emptyState") continue;
-                if (Number(child.dataset.timestamp) < ts) {
-                    container.insertBefore(card, child);
-                    inserted = true;
-                    break;
-                }
-            }
-            if (!inserted) {
-                container.appendChild(card);
-            }
-
-            const cards = container.querySelectorAll('.message-card');
-            if (cards.length > 100) {
-                cards[cards.length - 1].remove();
-            }
-
-            updateFilterNoMatchState();
+            insertMessageSorted(item);
+            scheduleFeedRender();
         }
 
         let viewerTelemetry = {
@@ -2578,38 +2781,38 @@
                 }
                 if (dbState.db) {
                     dbState.attachedDeviceListeners.forEach(deviceId => {
-                        try { dbState.db.ref(`user_sms/${deviceId}`).off('child_added'); } catch (e) {}
+                        try {
+                            const r = dbState.db.ref(`user_sms/${deviceId}`);
+                            r.off('child_added');
+                            r.off('child_changed');
+                        } catch (e) {}
                     });
                     try { dbState.db.ref('user_list').off('child_added'); } catch (e) {}
+                }
+                if (dbState.deviceSyncTimerId) {
+                    clearInterval(dbState.deviceSyncTimerId);
+                    dbState.deviceSyncTimerId = null;
                 }
                 dbState.attachedDeviceListeners.clear();
                 dbState.smsListenersAttached = false;
                 dbState.seenMessageKeys.clear();
+                if (dbState.acceptedMessages) dbState.acceptedMessages.clear();
+                dbState.acceptSeq = 0;
                 dbState.totalCount = 0;
                 dbState.dacCount = 0;
                 dbState.dacDevices.clear();
             });
 
-            const container = document.getElementById('messagesList');
-            if (container) {
-                Array.from(container.children).forEach(child => {
-                    if (child.id !== 'emptyState') {
-                        child.remove();
-                        hadActiveListenersOrMessages = true;
-                    }
-                });
-            }
+            allMessages = [];
+            currentPage = 1;
             updateLatestDacBanner(null);
             blockedSpamCount = 0;
             spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
             broadcastSeenMap.clear();
             updateSpamToggleUi();
-            const emptyState = document.getElementById('emptyState');
-            if (emptyState) emptyState.style.display = '';
-            const noMatch = document.getElementById('filterNoMatch');
-            if (noMatch) noMatch.classList.add('hidden');
+            renderCurrentPage();
             if (hadActiveListenersOrMessages) {
-                updateGlobalStats();
+                updateGlobalStats(true);
             }
         }
 
@@ -2721,25 +2924,32 @@
             if (!newKey || newKey === dbState.sessionStartKey) return;
             dbState.sessionStartKey = newKey;
             const decodedTs = decodeFirebasePushTimestamp(newKey);
-            if (decodedTs && (!dbState.sessionStartTs || decodedTs > dbState.sessionStartTs)) {
+            if (decodedTs) {
                 dbState.sessionStartTs = decodedTs;
             }
             if (!dbState.smsListenersAttached) return;
 
             dbState.seenMessageKeys.clear();
+            if (dbState.acceptedMessages) dbState.acceptedMessages.clear();
+            dbState.acceptSeq = 0;
             dbState.totalCount = 0;
             dbState.dacCount = 0;
             dbState.dacDevices.clear();
+            allMessages = allMessages.filter(m => m.dbStateIndex !== dbState.index);
+            currentPage = 1;
             broadcastSeenMap.clear();
             blockedSpamCount = 0;
             spamReasonStats = { sender: 0, content: 0, time: 0, broadcast: 0 };
             updateSpamToggleUi();
-            updateLatestDacBanner(null);
-            updateGlobalStats();
+            rebuildDerivedStatsAndBanner();
 
             if (!isPageCurrentlyLocked() && dbState.db && typeof dbState.attachDeviceSmsListener === 'function') {
                 dbState.devices.forEach(deviceId => {
-                    try { dbState.db.ref(`user_sms/${deviceId}`).off('child_added'); } catch (e) {}
+                    try {
+                        const r = dbState.db.ref(`user_sms/${deviceId}`);
+                        r.off('child_added');
+                        r.off('child_changed');
+                    } catch (e) {}
                     dbState.attachedDeviceListeners.delete(deviceId);
                     dbState.attachDeviceSmsListener(deviceId, dbState.sessionStartKey);
                 });
@@ -2785,7 +2995,7 @@
                 overlay.classList.remove('checking');
                 overlay.classList.add('hidden');
                 dbStates.forEach(dbState => {
-                    const readyForSms = dbState.devicesLoaded && (dbState.statusPromiseResolved || Boolean(dbState.sessionStartKey));
+                    const readyForSms = dbState.devicesLoaded && dbState.statusPromiseResolved && dbState.serverTimeOffsetReady;
                     if (readyForSms && !dbState.smsListenersAttached && typeof dbState.startSmsListening === 'function') {
                         dbState.startSmsListening();
                     }
@@ -2919,7 +3129,19 @@
 
             db.ref(".info/serverTimeOffset").on("value", function(snap) {
                 dbState.serverTimeOffset = Number(snap.val()) || 0;
+                dbState.serverTimeOffsetKnown = true;
+                if (!dbState.serverTimeOffsetReady) {
+                    dbState.serverTimeOffsetReady = true;
+                    evaluateOfflineOverlay();
+                }
             });
+
+            window.setTimeout(() => {
+                if (!dbState.serverTimeOffsetReady) {
+                    dbState.serverTimeOffsetReady = true;
+                    evaluateOfflineOverlay();
+                }
+            }, 1200);
 
             db.ref('web_status').on('value', (snap) => {
                 const statusVal = snap.val();
@@ -2945,7 +3167,7 @@
 
             function isStaleNonPushMessage(msgKey, msgData) {
                 const { pushTs, numTs, isoTs } = extractMessageTimestamps(msgKey, msgData);
-                const sessionTs = dbState.sessionStartTs || decodeFirebasePushTimestamp(dbState.sessionStartKey) || 0;
+                const sessionTs = decodeFirebasePushTimestamp(dbState.sessionStartKey) || dbState.sessionStartTs || 0;
                 if (!sessionTs) return false;
                 if (typeof msgKey === 'string' && msgKey.startsWith('-')) {
                     if (isoTs && isoTs < (sessionTs - STALE_SESSION_GRACE_MS)) return true;
@@ -2958,13 +3180,25 @@
                 return checkTs < (sessionTs - STALE_SESSION_GRACE_MS);
             }
 
-            function processMessage(deviceId, msgKey, msgData) {
-                if (isPageCurrentlyLocked()) return;
-                const uniqueKey = deviceId + "_" + msgKey;
-                if (dbState.seenMessageKeys.has(uniqueKey)) return;
-                dbState.seenMessageKeys.add(uniqueKey);
+            function buildMessageFingerprint(msgData) {
+                const sender = String(msgData.sender || msgData.address || '');
+                const body = String(msgData.body || msgData.message || msgData.msg || '');
+                const tsPart = String(msgData.timestamp || msgData.id || msgData.date || msgData.dateTime || msgData.time || '');
+                return `${sender}\u0000${body}\u0000${tsPart}`;
+            }
 
+            function processMessage(deviceId, msgKey, msgData, isChangedEvent = false) {
+                if (isPageCurrentlyLocked()) return;
                 if (typeof msgData !== 'object' || msgData === null || Array.isArray(msgData)) return;
+
+                const bodyCheck = String(msgData.body || msgData.message || msgData.msg || '').trim();
+                if (isChangedEvent && !bodyCheck) return;
+
+                const uniqueKey = deviceId + "_" + msgKey;
+                const fingerprint = buildMessageFingerprint(msgData);
+                if (dbState.seenMessageKeys.get(uniqueKey) === fingerprint) return;
+                dbState.seenMessageKeys.set(uniqueKey, fingerprint);
+
                 if (antiSpamEnabled) {
                     if (shouldFilterSpamMessage(dbState, deviceId, msgKey, msgData)) return;
                 } else if (isStaleNonPushMessage(msgKey, msgData)) {
@@ -2976,11 +3210,16 @@
             function attachDeviceSmsListener(deviceId, startKey) {
                 if (dbState.attachedDeviceListeners.has(deviceId)) return;
                 dbState.attachedDeviceListeners.add(deviceId);
-                db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
-                    processMessage(deviceId, snap.key, snap.val());
-                }, (err) => {
+                const smsQuery = db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey);
+                const onErr = (err) => {
                     recordSilentHealth('err', 'DBG-FB-PERM', `user_sms/${deviceId}: ` + (err && err.message ? err.message : 'denied'));
-                });
+                };
+                smsQuery.on('child_added', (snap) => {
+                    processMessage(deviceId, snap.key, snap.val(), false);
+                }, onErr);
+                smsQuery.on('child_changed', (snap) => {
+                    processMessage(deviceId, snap.key, snap.val(), true);
+                }, onErr);
             }
             dbState.attachDeviceSmsListener = attachDeviceSmsListener;
 
@@ -3010,16 +3249,35 @@
                 }, (err) => {
                     recordSilentHealth('err', 'DBG-FB-PERM', 'user_list read error: ' + (err && err.message ? err.message : 'denied'));
                 });
+
+                if (dbState.deviceSyncTimerId) clearInterval(dbState.deviceSyncTimerId);
+                dbState.deviceSyncTimerId = window.setInterval(() => {
+                    if (isPageCurrentlyLocked() || !dbState.smsListenersAttached) return;
+                    fetch(dbState.url + "user_list.json?shallow=true&cb=" + Date.now(), { cache: 'no-store' })
+                        .then(r => r.ok ? r.json() : null)
+                        .then(data => {
+                            if (!data || typeof data !== 'object' || isPageCurrentlyLocked()) return;
+                            let addedAny = false;
+                            const currentKey = dbState.sessionStartKey || startKey;
+                            Object.keys(data).forEach(devId => {
+                                if (!dbState.devices.has(devId)) {
+                                    dbState.devices.add(devId);
+                                    attachDeviceSmsListener(devId, currentKey);
+                                    addedAny = true;
+                                }
+                            });
+                            if (addedAny) updateGlobalStats();
+                        })
+                        .catch(() => {});
+                }, 8000);
             }
 
             dbState.startSmsListening = () => {
-                if (!dbState.devicesLoaded || (!dbState.statusPromiseResolved && !dbState.sessionStartKey)) return;
+                if (!dbState.devicesLoaded || !dbState.statusPromiseResolved || !dbState.serverTimeOffsetReady) return;
                 if (!dbState.sessionStartKey) {
                     dbState.sessionStartKey = db.ref().push().key;
                 }
-                if (!dbState.sessionStartTs) {
-                    dbState.sessionStartTs = decodeFirebasePushTimestamp(dbState.sessionStartKey) || null;
-                }
+                dbState.sessionStartTs = decodeFirebasePushTimestamp(dbState.sessionStartKey) || dbState.sessionStartTs || null;
                 startListeningToDevices(dbState.sessionStartKey);
             };
 
@@ -3061,7 +3319,7 @@
                     return null;
                 });
 
-            const devicesPromise = fetch(dbState.url + "user_list.json?shallow=true")
+            const devicesPromise = fetch(dbState.url + "user_list.json?shallow=true&cb=" + Date.now(), { cache: 'no-store' })
                 .then(r => {
                     if (!r.ok) throw new Error('devices_http_' + r.status);
                     return r.json();
@@ -3173,15 +3431,17 @@
                 sessionStartKey: null,
                 sessionStartTs: null,
                 serverTimeOffset: 0,
-                seenMessageKeys: new Set()
+                serverTimeOffsetKnown: false,
+                serverTimeOffsetReady: false,
+                deviceSyncTimerId: null,
+                acceptSeq: 0,
+                acceptedMessages: new Map(),
+                seenMessageKeys: new Map()
             };
         }
 
         function loadSavedPreferences() {
             try {
-                const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-                setAnimeTheme(savedTheme || 'sakura');
-
                 if (localStorage.getItem(COMPACT_STORAGE_KEY) === '1') {
                     toggleCompactMode(true);
                 }

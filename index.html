@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="sakura">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#080714">
+    <meta name="theme-color" content="#060813">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Database Setup Portal — V2</title>
@@ -12,78 +12,43 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-canvas: #080714;
-            --bg-aura-1: rgba(255, 71, 145, 0.28);
-            --bg-aura-2: rgba(34, 211, 238, 0.22);
-            --bg-aura-3: rgba(168, 85, 247, 0.22);
-            --bg-radial-top: #1a102b;
+            --bg-canvas: #060813;
+            --bg-radial-top: #0f1730;
+            --bg-aura-1: rgba(56, 189, 248, 0.22);
+            --bg-aura-2: rgba(139, 92, 246, 0.22);
 
-            --accent-primary: #ff4791;
-            --accent-primary-soft: #ff85b3;
-            --accent-secondary: #22d3ee;
-            --accent-gradient: linear-gradient(135deg, #ff79b0 0%, #ff4791 52%, #a855f7 100%);
+            --accent-primary: #38bdf8;
+            --accent-primary-soft: #bae6fd;
+            --accent-secondary: #818cf8;
+            --accent-dac: #f43f5e;
+            --accent-dac-soft: #fda4af;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
+            --dac-gradient: linear-gradient(135deg, #fb7185 0%, #f43f5e 52%, #f59e0b 100%);
             --accent-btn-text: #ffffff;
-            --accent-glow: rgba(255, 71, 145, 0.36);
+            --accent-glow: rgba(99, 102, 241, 0.36);
+            --dac-glow: rgba(244, 63, 94, 0.34);
 
-            --glass-bg: linear-gradient(155deg, rgba(255, 115, 179, 0.11) 0%, rgba(18, 16, 36, 0.76) 52%, rgba(34, 211, 238, 0.06) 100%);
-            --glass-panel: rgba(12, 11, 24, 0.62);
-            --glass-border: rgba(255, 130, 190, 0.26);
-            --glass-border-soft: rgba(255, 255, 255, 0.12);
-            --glass-highlight: rgba(255, 220, 240, 0.28);
-            --glass-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(255, 71, 145, 0.24);
+            --surface-3d: linear-gradient(162deg, rgba(24, 32, 62, 0.92) 0%, rgba(11, 15, 30, 0.96) 100%);
+            --surface-3d-dac: linear-gradient(162deg, rgba(58, 20, 44, 0.9) 0%, rgba(16, 12, 28, 0.96) 100%);
+            --glass-bg: var(--surface-3d);
+            --glass-panel: rgba(8, 12, 25, 0.72);
+            --glass-border: rgba(125, 211, 252, 0.22);
+            --glass-border-soft: rgba(255, 255, 255, 0.11);
+            --glass-highlight: rgba(224, 242, 254, 0.24);
+            --glass-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.78), 0 5px 0 rgba(5, 8, 20, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            --shadow-3d-btn: 0 4px 0 rgba(30, 27, 75, 0.88), 0 10px 20px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.42);
 
             --emerald-online: #34d399;
-            --crimson-offline: #ff453a;
+            --crimson-offline: #ff4d6d;
 
-            --text-primary: rgba(255, 250, 255, 0.96);
-            --text-secondary: rgba(226, 220, 245, 0.74);
-            --text-tertiary: rgba(205, 195, 235, 0.5);
+            --text-primary: rgba(248, 250, 255, 0.97);
+            --text-secondary: rgba(203, 213, 225, 0.78);
+            --text-tertiary: rgba(148, 163, 184, 0.58);
 
-            --radius-xl: 24px;
+            --radius-xl: 22px;
             --radius-lg: 18px;
             --radius-md: 14px;
             --radius-pill: 999px;
-            --blur-glass: blur(26px) saturate(185%);
-        }
-
-        html[data-theme="shonen"] {
-            --bg-canvas: #090609;
-            --bg-aura-1: rgba(251, 191, 36, 0.3);
-            --bg-aura-2: rgba(244, 63, 94, 0.24);
-            --bg-aura-3: rgba(249, 115, 22, 0.2);
-            --bg-radial-top: #1c120b;
-
-            --accent-primary: #fbbf24;
-            --accent-primary-soft: #fef08a;
-            --accent-secondary: #fb7185;
-            --accent-gradient: linear-gradient(135deg, #fef08a 0%, #fbbf24 52%, #f97316 100%);
-            --accent-btn-text: #1c1102;
-            --accent-glow: rgba(251, 191, 36, 0.38);
-
-            --glass-bg: linear-gradient(155deg, rgba(251, 191, 36, 0.11) 0%, rgba(20, 14, 14, 0.76) 55%, rgba(244, 63, 94, 0.06) 100%);
-            --glass-border: rgba(251, 191, 36, 0.28);
-            --glass-highlight: rgba(254, 243, 199, 0.28);
-            --glass-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(245, 158, 11, 0.24);
-        }
-
-        html[data-theme="mecha"] {
-            --bg-canvas: #050a0e;
-            --bg-aura-1: rgba(52, 211, 153, 0.26);
-            --bg-aura-2: rgba(167, 139, 250, 0.26);
-            --bg-aura-3: rgba(34, 211, 238, 0.18);
-            --bg-radial-top: #0b191d;
-
-            --accent-primary: #34d399;
-            --accent-primary-soft: #a7f3d0;
-            --accent-secondary: #a78bfa;
-            --accent-gradient: linear-gradient(135deg, #6ee7b7 0%, #34d399 50%, #8b5cf6 100%);
-            --accent-btn-text: #041d15;
-            --accent-glow: rgba(52, 211, 153, 0.34);
-
-            --glass-bg: linear-gradient(155deg, rgba(52, 211, 153, 0.1) 0%, rgba(11, 18, 24, 0.76) 55%, rgba(167, 139, 250, 0.08) 100%);
-            --glass-border: rgba(52, 211, 153, 0.28);
-            --glass-highlight: rgba(167, 243, 208, 0.25);
-            --glass-shadow: 0 20px 46px -12px rgba(0, 0, 0, 0.72), 0 0 24px -10px rgba(52, 211, 153, 0.22);
         }
 
         * {
@@ -126,161 +91,70 @@
             }
         }
 
-        /* Anime Backdrop */
-        .anime-backdrop {
+        /* Lightweight 3D Cyber Backdrop */
+        .cyber-backdrop {
             position: fixed;
             inset: 0;
             z-index: -1;
             overflow: hidden;
             pointer-events: none;
-            background: radial-gradient(125% 95% at 50% 0%, var(--bg-radial-top) 0%, var(--bg-canvas) 62%, #04030a 100%);
+            background: radial-gradient(120% 90% at 50% 0%, var(--bg-radial-top) 0%, var(--bg-canvas) 62%, #03040b 100%);
         }
 
-        .anime-grid {
+        .cyber-grid-3d {
             position: absolute;
-            inset: 0;
+            inset: -10% -20% 0;
             background-image:
-                linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-            background-size: 36px 36px;
-            mask-image: radial-gradient(circle at 50% 30%, rgba(0, 0, 0, 0.85), transparent 80%);
-            -webkit-mask-image: radial-gradient(circle at 50% 30%, rgba(0, 0, 0, 0.85), transparent 80%);
+                linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(640px) rotateX(48deg) translateY(-10%);
+            transform-origin: 50% 0%;
+            mask-image: radial-gradient(ellipse at 50% 25%, rgba(0, 0, 0, 0.85), transparent 76%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 25%, rgba(0, 0, 0, 0.85), transparent 76%);
         }
 
-        .anime-speedlines {
-            position: absolute;
-            inset: -20%;
-            opacity: 0.14;
-            background: repeating-conic-gradient(from 0deg at 50% 18%, transparent 0deg 6deg, rgba(255, 255, 255, 0.08) 6deg 6.5deg, transparent 6.5deg 18deg);
-            mask-image: radial-gradient(circle at 50% 18%, transparent 18%, rgba(0, 0, 0, 0.85) 75%);
-            -webkit-mask-image: radial-gradient(circle at 50% 18%, transparent 18%, rgba(0, 0, 0, 0.85) 75%);
-        }
-
-        .anime-orb {
+        .cyber-orb {
             position: absolute;
             border-radius: 50%;
             will-change: transform;
-            opacity: 0.82;
+            opacity: 0.72;
         }
 
-        .anime-orb.orb-1 {
-            width: min(80vw, 520px);
-            height: min(80vw, 520px);
-            top: -15%;
-            left: -16%;
-            background: radial-gradient(circle, var(--bg-aura-1) 0%, transparent 70%);
-            animation: floatOrb1 19s ease-in-out infinite alternate;
-        }
-
-        .anime-orb.orb-2 {
+        .cyber-orb.orb-1 {
             width: min(74vw, 480px);
             height: min(74vw, 480px);
-            top: 12%;
-            right: -18%;
+            top: -18%;
+            left: -14%;
+            background: radial-gradient(circle, var(--bg-aura-1) 0%, transparent 70%);
+            animation: floatOrb1 16s ease-in-out infinite alternate;
+        }
+
+        .cyber-orb.orb-2 {
+            width: min(70vw, 440px);
+            height: min(70vw, 440px);
+            bottom: -18%;
+            right: -14%;
             background: radial-gradient(circle, var(--bg-aura-2) 0%, transparent 70%);
-            animation: floatOrb2 23s ease-in-out infinite alternate;
+            animation: floatOrb2 20s ease-in-out infinite alternate;
         }
 
-        .anime-orb.orb-3 {
-            width: min(82vw, 560px);
-            height: min(82vw, 560px);
-            bottom: -20%;
-            left: 14%;
-            background: radial-gradient(circle, var(--bg-aura-3) 0%, transparent 72%);
-            animation: floatOrb3 27s ease-in-out infinite alternate;
-        }
+        @keyframes floatOrb1 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(5%,7%,0) scale(1.07); } }
+        @keyframes floatOrb2 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-6%,-6%,0) scale(1.06); } }
 
-        .sakura-petal {
-            position: absolute;
-            top: -10%;
-            width: 11px;
-            height: 8px;
-            border-radius: 80% 15% 80% 15%;
-            background: linear-gradient(135deg, var(--accent-primary-soft), var(--accent-primary));
-            opacity: 0.36;
-            animation: petalFall linear infinite;
-        }
-
-        .sakura-petal:nth-child(5) { left: 14%; animation-duration: 13s; animation-delay: -2s; }
-        .sakura-petal:nth-child(6) { left: 42%; width: 9px; height: 7px; animation-duration: 16s; animation-delay: -7s; }
-        .sakura-petal:nth-child(7) { left: 72%; animation-duration: 14s; animation-delay: -4s; }
-        .sakura-petal:nth-child(8) { left: 88%; width: 8px; height: 6px; animation-duration: 18s; animation-delay: -10s; }
-
-        @keyframes petalFall {
-            0% { transform: translate3d(0, -5vh, 0) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.42; }
-            85% { opacity: 0.32; }
-            100% { transform: translate3d(-40px, 110vh, 0) rotate(320deg); opacity: 0; }
-        }
-
-        @keyframes floatOrb1 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(6%,8%,0) scale(1.08); } }
-        @keyframes floatOrb2 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-7%,9%,0) scale(1.06); } }
-        @keyframes floatOrb3 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(5%,-8%,0) scale(1.09); } }
-
-        /* Theme Bar */
-        .theme-strip {
-            width: 100%;
-            max-width: 660px;
-            margin: 0 auto 0.6rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            overflow-x: auto;
-            scrollbar-width: none;
-        }
-
-        .theme-strip::-webkit-scrollbar { display: none; }
-
-        .theme-pills-wrap {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-        }
-
-        .theme-chip {
-            appearance: none;
-            min-height: 34px;
-            padding: 0.34rem 0.75rem;
-            margin-top: 0;
-            width: auto;
-            border-radius: var(--radius-pill);
-            font-family: inherit;
-            font-size: 0.73rem;
-            font-weight: 600;
-            color: var(--text-secondary);
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border-soft);
-            box-shadow: none;
-            white-space: nowrap;
-            cursor: pointer;
-        }
-
-        .theme-chip.active {
-            color: var(--accent-btn-text);
-            background: var(--accent-gradient);
-            border-color: rgba(255, 255, 255, 0.5);
-            font-weight: 700;
-            box-shadow: 0 4px 12px var(--accent-glow);
-        }
-
-        .theme-chip:hover { transform: none; filter: brightness(1.05); box-shadow: none; }
-
-        /* Main Glass Card */
+        /* Main 3D Glass Card */
         .glass-card {
             position: relative;
             background: var(--glass-bg);
-            backdrop-filter: var(--blur-glass);
-            -webkit-backdrop-filter: var(--blur-glass);
-            border: 1.5px solid var(--glass-border);
+            border: 1px solid var(--glass-border);
             border-radius: var(--radius-xl);
             padding: 1.25rem 1rem;
             width: 100%;
             max-width: 660px;
             margin: 0 auto;
-            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: var(--glass-shadow);
             overflow: hidden;
-            animation: cardReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: card3dReveal 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         @media (min-width: 640px) {
@@ -289,9 +163,9 @@
             }
         }
 
-        @keyframes cardReveal {
-            from { opacity: 0; transform: translateY(12px) scale(0.985); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes card3dReveal {
+            from { opacity: 0; transform: perspective(950px) rotateX(-6deg) translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: perspective(950px) rotateX(0deg) translateY(0) scale(1); }
         }
 
         .card-top-bar {
@@ -425,18 +299,21 @@
             padding: 0.85rem 1rem;
             background: var(--accent-gradient);
             color: var(--accent-btn-text);
-            border: 1px solid rgba(255, 255, 255, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.42);
             border-radius: var(--radius-md);
             font-family: inherit;
             font-size: 0.94rem;
             font-weight: 700;
             cursor: pointer;
-            transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
             margin-top: 0.65rem;
-            box-shadow: 0 10px 24px -8px var(--accent-glow);
+            box-shadow: var(--shadow-3d-btn);
         }
 
-        button:active { transform: scale(0.98); }
+        button:active {
+            transform: translateY(2px) scale(0.985);
+            box-shadow: 0 2px 0 rgba(30, 27, 75, 0.85), 0 4px 10px var(--accent-glow);
+        }
         .hidden { display: none !important; }
 
         .error-msg {
@@ -617,20 +494,31 @@
             box-shadow: 0 6px 16px var(--accent-glow);
         }
 
-        /* Bento Stats */
+        /* 3D Bento Stats */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.62rem;
-            margin-top: 0.9rem;
+            gap: 0.65rem;
+            margin-top: 0.95rem;
+            perspective: 900px;
         }
 
         .stat-card {
-            background: rgba(12, 12, 22, 0.54);
-            border: 1px solid var(--glass-border-soft);
+            position: relative;
+            background: rgba(9, 13, 28, 0.82);
+            border: 1px solid var(--glass-border);
             border-radius: var(--radius-lg);
-            padding: 0.9rem 0.75rem;
+            padding: 0.92rem 0.78rem;
             text-align: center;
+            box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.75), 0 3px 0 rgba(4, 7, 17, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        @media (hover: hover) {
+            .stat-card:hover {
+                transform: translateY(-2px) rotateX(2deg);
+                border-color: rgba(125, 211, 252, 0.42);
+            }
         }
 
         .stat-card h3 {
@@ -649,12 +537,13 @@
         }
 
         .stat-card.highlight {
-            border-color: var(--accent-primary);
-            box-shadow: 0 10px 26px -12px var(--accent-glow);
+            background: var(--surface-3d-dac);
+            border-color: rgba(251, 113, 133, 0.5);
+            box-shadow: 0 12px 26px -12px var(--dac-glow), 0 3px 0 rgba(20, 6, 18, 0.9), inset 0 1px 0 rgba(255, 215, 228, 0.24);
         }
 
         .stat-card.highlight .value {
-            background: var(--accent-gradient);
+            background: var(--dac-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -1203,31 +1092,16 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .anime-orb, .sakura-petal, .glass-card { animation: none !important; transition: none !important; }
+            .cyber-orb, .glass-card, .stat-card { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-    <div class="anime-backdrop" aria-hidden="true">
-        <div class="anime-grid"></div>
-        <div class="anime-speedlines"></div>
-        <div class="anime-orb orb-1"></div>
-        <div class="anime-orb orb-2"></div>
-        <div class="anime-orb orb-3"></div>
-        <span class="sakura-petal"></span>
-        <span class="sakura-petal"></span>
-        <span class="sakura-petal"></span>
-        <span class="sakura-petal"></span>
-    </div>
-
-    <div class="theme-strip" aria-label="Anime Themes">
-        <div class="theme-pills-wrap">
-            <button type="button" class="theme-chip active" data-theme-choice="sakura" onclick="setAnimeTheme('sakura')">Sakura Neon</button>
-            <button type="button" class="theme-chip" data-theme-choice="shonen" onclick="setAnimeTheme('shonen')">Shonen Gold</button>
-            <button type="button" class="theme-chip" data-theme-choice="mecha" onclick="setAnimeTheme('mecha')">Mecha Mint</button>
-        </div>
-        <span class="v2-edition-pill"><span class="v2-edition-dot"></span>Phone Ready</span>
+    <div class="cyber-backdrop" aria-hidden="true">
+        <div class="cyber-grid-3d"></div>
+        <div class="cyber-orb orb-1"></div>
+        <div class="cyber-orb orb-2"></div>
     </div>
 
     <div class="glass-card" id="loginSection">
@@ -1240,7 +1114,7 @@
                 </div>
                 <h1 id="loginHeading">Database Setup Portal <span class="v2-badge">V2</span></h1>
             </div>
-            <span id="loginModePill" class="v2-edition-pill"><span class="v2-edition-dot"></span>Anime HUD</span>
+            <span id="loginModePill" class="v2-edition-pill"><span class="v2-edition-dot"></span>3D Cyber HUD</span>
         </div>
         <p id="loginSubtitle" class="subtitle">Secure V2 mobile access required to enter databases and configure your live SMS servers.</p>
         <div id="attachedServersBanner" class="attached-banner hidden">
@@ -1444,7 +1318,6 @@
     <script>
         const TARGET_HASH = "d931a74fe3bb28deee7f370e404c97740113e325b75c41335fe7798fbbbb67cc";
         const PRESETS_STORAGE_KEY = "sms_v2_admin_server_presets";
-        const THEME_STORAGE_KEY = "sms_v2_anime_theme";
 
         let activeDbs = [];
         let isPollingViewers = false;
@@ -1693,16 +1566,6 @@
             const reason = ev && ev.reason ? (ev.reason.message || String(ev.reason)) : 'Unhandled Promise rejection';
             logAdminDebug('err', 'DBG-PROMISE-REJ', 'js', 'Async', reason);
         });
-
-        function setAnimeTheme(themeName) {
-            const allowed = ['sakura', 'shonen', 'mecha'];
-            const next = allowed.includes(themeName) ? themeName : 'sakura';
-            document.documentElement.setAttribute('data-theme', next);
-            try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
-            document.querySelectorAll('[data-theme-choice]').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.themeChoice === next);
-            });
-        }
 
         function setAutoLockTimer(minutes) {
             if (autoLockTimerId) {
@@ -2314,7 +2177,12 @@
                 sessionStartKey: null,
                 sessionStartTs: null,
                 serverTimeOffset: 0,
-                seenMessageKeys: new Set(),
+                serverTimeOffsetKnown: false,
+                serverTimeOffsetReady: false,
+                deviceSyncTimerId: null,
+                acceptSeq: 0,
+                acceptedMessages: new Map(),
+                seenMessageKeys: new Map(),
                 ...overrides
             };
         }
@@ -2510,10 +2378,27 @@
             setLinkLockState(!isOnline);
         }
 
+        function attachAdminDeviceSmsListener(dbState, deviceId, startKey) {
+            if (!dbState || !dbState.db) return;
+            const sLabel = 'S' + (dbState.index + 1);
+            const smsQuery = dbState.db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey);
+            const onErr = (err) => {
+                logAdminDebug('err', 'DBG-FB-PERM', 'fb', sLabel, `user_sms/${deviceId} error: ` + (err && err.message ? err.message : 'denied'));
+            };
+            smsQuery.on('child_added', (snap) => {
+                processMessageForDb(dbState, deviceId, snap.key, snap.val(), false);
+            }, onErr);
+            smsQuery.on('child_changed', (snap) => {
+                processMessageForDb(dbState, deviceId, snap.key, snap.val(), true);
+            }, onErr);
+        }
+
         function applySessionReset(dbState, newKey, newTs = null) {
             dbState.sessionStartKey = newKey;
             if (newTs) dbState.sessionStartTs = newTs;
             dbState.seenMessageKeys.clear();
+            if (dbState.acceptedMessages) dbState.acceptedMessages.clear();
+            dbState.acceptSeq = 0;
             dbState.totalCount = 0;
             dbState.dacCount = 0;
             dbState.dacDevices.clear();
@@ -2521,10 +2406,12 @@
 
             if (dbState.db) {
                 dbState.devices.forEach(deviceId => {
-                    try { dbState.db.ref(`user_sms/${deviceId}`).off('child_added'); } catch (e) {}
-                    dbState.db.ref(`user_sms/${deviceId}`).orderByKey().startAt(newKey).on('child_added', (msnap) => {
-                        processMessageForDb(dbState, deviceId, msnap.key, msnap.val());
-                    });
+                    try {
+                        const r = dbState.db.ref(`user_sms/${deviceId}`);
+                        r.off('child_added');
+                        r.off('child_changed');
+                    } catch (e) {}
+                    attachAdminDeviceSmsListener(dbState, deviceId, newKey);
                 });
             }
             updateGlobalStats();
@@ -2539,7 +2426,7 @@
             }
             if (confirm("Reset DAC Counter to 0 for all viewers across all connected Firebases?")) {
                 const newKey = keySource.db.ref().push().key;
-                const newTs = Date.now();
+                const newTs = decodeAdminPushTimestamp(newKey) || (Date.now() + (keySource.serverTimeOffset || 0));
                 const previewCard = document.getElementById('latestAdminSmsCard');
                 if (previewCard) previewCard.classList.add('hidden');
                 latestAdminOtp = '';
@@ -2566,6 +2453,10 @@
                 setFirebaseStatus(false);
             }
             activeDbs.forEach(dbState => {
+                if (dbState.deviceSyncTimerId) {
+                    clearInterval(dbState.deviceSyncTimerId);
+                    dbState.deviceSyncTimerId = null;
+                }
                 if (dbState.app) {
                     dbState.app.delete().catch(() => {});
                 }
@@ -2639,6 +2530,7 @@
 
         const ADMIN_PUSH_ID_CHARS = '-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';
         const ADMIN_MAX_FUTURE_SKEW_MS = 2 * 60 * 1000;
+        const ADMIN_MAX_DEVICE_FUTURE_SKEW_MS = 15 * 60 * 1000;
         const ADMIN_STALE_GRACE_MS = 120000;
         const adminBroadcastSeenMap = new Map();
         const ADMIN_SPAM_SENDER_EXACT_RX = /^(?:pinned|spam|leaks?|cashouters?|broadcast|announcement|giveaway|free\s*setups?|telegram|channel|admin\s*notice|promo(?:tion)?)$/i;
@@ -2702,13 +2594,14 @@
             }
 
             const now = Date.now() + (dbState && Number.isFinite(dbState.serverTimeOffset) ? dbState.serverTimeOffset : 0);
-            if ((pushTs && pushTs > now + ADMIN_MAX_FUTURE_SKEW_MS)
-                || (numTs && numTs > now + ADMIN_MAX_FUTURE_SKEW_MS)
-                || (isoTs && isoTs > now + ADMIN_MAX_FUTURE_SKEW_MS)
+            const pushSkewLimit = (dbState && dbState.serverTimeOffsetKnown) ? ADMIN_MAX_FUTURE_SKEW_MS : ADMIN_MAX_DEVICE_FUTURE_SKEW_MS;
+            if ((pushTs && pushTs > now + pushSkewLimit)
+                || (numTs && numTs > now + ADMIN_MAX_DEVICE_FUTURE_SKEW_MS)
+                || (isoTs && isoTs > now + ADMIN_MAX_DEVICE_FUTURE_SKEW_MS)
                 || (looseTs && looseTs > now + 26 * 3600 * 1000)) {
                 return 'future_timestamp';
             }
-            const sessionTs = dbState.sessionStartTs || decodeAdminPushTimestamp(dbState.sessionStartKey) || 0;
+            const sessionTs = decodeAdminPushTimestamp(dbState.sessionStartKey) || dbState.sessionStartTs || 0;
             if (sessionTs) {
                 if ((numTs && numTs < sessionTs - ADMIN_STALE_GRACE_MS)
                     || (isoTs && isoTs < sessionTs - ADMIN_STALE_GRACE_MS)
@@ -2738,29 +2631,75 @@
             const sig = body.toLowerCase().replace(/\s+/g, ' ').trim();
             if (sig.length >= 20) {
                 const hasUrlOrHandle = /(?:https?:\/\/|www\.|t\.me\/|wa\.me\/|bit\.ly\/|tinyurl\.com\/|@[a-z0-9_]{4,})/i.test(sig);
-                const hasOtpOrDac = Boolean(extractOtpCode(body)) || /\bdac\b/i.test(sig);
+                const hasDac = /\bdac\b/i.test(sig);
+                if (hasDac && !hasUrlOrHandle) return '';
+                const hasOtp = Boolean(extractOtpCode(body));
                 let entry = adminBroadcastSeenMap.get(sig);
                 if (!entry) {
                     if (adminBroadcastSeenMap.size > 400) {
                         const firstKey = adminBroadcastSeenMap.keys().next().value;
                         if (firstKey !== undefined) adminBroadcastSeenMap.delete(firstKey);
                     }
-                    entry = new Set();
+                    entry = { devices: new Set(), blocked: false };
                     adminBroadcastSeenMap.set(sig, entry);
                 }
-                entry.add(deviceId);
-                const threshold = hasUrlOrHandle ? 2 : (hasOtpOrDac ? 4 : 3);
-                if (entry.size >= threshold) return 'broadcast_spam';
+                entry.devices.add(deviceId);
+                if (entry.blocked) return 'broadcast_spam';
+                const threshold = hasUrlOrHandle ? 2 : (hasOtp ? 6 : 3);
+                if (entry.devices.size >= threshold) {
+                    entry.blocked = true;
+                    purgeAdminBroadcastStats(sig);
+                    return 'broadcast_spam';
+                }
             }
             return '';
         }
 
-        function processMessageForDb(dbState, deviceId, msgKey, msgData) {
-            const uniqueKey = deviceId + "_" + msgKey;
-            if (dbState.seenMessageKeys.has(uniqueKey)) return;
-            dbState.seenMessageKeys.add(uniqueKey);
+        function purgeAdminBroadcastStats(sig) {
+            let changed = false;
+            activeDbs.forEach(d => {
+                if (!d.acceptedMessages) return;
+                let removedHere = false;
+                for (const [k, entry] of d.acceptedMessages.entries()) {
+                    if (entry.broadcastSig === sig) {
+                        d.acceptedMessages.delete(k);
+                        removedHere = true;
+                        changed = true;
+                    }
+                }
+                if (removedHere) {
+                    d.totalCount = 0;
+                    d.dacCount = 0;
+                    d.dacDevices.clear();
+                    d.acceptedMessages.forEach(entry => {
+                        d.totalCount++;
+                        if (entry.isDac && entry.deviceId && !d.dacDevices.has(entry.deviceId)) {
+                            d.dacDevices.add(entry.deviceId);
+                            d.dacCount++;
+                        }
+                    });
+                }
+            });
+            if (changed) updateGlobalStats();
+        }
 
+        function buildAdminMessageFingerprint(msgData) {
+            const sender = String(msgData.sender || msgData.address || '');
+            const body = String(msgData.body || msgData.message || msgData.msg || '');
+            const tsPart = String(msgData.timestamp || msgData.id || msgData.date || msgData.dateTime || msgData.time || '');
+            return `${sender}\u0000${body}\u0000${tsPart}`;
+        }
+
+        function processMessageForDb(dbState, deviceId, msgKey, msgData, isChangedEvent = false) {
             if (typeof msgData !== 'object' || msgData === null || Array.isArray(msgData)) return;
+
+            const bodyCheck = String(msgData.body || msgData.message || msgData.msg || '').trim();
+            if (isChangedEvent && !bodyCheck) return;
+
+            const uniqueKey = deviceId + "_" + msgKey;
+            const fingerprint = buildAdminMessageFingerprint(msgData);
+            if (dbState.seenMessageKeys.get(uniqueKey) === fingerprint) return;
+            dbState.seenMessageKeys.set(uniqueKey, fingerprint);
 
             const spamReason = getAdminMessageSpamReason(dbState, deviceId, msgKey, msgData);
             if (spamReason) {
@@ -2776,6 +2715,14 @@
             if (isDac && !dbState.dacDevices.has(deviceId)) {
                 dbState.dacDevices.add(deviceId);
                 dbState.dacCount++;
+            }
+            if (dbState.acceptedMessages) {
+                const acceptId = `${uniqueKey}#${++dbState.acceptSeq}`;
+                dbState.acceptedMessages.set(acceptId, {
+                    deviceId,
+                    isDac,
+                    broadcastSig: normalizeAdminText(body).toLowerCase().replace(/\s+/g, ' ').trim()
+                });
             }
 
             updateLatestAdminFeedCard(dbState, deviceId, msgData);
@@ -2799,17 +2746,39 @@
                 if (adminDebugEnabled) renderAdminDebugPanel();
             });
 
+            let listenersStarted = false;
+            let statusFetchDone = false;
+            let devicesFetchDone = false;
+
+            function maybeStartListening() {
+                if (listenersStarted || !statusFetchDone || !devicesFetchDone || !dbState.serverTimeOffsetReady) return;
+                if (!dbState.sessionStartKey) {
+                    dbState.sessionStartKey = db.ref().push().key;
+                    dbState.sessionStartTs = decodeAdminPushTimestamp(dbState.sessionStartKey) || (Date.now() + (dbState.serverTimeOffset || 0));
+                }
+                listenersStarted = true;
+                startListeningToDevices(dbState.sessionStartKey);
+            }
+
             db.ref(".info/serverTimeOffset").on("value", (snap) => {
                 dbState.serverTimeOffset = Number(snap.val()) || 0;
+                dbState.serverTimeOffsetKnown = true;
+                if (!dbState.serverTimeOffsetReady) {
+                    dbState.serverTimeOffsetReady = true;
+                    maybeStartListening();
+                }
             });
+
+            window.setTimeout(() => {
+                if (!dbState.serverTimeOffsetReady) {
+                    dbState.serverTimeOffsetReady = true;
+                    maybeStartListening();
+                }
+            }, 1200);
 
             function startListeningToDevices(startKey) {
                 dbState.devices.forEach(deviceId => {
-                    db.ref(`user_sms/${deviceId}`).orderByKey().startAt(startKey).on('child_added', (snap) => {
-                        processMessageForDb(dbState, deviceId, snap.key, snap.val());
-                    }, (err) => {
-                        logAdminDebug('err', 'DBG-FB-PERM', 'fb', sLabel, `user_sms/${deviceId} error: ` + (err && err.message ? err.message : 'denied'));
-                    });
+                    attachAdminDeviceSmsListener(dbState, deviceId, startKey);
                 });
 
                 let skipInitialFallbackEvent = !dbState.devicesFetchOk;
@@ -2823,19 +2792,36 @@
                         dbState.devices.add(newDeviceId);
                         updateGlobalStats();
                         const currentKey = dbState.sessionStartKey || startKey;
-                        db.ref(`user_sms/${newDeviceId}`).orderByKey().startAt(currentKey).on('child_added', (msgSnap) => {
-                            processMessageForDb(dbState, newDeviceId, msgSnap.key, msgSnap.val());
-                        }, (err) => {
-                            logAdminDebug('err', 'DBG-FB-PERM', 'fb', sLabel, `user_sms/${newDeviceId} error: ` + (err && err.message ? err.message : 'denied'));
-                        });
+                        attachAdminDeviceSmsListener(dbState, newDeviceId, currentKey);
                     }
                 }, (err) => {
                     logAdminDebug('err', 'DBG-FB-PERM', 'fb', sLabel, 'user_list listener error: ' + (err && err.message ? err.message : 'denied'));
                 });
+
+                if (dbState.deviceSyncTimerId) clearInterval(dbState.deviceSyncTimerId);
+                dbState.deviceSyncTimerId = window.setInterval(() => {
+                    if (!activeDbs.includes(dbState)) return;
+                    fetch(dbState.url + "user_list.json?shallow=true&cb=" + Date.now(), { cache: 'no-store' })
+                        .then(r => r.ok ? r.json() : null)
+                        .then(data => {
+                            if (!data || typeof data !== 'object' || !activeDbs.includes(dbState)) return;
+                            let addedAny = false;
+                            const currentKey = dbState.sessionStartKey || startKey;
+                            Object.keys(data).forEach(devId => {
+                                if (!dbState.devices.has(devId)) {
+                                    dbState.devices.add(devId);
+                                    attachAdminDeviceSmsListener(dbState, devId, currentKey);
+                                    addedAny = true;
+                                }
+                            });
+                            if (addedAny) updateGlobalStats();
+                        })
+                        .catch(() => {});
+                }, 8000);
             }
 
             const devT0 = Date.now();
-            fetch(dbState.url + "user_list.json?shallow=true")
+            fetch(dbState.url + "user_list.json?shallow=true&cb=" + Date.now(), { cache: 'no-store' })
                 .then(r => {
                     dbState.lastHttpStatus = r.status;
                     dbState.lastLatencyMs = Date.now() - devT0;
@@ -2857,6 +2843,7 @@
                     logAdminDebug('err', code, 'net', sLabel, 'user_list.json fetch failed: ' + (e && e.message ? e.message : 'network error'));
                 })
                 .finally(() => {
+                    devicesFetchDone = true;
                     const stT0 = Date.now();
                     fetch(dbState.url + 'web_status.json?cb=' + Date.now(), { cache: 'no-store' })
                         .then(r => {
@@ -2887,14 +2874,14 @@
 
                             if (forceFreshSession || !(data && data.session_start_key)) {
                                 dbState.sessionStartKey = db.ref().push().key;
-                                dbState.sessionStartTs = Date.now();
+                                dbState.sessionStartTs = decodeAdminPushTimestamp(dbState.sessionStartKey) || (Date.now() + (dbState.serverTimeOffset || 0));
                                 patchData = patchData || {};
                                 patchData.session_start_key = dbState.sessionStartKey;
                                 patchData.session_start_ts = dbState.sessionStartTs;
                                 logAdminDebug('ok', 'DBG-SESSION-NEW', 'fb', sLabel, `Fresh session key created: ${dbState.sessionStartKey}`);
                             } else {
                                 dbState.sessionStartKey = data.session_start_key;
-                                dbState.sessionStartTs = data.session_start_ts ? Number(data.session_start_ts) : null;
+                                dbState.sessionStartTs = decodeAdminPushTimestamp(data.session_start_key) || (data.session_start_ts ? Number(data.session_start_ts) : null);
                                 logAdminDebug('ok', 'DBG-OK-200', 'net', sLabel, `web_status.json OK (${dbState.lastLatencyMs}ms), locked=${remoteLocked}`);
                             }
 
@@ -2910,7 +2897,8 @@
                                 });
                             }
 
-                            startListeningToDevices(dbState.sessionStartKey);
+                            statusFetchDone = true;
+                            maybeStartListening();
                         }).catch((e) => {
                             const codeMatch = String(e && e.message || '').match(/status_http_(\d+)/);
                             const code = codeMatch ? classifyHttpDebugCode(Number(codeMatch[1])) : 'DBG-NET-FAIL';
@@ -2920,8 +2908,9 @@
                             dbState.isOnline = false;
                             syncStatusUiFromActiveDbs();
                             dbState.sessionStartKey = db.ref().push().key;
-                            dbState.sessionStartTs = Date.now();
-                            startListeningToDevices(dbState.sessionStartKey);
+                            dbState.sessionStartTs = decodeAdminPushTimestamp(dbState.sessionStartKey) || (Date.now() + (dbState.serverTimeOffset || 0));
+                            statusFetchDone = true;
+                            maybeStartListening();
                         }).finally(() => {
                             db.ref('web_status/session_start_key').on('value', (snap) => {
                                 const newKey = snap.val();
@@ -2954,11 +2943,6 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            try {
-                const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-                setAnimeTheme(savedTheme || 'sakura');
-            } catch (e) {}
-
             renderServerPresets();
             const params = new URLSearchParams(window.location.search);
             attachedServerUrls = parseDbUrlsFromParams(params);
