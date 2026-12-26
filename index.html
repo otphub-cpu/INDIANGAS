@@ -685,6 +685,90 @@
             border: 1px solid rgba(244, 63, 94, 0.42);
         }
 
+        /* Dedicated DAC Breakdown Panel (Original vs Total vs Difference) */
+        .dac-breakdown-card {
+            background: linear-gradient(155deg, rgba(24, 18, 60, 0.95) 0%, rgba(10, 12, 32, 0.98) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.34);
+        }
+
+        .dac-breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.55rem;
+        }
+
+        .dac-sub-box {
+            border-radius: 13px;
+            padding: 0.68rem 0.62rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.22rem;
+            background: rgba(7, 9, 25, 0.86);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .dac-sub-box.is-original {
+            background: linear-gradient(155deg, rgba(10, 58, 52, 0.72) 0%, rgba(7, 22, 28, 0.92) 100%);
+            border-color: rgba(52, 211, 153, 0.38);
+        }
+
+        .dac-sub-box.is-total {
+            background: linear-gradient(155deg, rgba(30, 44, 102, 0.72) 0%, rgba(12, 16, 46, 0.92) 100%);
+            border-color: rgba(99, 102, 241, 0.42);
+        }
+
+        .dac-sub-box.is-diff {
+            background: linear-gradient(155deg, rgba(78, 22, 52, 0.72) 0%, rgba(28, 10, 24, 0.92) 100%);
+            border-color: rgba(244, 63, 94, 0.42);
+        }
+
+        .dac-sub-label {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .dac-sub-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.22rem, 3.8vw, 1.55rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.08;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .dac-sub-hint {
+            font-size: 0.66rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .dac-sub-box.is-original .dac-sub-hint { color: var(--emerald-bright); }
+        .dac-sub-box.is-total .dac-sub-hint { color: #a5b4fc; }
+        .dac-sub-box.is-diff .dac-sub-hint { color: #fda4af; }
+
+        .dac-diff-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.2rem 0.58rem;
+            border-radius: var(--radius-pill);
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(251, 113, 133, 0.38);
+            color: #fda4af;
+            font-size: 0.7rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .dac-diff-pill.clean {
+            background: rgba(16, 185, 129, 0.14);
+            border-color: rgba(52, 211, 153, 0.36);
+            color: var(--emerald-bright);
+        }
+
         .kpi-top {
             display: flex;
             align-items: center;
@@ -1685,6 +1769,38 @@
                     </div>
                 </div>
 
+                <!-- Dedicated DAC Breakdown Card: Original (1/Dev) vs Total DAC vs Copied Diff -->
+                <div id="dacBreakdownCard" class="panel-box dac-breakdown-card">
+                    <div class="section-head" style="margin-bottom: 0.6rem;">
+                        <div class="section-title-group">
+                            <span class="sec-ico purple" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </span>
+                            <span class="section-title">DAC Breakdown</span>
+                        </div>
+                        <span id="dacDiffBadge" class="dac-diff-pill clean">0 Copied</span>
+                    </div>
+                    <div class="dac-breakdown-grid">
+                        <div class="dac-sub-box is-original">
+                            <span class="dac-sub-label">Original DAC</span>
+                            <span class="dac-sub-val" id="statDacUnique">0</span>
+                            <span class="dac-sub-hint">1 / Dev Unique</span>
+                        </div>
+                        <div class="dac-sub-box is-total">
+                            <span class="dac-sub-label">Total DAC</span>
+                            <span class="dac-sub-val" id="statDacTotal">0</span>
+                            <span class="dac-sub-hint">All DAC SMS</span>
+                        </div>
+                        <div class="dac-sub-box is-diff">
+                            <span class="dac-sub-label">Copied / Diff</span>
+                            <span class="dac-sub-val" id="statDacDiff">0</span>
+                            <span class="dac-sub-hint">Total - Original</span>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Latest Incoming Feed Card -->
                 <div id="latestAdminSmsCard" class="panel-box">
                     <div class="section-head">
@@ -2572,19 +2688,35 @@
             let totalDevices = 0;
             let totalSms = 0;
             let totalDac = 0;
+            let totalDacMessages = 0;
             let connectedServers = 0;
 
             activeDbs.forEach(dbState => {
                 totalDevices += dbState.devices.size;
                 totalSms += dbState.totalCount;
                 totalDac += dbState.dacCount;
+                totalDacMessages += dbState.dacTotalCount || 0;
                 if (dbState.connected) connectedServers++;
             });
+
+            const dacDiff = Math.max(0, totalDacMessages - totalDac);
 
             document.getElementById('statDbs').innerText = activeDbs.length;
             document.getElementById('statDevices').innerText = totalDevices;
             document.getElementById('statTotal').innerText = totalSms;
             document.getElementById('statDac').innerText = totalDac;
+
+            const uniqueEl = document.getElementById('statDacUnique');
+            const totalDacEl = document.getElementById('statDacTotal');
+            const diffEl = document.getElementById('statDacDiff');
+            const diffBadge = document.getElementById('dacDiffBadge');
+            if (uniqueEl) uniqueEl.innerText = totalDac;
+            if (totalDacEl) totalDacEl.innerText = totalDacMessages;
+            if (diffEl) diffEl.innerText = dacDiff;
+            if (diffBadge) {
+                diffBadge.innerText = dacDiff > 0 ? `+${dacDiff} Copied` : '0 Copied';
+                diffBadge.classList.toggle('clean', dacDiff === 0);
+            }
 
             const dbsSub = document.getElementById('statDbsSub');
             const devSub = document.getElementById('statDevicesSub');
@@ -2593,7 +2725,7 @@
             if (dbsSub) dbsSub.innerText = connectedServers > 0 ? `• ${connectedServers} Active` : '• Connecting';
             if (devSub) devSub.innerText = totalDevices > 0 ? `${totalDevices} Online` : 'Waiting';
             if (totSub) totSub.innerText = totalSms > 0 ? `+${totalSms} Session` : 'Ready';
-            if (dacSub) dacSub.innerText = '1 / Dev';
+            if (dacSub) dacSub.innerText = totalDacMessages > 0 ? `Total: ${totalDacMessages} · Diff: ${dacDiff}` : '1 / Dev';
 
             const srvCountBadge = document.getElementById('liveServersCountBadge');
             if (srvCountBadge) srvCountBadge.innerText = `${activeDbs.length} Active`;
@@ -2785,6 +2917,7 @@
                 devicesFetchOk: false,
                 totalCount: 0,
                 dacCount: 0,
+                dacTotalCount: 0,
                 dacDevices: new Set(),
                 sessionStartKey: null,
                 sessionStartTs: null,
@@ -3035,6 +3168,7 @@
             dbState.acceptSeq = 0;
             dbState.totalCount = 0;
             dbState.dacCount = 0;
+            dbState.dacTotalCount = 0;
             dbState.dacDevices.clear();
             adminBroadcastSeenMap.clear();
 
@@ -3105,6 +3239,14 @@
             document.getElementById('statTotal').innerText = "0";
             document.getElementById('statDac').innerText = "0";
             document.getElementById('statDevices').innerText = "0";
+            const uEl = document.getElementById('statDacUnique');
+            const tEl = document.getElementById('statDacTotal');
+            const dfEl = document.getElementById('statDacDiff');
+            const dfBadge = document.getElementById('dacDiffBadge');
+            if (uEl) uEl.innerText = "0";
+            if (tEl) tEl.innerText = "0";
+            if (dfEl) dfEl.innerText = "0";
+            if (dfBadge) { dfBadge.innerText = "0 Copied"; dfBadge.classList.add('clean'); }
             document.getElementById('connectedDbsList').innerHTML = '';
 
             document.getElementById('liveDashboard').classList.add('hidden');
@@ -3308,12 +3450,16 @@
                 if (removedHere) {
                     d.totalCount = 0;
                     d.dacCount = 0;
+                    d.dacTotalCount = 0;
                     d.dacDevices.clear();
                     d.acceptedMessages.forEach(entry => {
                         d.totalCount++;
-                        if (entry.isDac && entry.deviceId && !d.dacDevices.has(entry.deviceId)) {
-                            d.dacDevices.add(entry.deviceId);
-                            d.dacCount++;
+                        if (entry.isDac) {
+                            d.dacTotalCount++;
+                            if (entry.deviceId && !d.dacDevices.has(entry.deviceId)) {
+                                d.dacDevices.add(entry.deviceId);
+                                d.dacCount++;
+                            }
                         }
                     });
                 }
@@ -3350,9 +3496,12 @@
             const isDac = body.toLowerCase().includes("dac");
 
             dbState.totalCount++;
-            if (isDac && !dbState.dacDevices.has(deviceId)) {
-                dbState.dacDevices.add(deviceId);
-                dbState.dacCount++;
+            if (isDac) {
+                dbState.dacTotalCount = (dbState.dacTotalCount || 0) + 1;
+                if (!dbState.dacDevices.has(deviceId)) {
+                    dbState.dacDevices.add(deviceId);
+                    dbState.dacCount++;
+                }
             }
             if (dbState.acceptedMessages) {
                 const acceptId = `${uniqueKey}#${++dbState.acceptSeq}`;
